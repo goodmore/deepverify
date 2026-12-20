@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="DeepVerify · Fact Checking">DeepVerify · 事实核验系统</title>
+<script defer src="js/type-motion.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #FFFFFF;
+            --foreground: #000000;
+            --muted: #F5F5F5;
+            --mutedForeground: #525252;
+            --accent: #000000;
+            --accentForeground: #FFFFFF;
+            --border: #000000;
+            --borderLight: #E5E5E5;
+            --card: #FFFFFF;
+            --cardForeground: #000000;
+            --ring: #000000;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: "Source Serif 4", Georgia, serif;
+            background: var(--background); 
+            color: var(--foreground);
+            overflow-x: hidden;
+        }
+        
+        /* 全局纹理 */
+        .noise-bg {
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* 水平线纹理 */
+        .lines-bg {
+            position: fixed; inset: 0;
+            background-image: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 1px,
+                #000 1px,
+                #000 2px
+            );
+            background-size: 100% 4px;
+            opacity: 0.015;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* 容器 */
+        .container {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0;
+            padding: 1.5rem 1.5rem;
+            background: var(--background);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+        .navbar-content {
+            max-width: 72rem;
+            margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-logo {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+        .nav-links {
+            display: flex; gap: 3rem;
+        }
+        .nav-links a {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.875rem;
+            color: var(--foreground);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            transition: all 100ms;
+        }
+        .nav-links a:hover {
+            font-weight: 600;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute; bottom: -2px; left: 0;
+            width: 0; height: 2px;
+            background: var(--foreground);
+            transition: width 100ms;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.75rem 1.5rem;
+            background: var(--foreground);
+            color: var(--background);
+            text-decoration: none;
+            transition: all 100ms;
+        }
+        .nav-cta:hover {
+            background: var(--background);
+            color: var(--foreground);
+            border: 2px solid var(--foreground);
+        }
+        
+        /* Hero 区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center;
+            padding: 8rem 0 6rem;
+            position: relative;
+        }
+        .hero-content {
+            text-align: center;
+        }
+        .hero-decoration {
+            display: flex; justify-content: center; gap: 0.75rem;
+            margin-bottom: 3rem;
+        }
+        .hero-line {
+            width: 8rem; height: 4px;
+            background: var(--foreground);
+        }
+        .hero-square {
+            width: 1rem; height: 1rem;
+            border: 2px solid var(--foreground);
+        }
+        .hero-title {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(4rem, 15vw, 8rem);
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+        .hero-subtitle {
+            font-family: "Source Serif 4", Georgia, serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--mutedForeground);
+            margin-bottom: 3rem;
+        }
+        .hero-desc {
+            font-family: "Source Serif 4", Georgia, serif;
+            font-size: 1.125rem;
+            color: var(--mutedForeground);
+            line-height: 1.625;
+            max-width: 40rem;
+            margin: 0 auto 4rem;
+        }
+        .hero-ctas {
+            display: flex; gap: 1.5rem; justify-content: center;
+        }
+        .btn-primary {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 1rem 2rem;
+            background: var(--foreground);
+            color: var(--background);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 100ms;
+        }
+        .btn-primary:hover {
+            background: var(--background);
+            color: var(--foreground);
+            border: 2px solid var(--foreground);
+        }
+        .btn-secondary {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--foreground);
+            border: 2px solid var(--foreground);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 100ms;
+        }
+        .btn-secondary:hover {
+            background: var(--foreground);
+            color: var(--background);
+        }
+        
+        /* 分隔线 */
+        .section-divider {
+            height: 4px;
+            background: var(--foreground);
+            margin: 8rem 0;
+        }
+        
+        /* 功能特性区域 */
+        .features {
+            padding: 8rem 0;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+        .section-number {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--mutedForeground);
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.5rem;
+        }
+        .section-desc {
+            font-family: "Source Serif 4", Georgia, serif;
+            font-size: 1.125rem;
+            color: var(--mutedForeground);
+            max-width: 30rem;
+            margin: 0 auto;
+        }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .feature-card {
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            transition: all 100ms;
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            background: var(--foreground);
+            color: var(--background);
+        }
+        .feature-card:hover .feature-icon {
+            border-color: var(--background);
+        }
+        .feature-icon {
+            width: 3rem; height: 3rem;
+            border: 2px solid var(--foreground);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 100ms;
+        }
+        .feature-icon svg { width: 1.25rem; height: 1.25rem; }
+        .feature-title {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .feature-desc {
+            font-family: "Source Serif 4", Georgia, serif;
+            font-size: 0.875rem;
+            color: var(--mutedForeground);
+            line-height: 1.625;
+        }
+        .feature-card:hover .feature-desc {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* 工作流程区域 */
+        .workflow {
+            padding: 8rem 0;
+            background: var(--muted);
+        }
+        .workflow-bg {
+            position: absolute; inset: 0;
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 40px,
+                #00000008 40px,
+                #00000008 42px
+            );
+            opacity: 0.01;
+        }
+        .workflow-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            position: relative;
+        }
+        .workflow-step {
+            position: relative;
+        }
+        .workflow-step::after {
+            content: '';
+            position: absolute; top: 2rem; right: -1.5rem;
+            width: 3rem; height: 1px;
+            background: var(--borderLight);
+        }
+        .workflow-step:last-child::after {
+            display: none;
+        }
+        .step-number {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            color: var(--borderLight);
+            margin-bottom: 1rem;
+        }
+        .step-title {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .step-desc {
+            font-family: "Source Serif 4", Georgia, serif;
+            font-size: 0.875rem;
+            color: var(--mutedForeground);
+            line-height: 1.625;
+        }
+        
+        /* 数据统计区域 */
+        .stats {
+            padding: 8rem 0;
+            background: var(--foreground);
+            color: var(--background);
+            position: relative;
+        }
+        .stats-bg {
+            position: absolute; inset: 0;
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 1px,
+                #fff 1px,
+                #fff 2px
+            );
+            background-size: 4px 100%;
+            opacity: 0.03;
+        }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 4rem;
+            position: relative;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* 评价区域 */
+        .testimonials {
+            padding: 8rem 0;
+        }
+        .testimonials-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+        }
+        .testimonial-card {
+            padding: 3rem;
+            border: 1px solid var(--border);
+            transition: all 100ms;
+        }
+        .testimonial-card:hover {
+            background: var(--foreground);
+            color: var(--background);
+        }
+        .testimonial-quote {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--borderLight);
+            line-height: 0.5;
+            margin-bottom: 1.5rem;
+            transition: all 100ms;
+        }
+        .testimonial-card:hover .testimonial-quote {
+            color: rgba(255, 255, 255, 0.2);
+        }
+        .testimonial-text {
+            font-family: "Source Serif 4", Georgia, serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            line-height: 1.625;
+            margin-bottom: 2rem;
+        }
+        .testimonial-author {
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .author-avatar {
+            width: 3rem; height: 3rem;
+            border: 2px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .author-avatar svg { width: 1.25rem; height: 1.25rem; }
+        .author-info {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        /* CTA区域 */
+        .cta {
+            padding: 8rem 0;
+            background: var(--muted);
+            text-align: center;
+        }
+        .cta-title {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.5rem;
+        }
+        .cta-desc {
+            font-family: "Source Serif 4", Georgia, serif;
+            font-size: 1.125rem;
+            color: var(--mutedForeground);
+            max-width: 30rem;
+            margin: 0 auto 3rem;
+        }
+        
+        /* 页脚 */
+        .footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+        }
+        .footer-content {
+            display: flex; justify-content: space-between;
+            align-items: center;
+        }
+        .footer-logo {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+        .footer-links {
+            display: flex; gap: 2rem;
+        }
+        .footer-links a {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--mutedForeground);
+            text-decoration: none;
+            transition: color 100ms;
+        }
+        .footer-links a:hover {
+            color: var(--foreground);
+        }
+        .footer-copyright {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.75rem;
+            color: var(--mutedForeground);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hero-title { font-size: clamp(3rem, 12vw, 5rem); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+            .workflow-step::after { display: none; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .stat-number { font-size: 3rem; }
+        }
+        @media (max-width: 600px) {
+            .hero-ctas { flex-direction: column; align-items: center; }
+            .features-grid { grid-template-columns: 1fr; }
+            .workflow-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 2rem; }
+            .cta-title { font-size: 2rem; }
+        }
+    #research{padding:clamp(50px,7vw,100px) 0;scroll-margin-top:88px}
+#research a,.paper-entry{color:inherit;text-underline-offset:5px;font-size:14px}
+.paper-entry{display:inline-block;margin-top:28px}
+.paper-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+
+
+#paper-list{border-top:1px solid}
+#paper-list details{border-bottom:1px solid #ccc}
+#paper-list summary{display:grid;grid-template-columns:42px 2fr 1fr 24px;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:22px 0}
+#paper-list summary::-webkit-details-marker{display:none}
+#paper-list summary:after{content:'+';font:24px Georgia}
+#paper-list details[open] summary:after{content:'−'}
+#paper-list summary strong{font:600 26px Georgia,serif}
+#paper-list summary span,#paper-list small{font:13px monospace;color:#555}
+.paper-body{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:0 20px 30px 54px;line-height:1.75}
+.paper-body h3{font:italic 19px/1.4 Georgia,serif}
+.paper-body p{font:15px/1.8 system-ui;margin:12px 0;color:#414141}
+.paper-body code{display:block;padding:14px;background:#f5f5f5;border-left:2px solid #222;overflow-wrap:anywhere}
+@media(max-width:900px){#paper-list summary{grid-template-columns:25px 1fr 20px;gap:6px}
+#paper-list summary strong{font-size:21px}
+#paper-list summary small:first-of-type{grid-area:2/2/3/3}
+.paper-body{grid-template-columns:1fr;gap:16px;padding:0 0 24px}
+}
+</style>
+<style>
+.dv-locale{display:inline-flex;flex-shrink:0;border:1px solid currentColor;border-radius:6px;overflow:hidden}
+.dv-locale button[data-lang]{border:0;border-radius:0;padding:8px 10px;background:white;color:#222;font:600 13px system-ui;cursor:pointer}
+.dv-locale button[aria-pressed=true]{background:#161616;color:white}
+.dv-locale button:focus-visible{outline:2px solid #6299ef;outline-offset:-3px}
+@media(max-width:1080px){.navbar .nav-links{gap:16px}}
+@media(max-width:940px){.navbar .nav-links{display:none}}
+@media(max-width:520px){.navbar{padding:16px 10px}.navbar .nav-logo{font-size:16px}.navbar .nav-cta{padding:9px 8px;font-size:11px}.dv-locale button[data-lang]{padding:7px}}
+@media(min-width:901px){html[lang=en] #paper-list summary{grid-template-columns:42px 2fr 1fr 126px 24px}}
+@media(max-width:900px){#paper-list summary strong{font-size:clamp(16px,4.4vw,21px)}}
+html[lang=zh-CN] .hero-desc,html[lang=zh-CN] .feature-desc,html[lang=zh-CN] .step-desc{line-height:1.9}
+</style><style>
+#features,#workflow,#research,#contact{scroll-margin-top:90px}
+.features-grid .feature-card{display:block;position:relative;text-decoration:none;color:inherit;min-width:0}
+.feature-card .tool-index{position:absolute;top:2.6rem;right:2rem;font:13px "JetBrains Mono",monospace}
+.features-grid .feature-card:is(:hover,:focus-visible){background:#101010;color:white}
+.feature-card:focus-visible .feature-desc{color:#eee}
+.feature-card:focus-visible .feature-icon{border-color:white}
+@media(max-width:600px){.features-grid{gap:12px}.features-grid .feature-card{padding:20px}.feature-card .tool-index{top:20px;right:20px}.feature-icon{margin-bottom:14px}.hero-ctas a{width:min(100%,280px);text-align:center}.paper-entry{font-size:13px}}
+</style><style>
+.hero{isolation:isolate;overflow:hidden}
+.flow-grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;
+mask-image:radial-gradient(ellipse 55% 52% at 50% 49%,transparent 27%,#0002 50%,#000 88%),linear-gradient(transparent 6%,black 24%,black 90%,transparent);
+mask-composite:intersect}
+@media(max-width:640px){.flow-grid{opacity:.85;mask-image:linear-gradient(transparent 7%,black 23%,#0002 40%,#0001 63%,black 82%,black 94%,transparent)}}
+</style>
+<link rel="stylesheet" href="experience.css"></head>
+<body>
+    <div class="noise-bg"></div>
+    <div class="lines-bg"></div>
+    
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-logo">DEEPVERIFY</div>
+            <div class="nav-links">
+                <a href="#features" data-en="Features">功能</a>
+                <a href="#workflow" data-en="Workflow">核验流程</a>
+                <a href="#research" data-en="Research">研究</a>
+                <a href="#examples" data-en="Examples">应用示例</a>
+            </div>
+            <span class="language-slot"></span><a href="login.html" class="nav-cta" data-en="Sign in">登录</a>
+        </div>
+    </nav>
+    
+    <!-- Hero区域 -->
+    <section class="hero"><canvas class="flow-grid" aria-hidden="true"></canvas><script defer src="js/flow-grid.js"></script>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-decoration">
+                    <div class="hero-line"></div>
+                    <div class="hero-square"></div>
+                    <div class="hero-line"></div>
+                </div>
+                <h1 class="hero-title" id="heroTitle">DeepVerify</h1>
+                <p class="hero-subtitle" data-en="Fact Checking System">事实核验系统</p>
+                <p class="hero-desc" id="heroDesc" data-en="Check a claim against original sources. See what supports it, what contradicts it and what evidence is missing.">输入一条声明，查看哪些原文支持它、哪些提出反证，以及还缺少什么证据。</p>
+                <div class="hero-ctas">
+                    <a href="dashboard.html?tab=search" class="btn-primary" data-en="Check a claim →">核验声明 →</a>
+                    <a href="#workflow" class="btn-secondary" data-en="See how it works">了解核验流程</a>
+                </div>
+                <a class="paper-entry" href="#features" data-en="All tools ↓">全部工具 ↓</a>　<a class="paper-entry" href="#research" data-en="Research ↓">研究与算法 ↓</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 分隔线 -->
+    <div class="section-divider"></div>
+    
+    <!-- 功能特性区域 -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number" data-en="01 / Core features">01 / 核心功能</div>
+                <h2 class="section-title" data-en="Verification tools">核验工具</h2>
+                <p class="section-desc" data-en="Trace each finding back to its source, from a quoted sentence to a financial calculation.">从查找原文到复算数字，每一步都能回到证据。</p>
+            </div>
+            <div class="features-grid">
+                <a class="feature-card" href="dashboard.html?tab=search">
+                    <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 21l-6-6 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg></div>
+                    <span class="tool-index" aria-hidden="true">01　↗</span>
+                    <h3 class="feature-title" data-en="Check a claim">声明核验</h3>
+                    <p class="feature-desc" data-en="Search public sources and inspect supporting evidence, contradictions and gaps.">输入具体声明，检索公开资料，逐条查看支持、反驳和证据缺口。</p>
+                </a>
+                <a class="feature-card" href="review.html">
+                    <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16v18H4z M4 9h16 M4 15h16 M10 9v12"/></svg></div>
+                    <span class="tool-index" aria-hidden="true">02　↗</span>
+                    <h3 class="feature-title" data-en="Financial review">研报复核</h3>
+                    <p class="feature-desc" data-en="Paste a table or import CSV to check growth, margins and valuation with ten local rules.">粘贴表格或导入 CSV，用 10 项本地规则复算增速、毛利率和估值。</p>
+                </a>
+                <a class="feature-card" href="dashboard.html?tab=compare">
+                    <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h7v14H3z M14 5h7v14h-7z M5 9h3 M16 9h3 M5 13h3 M16 13h3"/></svg></div>
+                    <span class="tool-index" aria-hidden="true">03　↗</span>
+                    <h3 class="feature-title" data-en="Compare sources">来源比对</h3>
+                    <p class="feature-desc" data-en="Compare multiple accounts and locate passages that need a closer look.">并排查看多份材料的共同点与差异，定位需要回查的原文。</p>
+                </a>
+                <a class="feature-card" href="dashboard.html?tab=report">
+                    <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 17h6"/></svg></div>
+                    <span class="tool-index" aria-hidden="true">04　↗</span>
+                    <h3 class="feature-title" data-en="Reports">核验报告</h3>
+                    <p class="feature-desc" data-en="Revisit saved findings, quotations and decisions, then export the details.">回看已保存的核验结果、原文引语和判定理由，导出明细。</p>
+                </a>
+                <a class="feature-card" href="research.html">
+                    <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></div>
+                    <span class="tool-index" aria-hidden="true">05　↗</span>
+                    <h3 class="feature-title" data-en="Research library">研究与算法</h3>
+                    <p class="feature-desc" data-en="Explore papers, formulas and decision rules.">按年份查看论文、核心公式与判定规则。</p>
+                </a>
+                <a class="feature-card" href="dashboard.html?tab=profile">
+                    <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></div>
+                    <span class="tool-index" aria-hidden="true">06　↗</span>
+                    <h3 class="feature-title" data-en="Account settings">账户设置</h3>
+                    <p class="feature-desc" data-en="Manage sign-in methods and view your local reports.">管理登录方式、绑定手机号，查看本机报告。</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 分隔线 -->
+    <div class="section-divider"></div>
+    
+    <!-- 工作流程区域 -->
+    <section class="workflow" id="workflow">
+        <div class="workflow-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number" data-en="02 / Workflow">02 / 核验流程</div>
+                <h2 class="section-title" data-en="How a claim is checked">一条声明如何核验</h2>
+                <p class="section-desc" data-en="Follow one example from the first question to the final report.">跟随一个例子，逐步查看从提问到形成报告的过程。</p>
+            </div>
+            <div class="workflow-grid"><details class="workflow-step"><summary><span class="step-number">01</span><span class="step-title" data-en="Define the claim">明确声明</span><span class="step-desc" data-en="Identify the subject, date and verifiable event.">确认主体、时间和可以查证的事实。</span></summary><p class="case" data-en="Example: A city added 20 parks last year.">示例：某市去年新增了 20 座公园。</p></details><details class="workflow-step"><summary><span class="step-number">02</span><span class="step-title" data-en="Break it down">拆分问题</span><span class="step-desc" data-en="Split the claim into testable questions.">把复合表述拆成能单独核查的问题。</span></summary><p class="case" data-en="Which year? Were parks approved or opened?">“去年”是哪年？“新增”是立项还是开放？</p></details><details class="workflow-step"><summary><span class="step-number">03</span><span class="step-title" data-en="Find sources">检索来源</span><span class="step-desc" data-en="Search for supporting and opposing evidence.">分别搜索支持材料和可能的反证。</span></summary><p class="case" data-en="Find annual reports, opening lists and corrections.">查找年度公报、开放名单和更正通知。</p></details><details class="workflow-step"><summary><span class="step-number">04</span><span class="step-title" data-en="Read originals">回查原文</span><span class="step-desc" data-en="Locate the relevant passage and publication date.">打开原始材料，定位相关段落和发布日期。</span></summary><p class="case" data-en="The notice lists 20 parks under planned construction.">公告中的 20 座列在“建设计划”下。</p></details><details class="workflow-step"><summary><span class="step-number">05</span><span class="step-title" data-en="Check scope">核对口径</span><span class="step-desc" data-en="Check dates, definitions, units and context.">逐项核对时间、定义、单位和引用上下文。</span></summary><p class="case" data-en="Planned parks cannot be counted as open.">计划建设的数量不能直接当作已开放数量。</p></details><details class="workflow-step"><summary><span class="step-number">06</span><span class="step-title" data-en="Group duplicates">归并转载</span><span class="step-desc" data-en="Group copies so one story counts only once.">合并重复来源，避免把同一报道多次计入。</span></summary><p class="case" data-en="Three reports citing the same notice form one group.">三家媒体转述同一份公告，合为一组。</p></details><details class="workflow-step"><summary><span class="step-number">07</span><span class="step-title" data-en="Weigh evidence">判断证据</span><span class="step-desc" data-en="Separate support, refutation, conflict and gaps.">区分支持、反驳、冲突与证据不足。</span></summary><p class="case" data-en="Without opening records the claim remains unresolved.">缺少开放记录，暂时无法确认原声明。</p></details><details class="workflow-step"><summary><span class="step-number">08</span><span class="step-title" data-en="Save the report">留存报告</span><span class="step-desc" data-en="Keep quotations, source links and open questions.">保留引文、原始链接和仍需补查的问题。</span></summary><p class="case" data-en="Next, collect opening dates for each park.">下一步可补充逐座公园的开放日期。</p></details></div></div></section>
+    
+    <!-- 分隔线 -->
+    <div class="section-divider"></div>
+    
+<section id="research" aria-labelledby="research-title">
+<div class="container"><div class="section-header">
+<div class="section-number" data-en="03 / Research">03 / 研究依据</div><h2 class="section-title" id="research-title" data-en="Research library">论文与算法</h2>
+<p class="section-desc" data-en="Explore each paper’s contribution, its formula or evaluation method.">事实核验的研究依据。展开查看论文贡献、简化公式或评测方法。</p></div>
+<div class="paper-tools">
+<a href="research.html#rules" data-en="How verdicts work →">查看项目判定规则 →</a></div>
+<div id="paper-list"></div></div></section>
+    <!-- 评价区域 -->
+    <section class="testimonials" id="examples">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number" data-en="04 / Examples">04 / 应用示例</div>
+                <h2 class="section-title" data-en="What can you check?">可以核验哪些问题？</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text" data-en="Does the announcement confirm the launch or only describe a plan?">这份公告是否明确提到新产品已上市，还是仅公布了上市计划？</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="author-info" data-en="Editorial review">编辑核稿</div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text" data-en="Revenue rose from 10 billion to 12.56 billion yuan. Is the reported growth rate of 23.5% correct?">营收从 100 亿元增长至 125.6 亿元，研报写的 23.5% 增幅是否正确？</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="author-info" data-en="Financial review">研报复核</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 分隔线 -->
+    <div class="section-divider"></div>
+    
+    <!-- CTA区域 -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2 class="cta-title" data-en="Start checking">开始核验</h2>
+            <p class="cta-desc" data-en="Verify claims, compare sources or revisit reports saved on this device.">核对声明、比对来源，或继续查看本机保存的报告。</p>
+            <div class="hero-ctas">
+                <a href="dashboard.html" class="btn-primary" data-en="Enter workspace →">进入工作台 →</a>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">DEEPVERIFY</div>
+                <div class="footer-links">
+                    <a href="portfolio.html" data-en="Product tour">产品导览</a>
+                    <a href="#features" data-en="Features">功能</a>
+                    <a href="#workflow" data-en="Workflow">核验流程</a>
+                    <a href="#research" data-en="Research">研究</a>
+                    <a href="#contact" data-en="Get started">开始使用</a>
+                </div>
+                <div class="footer-copyright" data-en="© 2026 DeepVerify. All rights reserved.">© 2026 DeepVerify 版权所有</div>
+            </div>
+        </div>
+    </footer>
+
+<script src="js/papers.js"></script><script defer src="js/experience.js"></script></body></html>

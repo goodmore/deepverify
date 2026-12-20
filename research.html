@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><script>if(window.parent!==window)document.documentElement.classList.add('in-desk')</script><style>html.in-desk body.dv-page>header{display:none}html.in-desk body.dv-page main{max-width:none;width:100%;margin:0;padding:4px 1px 30px}html.in-desk body{background:white}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Research · DeepVerify">研究与算法 · DeepVerify</title>
+<script defer src="js/type-motion.js"></script><link rel="stylesheet" href="workspace.css?v=4.1">
+<style>
+.dv-locale{display:inline-flex;flex-shrink:0;border:1px solid currentColor;border-radius:6px;overflow:hidden}
+.dv-locale button[data-lang]{border:0;border-radius:0;padding:8px 10px;background:white;color:#222;font:600 13px system-ui;cursor:pointer}
+.dv-locale button[aria-pressed=true]{background:#161616;color:white}
+.dv-locale button:focus-visible{outline:2px solid #6299ef;outline-offset:-3px}
+@media(max-width:1080px){.navbar .nav-links{gap:16px}}
+@media(max-width:940px){.navbar .nav-links{display:none}}
+@media(max-width:520px){.navbar{padding:16px 10px}.navbar .nav-logo{font-size:16px}.navbar .nav-cta{padding:9px 8px;font-size:11px}.dv-locale button[data-lang]{padding:7px}}
+@media(min-width:901px){html[lang=en] #paper-list summary{grid-template-columns:42px 2fr 1fr 126px 24px}}
+@media(max-width:900px){#paper-list summary strong{font-size:clamp(16px,4.4vw,21px)}}
+html[lang=zh-CN] .hero-desc,html[lang=zh-CN] .feature-desc,html[lang=zh-CN] .step-desc{line-height:1.9}
+</style><link rel="stylesheet" href="experience.css"><body class="dv-page"><header><nav class="dv-nav"><strong><a href="splash.html">DEEPVERIFY</a></strong><a href="dashboard.html" data-en="Workspace">核验工作台</a><a href="review.html" data-en="Financial review">研报复核</a><a href="research.html" aria-current="page" data-en="Research">研究与算法</a><span class="language-slot"></span></nav></header>
+<main><div class="dv-head"><div><h1 data-en="Research">研究与算法</h1><p data-en="Explore the research behind each step, from splitting claims to evaluating evidence.">从声明拆解到证据判定，查看每一步的研究依据。</p></div>
+</div>
+<section class="dv-panel" id="rules"><small data-en="FACTCHECK 2.0 / Decision rules">FACTCHECK 2.0　/　项目判定规则</small><h2 data-en="Repeated citations count as one source group">同一来源的多次引用，只计一组</h2>
+<p data-en="Each check covers up to three claims and six pages. The model assesses relevance, source role and scope. Code checks the full text and quotations. Snippets and context do not count as votes.">每次最多核查 3 条子声明、6 个网页。模型判断引文关系、来源角色与口径，程序检查正文和引文。摘要与背景引文不参与表决。</p>
+<details open><summary data-en="How do grouping and verdicts work?">如何去重和判定？</summary><code data-en="J(A,B) = |A ∩ B| / |A ∪ B| · Merge when J ≥ 0.85">J(A,B) = |A ∩ B| / |A ∪ B|　·　J ≥ 0.85 时合并</code>
+<p data-en="We normalize the text, remove whitespace, fold case and compare sets of five-character sequences. Pages form connected groups if they share a host or content hash, or meet the experimental 0.85 similarity threshold. This may merge distinct reports and cannot establish independence.">正文经字符规范化、去空白和大小写折叠后，按连续 5 个字符组成集合。相同主机、相同正文哈希或相似度达标的页面连通合并。0.85 是待验证的项目阈值。分组不能证明机构独立，也可能合并不同报道。</p>
+<p data-en="An invalid decisive quote blocks a verdict. Each side needs one model-identified primary source or two qualifying groups. If both qualify, evidence conflicts. If both have evidence but one falls short, we withhold judgment. Across claims, conflict takes priority over insufficient evidence. A mix of supported and refuted claims gives partial support.">关键引用校验失败先判证据不足。单方向有一份模型认定的一手材料或至少两组合格正文即可达标。双方达标记冲突，有反向合格证据但一方未达标则待核。整段优先提示冲突，其次提示证据不足，支持和反驳分属不同子声明时标为部分支持。</p></details></section>
+<div class="dv-grid" id="papers"></div></main>
+<script src="js/papers.js"></script><script defer src="js/experience.js"></script></body></html>

@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><head><script type="text/javascript">if(window.parent!==window)document.documentElement.classList.add('in-desk')</script><style>html.in-desk body.dv-page>header{display:none}html.in-desk body.dv-page main{max-width:none;width:100%;margin:0;padding:4px 1px 30px}html.in-desk body{background:white}</style><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研报复核 · DeepVerify</title>
+<script defer src="js/type-motion.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#182940;font:14px/1.65 system-ui,"PingFang SC",sans-serif}
+main,nav{width:min(1140px,94%);margin:auto}header,section{background:white;border-bottom:1px solid #dde4ee}
+nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:68px}strong{font-size:19px;letter-spacing:-.7px}
+i{background:#174fd7;color:white;font-style:normal;border-radius:10px;padding:5px 10px;margin-right:8px}
+small,p,summary{color:#576b82}small{font-size:13px}nav small,.push{margin-left:auto}h1{margin:34px 0 2px;font-size:30px}p{margin:0 0 19px}
+section{padding:22px;border:1px solid #dfe6ef;border-radius:17px;margin-bottom:18px}h2{font-size:17px;margin:0 auto 0 0}
+button,select{font:inherit;padding:7px 14px;border-radius:9px;border:1px solid #d6dfeb;background:white;color:#243955;cursor:pointer}
+button:hover,select:hover{border-color:#1958dd}button:disabled{opacity:.45;cursor:default}#run{background:#174fd7;color:white;border-color:#174fd7;padding:9px 24px}
+textarea{display:block;width:100%;height:166px;background:#f8fafd;border:1px solid #dbe3ef;border-radius:10px;padding:14px;font:14px/1.75 monospace;tab-size:14;resize:vertical;margin:15px 0}
+summary{cursor:pointer}details{margin:10px 0}#msg{color:#9a4819}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:13px 10px;border-bottom:1px solid #edf1f6}th{color:#64758a;font-weight:500;background:#f7f9fc}
+.tag{border-radius:7px;padding:4px 9px;color:#067454;background:#e4f7ef}.bad{background:#ffebe7;color:#b33822}.wait{background:#fff3d5;color:#875500}
+#stats{display:flex;gap:26px;margin:14px 0}b{font-size:23px;margin-left:6px}footer{color:#65758a;margin:20px 0 48px}
+@media(max-width:600px){section{padding:13px}.row{gap:7px}button{padding:6px 9px}#stats{gap:12px}h2{width:100%}}
+</style>
+<link rel="stylesheet" href="workspace.css?v=4.1"><style>nav.dv-nav{height:auto}nav.dv-nav strong{margin-right:auto}</style>
+</head><body class="dv-page"><header><nav class="dv-nav"><strong><a href="splash.html">DEEPVERIFY</a></strong><a href="dashboard.html">核验工作台</a><a href="review.html" aria-current="page">研报复核</a><a href="research.html">研究与算法</a></nav></header>
+<main><h1>财务数据复核</h1><p>核对报告值与复算值，按原表行号追踪差异。无需 API 密钥。</p>
+<section><div class="row"><h2>01　输入数据</h2><button id="sample">载入示例</button><button id="template">下载模板</button><button id="pick">导入 CSV</button><input type="file" hidden accept=".csv,.tsv,.txt" id="file"></div>
+<details><summary>填写说明与计算口径</summary>
+按示例表头排列，可粘贴 Excel 五列。来源栏写页码或单元格。金额统一用亿元，股本用亿股，百分比填 20 或 20%。多项用 | 分隔，数字不含千分位。<div id="guide"></div>按两位小数四舍五入后比较。缺值、非正分母或未知规则需人工复核。</details>
+<textarea id="input" aria-label="待核验表格" wrap="off" spellcheck="false"></textarea>
+<div class="row"><small id="msg" role="status"></small><button class="push" id="clear">清空</button><button id="run">开始复核</button></div></section>
+<section><div class="row"><h2>02　复核结果</h2><select aria-label="筛选状态" id="filter"><option>全部</option><option>差异</option><option>待核</option><option>一致</option></select><button id="archive" disabled>保存到本地报告</button><button id="save" disabled>导出全部 CSV</button></div>
+<div id="stats"></div><div style="overflow:auto"><table><thead><tr><th>行 / 来源</th><th>项目</th><th>状态</th><th>报告值</th><th>复算值</th><th>差额（复算−报告）</th><th>依据 / 待核原因</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>仅检查输入数据的内部一致性。请另行核实原始出处、期间、单位及分部抵销。只在点击保存后将全部明细写入本地报告，游客报告仅当前标签页有效。</footer></main>
+<script src="js/auth.js"></script><script src="js/workspace-store.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const rules=new Map([
+ ['同比增速',['本期收入 ÷ 上年同期收入 − 1','%',(a,b)=>(a-b)/b*100]],
+ ['毛利率',['（收入 − 成本）÷ 收入','%',(a,b)=>(a-b)/a*100,0]],
+ ['净利率',['净利润 ÷ 收入','%',(a,b)=>a/b*100]],
+ ['收入占比',['分部收入 ÷ 总收入','%',(a,b)=>a/b*100]],
+ ['每股收益',['归母净利润 ÷ 加权平均股本','元',(a,b)=>a/b]],
+ ['市盈率',['市值 ÷ 归母净利润','倍',(a,b)=>a/b]],
+ ['市值',['股价（元） × 总股本','亿元',(a,b)=>a*b,-1]],
+ ['隐含市值',['归母净利润 × 市盈率','亿元',(a,b)=>a*b,-1]],
+ ['分部合计',['各分部收入相加','亿元',(...v)=>v.reduce((s,x)=>s+x,0),-1]],
+ ['平均PE',['可比公司 PE 等权平均','倍',(...v)=>v.reduce((s,x)=>s+x,0)/v.length,-1]]
+]);
+const head='来源,项目,规则,报告值,计算输入';
+const demo=head+'\n'+[
+ 'P3,2025 营收增长,同比增速,23.5%,125.6|100',
+ 'P6,2025 收入,分部合计,125.6,71.2|52',
+ 'P8,2025 毛利水平,毛利率,40%,100|60',
+ 'P9,2025 估值,市盈率,18,270|0',
+ 'P10,同业估值,平均PE,30,24|30|36'].join('\n');
+for(const [name,[formula,unit]] of rules){
+ const line=document.createElement('div');line.textContent=name+'（'+unit+'）　'+formula;$('guide').append(line);
+}
+function split(line,sep){
+ const cells=[];let s='',quoted=false;
+ for(let i=0;i<line.length;i++){
+  const c=line[i];
+  if(c==='"'){
+   if(quoted&&line[i+1]==='"'){s+='"';i++}
+   else quoted=!quoted;
+  }else if(!quoted&&c===sep){cells.push(s.trim());s=''}
+  else s+=c;
+ }
+ if(quoted)return [];
+ return [...cells,s.trim()];
+}
+function number(s){
+ return /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN;
+}
+function cents(x){return Math.sign(x)*Math.round((Math.abs(x)+Number.EPSILON*Math.max(1,Math.abs(x)))*100)}
+function check(line,n,sep){
+ const cells=split(line,sep);
+ const [source,item,name,value,data]=cells;
+ const row={n,source,item,name,value,data,status:'待核',calc:'—',diff:'—',note:'应为五列，请检查分隔符或引号'};
+ if(cells.length!==5)return {...row,source:line,item:'格式异常'};
+ if(!source||!item||!rules.has(name))return {...row,note:'缺少来源、项目或规则无法识别'};
+ const [formula,unit,fn,divisor=1]=rules.get(name);
+ const reported=number(unit==='%'?value.replace(/[%％]$/,''):value);
+ const v=data.split('|').map(x=>number(x.trim()));
+ if(v.length<2||(fn.length===2&&v.length!==2)||![reported,...v].every(x=>Number.isFinite(x)&&Math.abs(x)<1e12))
+  return {...row,note:'请核对数值、单位或参数数量'};
+ if(divisor>=0&&v[divisor]<=0)return {...row,note:'分母非正，请人工判断'};
+ const result=cents(fn(...v)),delta=result-cents(reported);
+ if(!Number.isSafeInteger(result)||!Number.isSafeInteger(delta))return {...row,note:'超出计算范围'};
+ return {...row,status:delta===0?'一致':'差异',calc:(result/100).toFixed(2)+unit,
+ diff:(delta/100).toFixed(2)+(unit==='%'?'个百分点':unit),note:name+' · '+formula+' ['+data+']'};
+}
+let results=[];
+function render(){
+ $('rows').replaceChildren();$('stats').replaceChildren();$('archive').disabled=$('save').disabled=!results.length;
+ for(const status of ['差异','待核','一致']){
+  const label=document.createElement('span'),count=document.createElement('b');
+  count.textContent=results.filter(r=>r.status===status).length;label.append(status,count);$('stats').append(label);
+ }
+ for(const r of results){
+  if(!['全部',r.status].includes($('filter').value))continue;
+  const tr=$('rows').insertRow();
+  [r.n+' / '+r.source,r.item,r.status,r.value,r.calc,r.diff,r.note].forEach((x,i)=>{
+   const span=document.createElement('span');span.textContent=x??'—';
+   if(i===2)span.className='tag '+({'差异':'bad','待核':'wait'}[x]||'');
+   tr.insertCell().append(span);
+  });
+ }
+}
+function reset(message){results=[];$('filter').selectedIndex=0;$('msg').textContent=message;render()}
+function run(){
+ const lines=$('input').value.trimEnd().split(/\r?\n/),sep=lines[0].includes('\t')?'\t':',';
+ reset('');
+ if(split(lines[0],sep).join(',')!==head)return reset('请保留模板中的五列表头');
+ if(lines.length>1001)return reset('单次最多 1000 行');
+ lines.forEach((line,i)=>{if(i&&line.trim())results.push(check(line,i+1,sep))});
+ $('msg').textContent=results.length?'已检查 '+results.length+' 行':'请填写明细';render();
+}
+function download(name,data){
+ const url=URL.createObjectURL(new Blob(['\uFEFF',data],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function quote(x){
+ let s=String(x??'');if(/^[\s]*[=+@-]/.test(s)&&!Number.isFinite(number(s)))s="'"+s;
+ return '"'+s.replaceAll('"','""')+'"';
+}
+function reviewCSV(){return ['行号,来源,项目,规则,报告值,计算输入,状态,复算值,差额,说明',...results.map(r=>[r.n,r.source,r.item,r.name,r.value,r.data,r.status,r.calc,r.diff,r.note].map(quote).join(','))].join('\r\n');}
+$('save').onclick=()=>download('DeepVerify-review.csv',reviewCSV());
+$('archive').onclick=()=>{
+ if(!results.length)return;
+ try{
+  const records=JSON.parse(workspaceStore.getItem('dv_reports')||'[]');
+  const createdAt=new Date().toISOString();
+  const gaps=results.filter(r=>r.status!=='一致').length;
+  records.unshift({id:'REV-'+Date.now().toString(36),createdAt,type:'review',title:'研报复核 · '+results.length+' 项',status:'complete',
+   content:{reviewCSV:reviewCSV(),truthLabel:gaps+' 项需复核',algorithmVersion:'financial-1.0'}});
+  workspaceStore.setItem('dv_reports',JSON.stringify(records));
+  if(typeof window!=="undefined"&&window.parent!==window)parent.postMessage('dv:review-saved','*');else location.href='dashboard.html?tab=report';
+ }catch{ $('msg').textContent='本地保存失败，请导出 CSV 备份。' }
+};
+
+$('template').onclick=()=>download('DeepVerify-template.csv',head+'\r\n');
+$('filter').onchange=render;$('run').onclick=run;
+$('input').oninput=()=>reset('数据已修改，请重新复核');
+$('clear').onclick=()=>{$('input').value=head+'\n';reset('请粘贴明细')};
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ if(f.size>1000000)return reset('文件超过 1 MB');
+ try{$('input').value=await f.text();run()}catch{reset('读取失败，请使用 UTF-8 文本')}
+};
+$('sample').onclick=()=>{$('input').value=demo;run();$('msg').textContent='示例数据 · 仅供体验'};
+$('sample').click();
+</script></body></html>

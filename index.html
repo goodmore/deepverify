@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepVerify 产品作品集</title>
+<script defer src="js/type-motion.js"></script>
+  <meta
+    name="description"
+    content="DeepVerify 产品界面作品集：真相验证系统的界面矩阵、核心流程、功能模块与优化成果。"
+  />
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1b2f;
+      --panel: rgba(255, 255, 255, 0.08);
+      --panel-strong: rgba(255, 255, 255, 0.12);
+      --text: #f7fbff;
+      --muted: #a9b9cc;
+      --line: rgba(255, 255, 255, 0.14);
+      --blue: #58a6ff;
+      --cyan: #22d3ee;
+      --green: #35d399;
+      --orange: #ffb86b;
+      --purple: #b794f6;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --max: 1180px;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+        sans-serif;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(88, 166, 255, 0.22), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.2), transparent 32%),
+        radial-gradient(circle at 50% 70%, rgba(183, 148, 246, 0.12), transparent 38%),
+        linear-gradient(180deg, #07111f 0%, #07111f 52%, #0b1422 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 17, 31, 0.76);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      box-shadow: 0 12px 36px rgba(34, 211, 238, 0.28);
+      color: #04111f;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 9px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .hero,
+    .section {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 660px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.98fr);
+      align-items: center;
+      gap: 48px;
+      padding: 76px 0 58px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(88, 166, 255, 0.32);
+      border-radius: 999px;
+      background: rgba(88, 166, 255, 0.1);
+      color: #c8e2ff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(44px, 7vw, 86px);
+      line-height: 0.95;
+      letter-spacing: -0.075em;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: clamp(30px, 4.5vw, 52px);
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    h3 {
+      margin-bottom: 9px;
+      font-size: 20px;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 21px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 800;
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background 180ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .btn.primary {
+      border-color: transparent;
+      color: #04111f;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 18px 42px rgba(88, 166, 255, 0.24);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .metric {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-board {
+      position: relative;
+      min-height: 520px;
+    }
+
+    .glass-board {
+      position: absolute;
+      inset: 28px 0 0 0;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04)),
+        rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .glass-board::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+      opacity: 0.26;
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 2;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(8, 19, 35, 0.82);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .floating-card.main {
+      left: 8%;
+      right: 7%;
+      top: 76px;
+      min-height: 310px;
+      padding: 20px;
+    }
+
+    .floating-card.side {
+      right: -8px;
+      bottom: 36px;
+      width: 270px;
+      padding: 18px;
+    }
+
+    .floating-card.side-left {
+      left: -8px;
+      bottom: 80px;
+      width: 230px;
+      padding: 18px;
+    }
+
+    .fake-browser {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .verify-score {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .score-ring {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at center, #081323 55%, transparent 56%),
+        conic-gradient(var(--green) 0 78%, rgba(255, 255, 255, 0.14) 78% 100%);
+      box-shadow: inset 0 0 42px rgba(53, 211, 153, 0.18);
+    }
+
+    .score-ring b {
+      font-size: 42px;
+      letter-spacing: -0.08em;
+    }
+
+    .bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-head p {
+      max-width: 560px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .screen-card,
+    .feature-card,
+    .flow-card,
+    .deliverable-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--panel);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    .screen-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .screen-top p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .screen-actions {
+      display: flex;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      color: #cfe6ff;
+      border: 1px solid rgba(88, 166, 255, 0.24);
+      background: rgba(88, 166, 255, 0.1);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .frame-wrap {
+      position: relative;
+      height: 360px;
+      background: #07111f;
+    }
+
+    .frame-wrap iframe {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1440px;
+      height: 900px;
+      border: 0;
+      transform: translate(-50%, -50%) scale(0.36);
+      transform-origin: center;
+      pointer-events: none;
+      background: #07111f;
+    }
+
+    .frame-wrap.tall iframe {
+      transform: translate(-50%, -48%) scale(0.34);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 22px;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 15px;
+      background: rgba(88, 166, 255, 0.13);
+      border: 1px solid rgba(88, 166, 255, 0.2);
+      color: #a6d4ff;
+      font-size: 20px;
+    }
+
+    .feature-card p,
+    .flow-card p,
+    .deliverable-card p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .flow-card {
+      position: relative;
+      padding: 22px;
+      min-height: 180px;
+    }
+
+    .flow-card::after {
+      content: "→";
+      position: absolute;
+      top: 24px;
+      right: -18px;
+      color: rgba(255, 255, 255, 0.42);
+      font-size: 24px;
+      z-index: 2;
+    }
+
+    .flow-card:last-child::after {
+      display: none;
+    }
+
+    .flow-step {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #061320;
+      font-weight: 900;
+    }
+
+    .deliverables {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .deliverable-card {
+      padding: 26px;
+    }
+
+    .list {
+      display: grid;
+      gap: 14px;
+      padding: 0;
+      margin: 22px 0 0;
+      list-style: none;
+    }
+
+    .list li {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 12px;
+      color: #dbe9f8;
+    }
+
+    .list li::before {
+      content: "✓";
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(53, 211, 153, 0.16);
+      color: var(--green);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(var(--blue), var(--green));
+      border-radius: 999px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 2px 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 9px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.12);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item span {
+      color: var(--muted);
+    }
+
+    .footer {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+      padding: 52px 0 72px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .deliverables {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-board {
+        min-height: 480px;
+      }
+
+      .showcase-grid,
+      .feature-grid,
+      .flow {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .metric-grid,
+      .showcase-grid,
+      .feature-grid,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .hero-board {
+        min-height: 430px;
+      }
+
+      .floating-card.main {
+        left: 0;
+        right: 0;
+      }
+
+      .floating-card.side,
+      .floating-card.side-left {
+        display: none;
+      }
+
+      .verify-score {
+        grid-template-columns: 1fr;
+      }
+
+      .frame-wrap {
+        height: 300px;
+      }
+
+      .frame-wrap iframe {
+        transform: translate(-50%, -50%) scale(0.3);
+      }
+
+      .flow-card::after {
+        display: none;
+      }
+
+      .footer {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="nav" aria-label="作品集导航">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="DeepVerify Portfolio">
+          <span class="brand-mark">D</span>
+          <span>DeepVerify Portfolio</span>
+        </a>
+        <div class="nav-links">
+          <a href="#interfaces">界面矩阵</a>
+          <a href="#features">功能模块</a>
+          <a href="#flow">产品流程</a>
+          <a href="#deliverables">产出说明</a>
+          <a href="login.html">进入产品</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <span class="eyebrow">Truth Verification System · Product Case Study</span>
+          <h1 id="hero-title">把复杂核查流程，压缩成清晰可信的产品体验。</h1>
+          <p class="lead">
+            DeepVerify 是一个本地运行的网络信息核查原型，围绕“搜索、抓取、AI 检测、跨源比对、报告导出”
+            构建完整工作台。本作品集将现有产品界面整理成可展示、可跳转、可复用的案例页面。
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#interfaces">查看界面作品集</a>
+            <a class="btn" href="dashboard.html">打开 Dashboard</a>
+            <a class="btn" href="research.html">研究与算法</a>
+          </div>
+          <div class="metric-grid" aria-label="项目概要">
+            <div class="metric">
+              <strong>4</strong>
+              <span>核心入口界面</span>
+            </div>
+            <div class="metric">
+              <strong>8+</strong>
+              <span>产品功能模块</span>
+            </div>
+            <div class="metric">
+              <strong>1</strong>
+              <span>端到端核查流程</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-board" aria-hidden="true">
+          <div class="glass-board"></div>
+          <div class="floating-card main">
+            <div class="fake-browser">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <div class="verify-score">
+              <div class="score-ring"><b>92</b></div>
+              <div>
+                <h3>Verification Confidence</h3>
+                <p style="color: var(--muted); margin-bottom: 18px;">
+                  将多源证据、AI 痕迹、来源可信度和冲突信号汇总为可解释评分。
+                </p>
+                <div class="bars">
+                  <div class="bar"><span style="width: 86%;"></span></div>
+                  <div class="bar"><span style="width: 72%; background: linear-gradient(90deg, var(--blue), var(--purple));"></span></div>
+                  <div class="bar"><span style="width: 94%; background: linear-gradient(90deg, var(--green), var(--orange));"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Multi-Source Search</span>
+              <span class="chip">AI Detection</span>
+              <span class="chip">Crawler</span>
+              <span class="chip">Report Export</span>
+            </div>
+          </div>
+          <div class="floating-card side-left">
+            <h3>Source Map</h3>
+            <p style="color: var(--muted); margin: 0;">搜索引擎、网页抓取和媒体检测结果统一进入证据池。</p>
+          </div>
+          <div class="floating-card side">
+            <h3>Decision Ready</h3>
+            <p style="color: var(--muted); margin: 0;">从原始信息到结论报告，减少人工整理和重复跳转。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="interfaces" class="section" aria-labelledby="interfaces-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Interface Portfolio</span>
+            <h2 id="interfaces-title">产品界面矩阵</h2>
+          </div>
+          <p>
+            这里直接嵌入现有产品页面作为实时预览。它不是静态截图，所以后续你优化原页面，作品集也会自动同步呈现最新状态。
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="screen-card">
+            <div class="screen-top">
+              <div>
+                <h3>启动封面 / Splash</h3>
+                <p>建立产品第一印象，强调真相验证和科技感。</p>
+              </div>
+              <div class="screen-actions">
+                <a class="mini-btn" href="splash.html">打开</a>
+              </div>
+            </div>
+            <div class="frame-wrap">
+              <iframe src="splash.html" title="DeepVerify 启动封面预览" loading="lazy"></iframe>
+            </div>
+          </article>
+
+          <article class="screen-card">
+            <div class="screen-top">
+              <div>
+                <h3>登录界面 / Sign In</h3>
+                <p>账户、访客和 Demo 登录统一入口，降低试用门槛。</p>
+              </div>
+              <div class="screen-actions">
+                <a class="mini-btn" href="login.html">打开</a>
+              </div>
+            </div>
+            <div class="frame-wrap">
+              <iframe src="login.html" title="DeepVerify 登录界面预览" loading="lazy"></iframe>
+            </div>
+          </article>
+
+          <article class="screen-card">
+            <div class="screen-top">
+              <div>
+                <h3>注册界面 / Register</h3>
+                <p>精简注册字段，聚焦用户名、邮箱、密码三步完成。</p>
+              </div>
+              <div class="screen-actions">
+                <a class="mini-btn" href="register.html">打开</a>
+              </div>
+            </div>
+            <div class="frame-wrap">
+              <iframe src="register.html" title="DeepVerify 注册界面预览" loading="lazy"></iframe>
+            </div>
+          </article>
+
+          <article class="screen-card">
+            <div class="screen-top">
+              <div>
+                <h3>核查工作台 / Dashboard</h3>
+                <p>多源搜索、AI 检测、跨平台比对、报告和设置的统一控制台。</p>
+              </div>
+              <div class="screen-actions">
+                <a class="mini-btn" href="dashboard.html">打开</a>
+              </div>
+            </div>
+            <div class="frame-wrap tall">
+              <iframe src="dashboard.html" title="DeepVerify Dashboard 预览" loading="lazy"></iframe>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="features" class="section" aria-labelledby="features-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Product Modules</span>
+            <h2 id="features-title">核心功能模块</h2>
+          </div>
+          <p>
+            主工作台被整理成八个可讲述的产品能力，方便向团队、客户或作品集读者说明“这个系统解决了什么问题”。
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>多源实时搜索</h3>
+            <p>整合 Bocha、Tavily、SearXNG 等检索来源，减少用户在多个平台间来回复制关键词。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>AI 痕迹检测</h3>
+            <p>覆盖文本、图片、视频、音频等内容类型，为信息可信度判断提供机器生成线索。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🧭</div>
+            <h3>跨平台比对</h3>
+            <p>把同一事件的不同来源放入同一视图，帮助用户快速识别一致、缺失和冲突信息。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🕷️</div>
+            <h3>网页抓取</h3>
+            <p>从指定页面抓取正文、链接和结构化线索，让网页证据沉淀到统一核查链路中。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>可解释评分</h3>
+            <p>用总分、维度分、来源分和冲突提示把复杂判断变成可阅读的决策依据。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>报告导出</h3>
+            <p>把核查结果沉淀为 HTML、JSON、CSV 等格式，便于交付、复盘和后续审计。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🗃️</div>
+            <h3>本地数据管理</h3>
+            <p>使用本地持久化账号和核查数据，适合原型演示、离线试用和隐私敏感场景。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⚙️</div>
+            <h3>服务配置中心</h3>
+            <p>把 API 测试、配置保存、密钥管理和数据危险操作集中到设置界面。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">👤</div>
+            <h3>账户与访客体验</h3>
+            <p>支持注册、登录、Demo 和访客模式，让演示路径更短，也让真实用户路径更完整。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="flow" class="section" aria-labelledby="flow-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">User Journey</span>
+            <h2 id="flow-title">从信息输入到可信报告</h2>
+          </div>
+          <p>
+            作品集用四步表达产品主线：少讲技术堆栈，多讲用户如何完成一次核查。这也是评审者最容易理解的故事线。
+          </p>
+        </div>
+
+        <div class="flow">
+          <article class="flow-card">
+            <span class="flow-step">1</span>
+            <h3>输入线索</h3>
+            <p>用户输入关键词、链接或媒体内容，选择搜索、抓取或 AI 检测入口。</p>
+          </article>
+          <article class="flow-card">
+            <span class="flow-step">2</span>
+            <h3>收集证据</h3>
+            <p>系统从多个来源拉取结果，保留标题、摘要、来源、时间和原始链接。</p>
+          </article>
+          <article class="flow-card">
+            <span class="flow-step">3</span>
+            <h3>比对判断</h3>
+            <p>对相同事件的不同结果做一致性、冲突性、可信度和 AI 痕迹分析。</p>
+          </article>
+          <article class="flow-card">
+            <span class="flow-step">4</span>
+            <h3>生成报告</h3>
+            <p>输出可解释结论、评分、来源列表和建议动作，形成可交付成果。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="deliverables" class="section" aria-labelledby="deliverables-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Portfolio Output</span>
+            <h2 id="deliverables-title">本次作品集产出</h2>
+          </div>
+          <p>
+            这个页面可以直接作为作品集入口、项目展示页或 Demo 介绍页使用，也可以后续继续扩展截图、视频和案例数据。
+          </p>
+        </div>
+
+        <div class="deliverables">
+          <article class="deliverable-card">
+            <h3>交付内容</h3>
+            <ul class="list">
+              <li>新增独立作品集页面，集中展示所有核心产品界面。</li>
+              <li>为 Splash、登录、注册、Dashboard 提供实时页面预览和打开入口。</li>
+              <li>将主工作台功能整理为可讲述的产品模块和用户旅程。</li>
+              <li>保留静态部署友好特性：无需构建、无需后端即可打开作品集页面。</li>
+            </ul>
+          </article>
+
+          <article class="deliverable-card">
+            <h3>产品叙事结构</h3>
+            <div class="timeline" aria-label="作品集叙事结构">
+              <div class="timeline-item">
+                <strong>定位</strong>
+                <span>面向网络信息真实性核查的本地原型系统。</span>
+              </div>
+              <div class="timeline-item">
+                <strong>能力</strong>
+                <span>多源检索、网页抓取、AI 检测、跨源比对、报告导出。</span>
+              </div>
+              <div class="timeline-item">
+                <strong>体验</strong>
+                <span>降低重复跳转和手工整理，把核查链路集中到一个工作台。</span>
+              </div>
+              <div class="timeline-item">
+                <strong>价值</strong>
+                <span>让用户更快判断“这条信息是否可信、依据是什么、下一步怎么做”。</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>DeepVerify 产品作品集</strong>
+        <div>为本地原型项目生成的可展示案例页。</div>
+      </div>
+      <div>
+        <a href="review.html">研报复核</a> ·  · <a href="splash.html">产品首页</a> · <a href="#top">回到顶部 ↑</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

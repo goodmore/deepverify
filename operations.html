@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服务诊断 · DeepVerify</title>
+<script defer src="js/type-motion.js"></script><link rel="stylesheet" href="workspace.css?v=4.1">
+<body class="dv-page"><header><nav class="dv-nav"><strong><a href="splash.html">DEEPVERIFY</a></strong><a href="dashboard.html">核验工作台</a><a href="review.html">研报复核</a><a href="research.html">研究与算法</a><a href="operations.html" aria-current="page">服务诊断</a></nav></header>
+<main><div class="dv-head"><div><h1>服务诊断</h1><p id="stamp" role="status">正在读取本机服务…</p></div><button id="refresh">刷新状态</button></div>
+<div class="dv-grid" id="checks"></div>
+<section class="dv-panel"><a href="dashboard.html?tab=api">打开配置 ↗</a><h2>排查建议</h2><p>请通过 ./start.sh 启动项目，再从工作台访问本页。未配置服务端密钥时可在工作台的 API 管理中设置浏览器密钥。独立研报复核无需连接服务。</p><p>本页只查询当前服务的状态与公开配置，不读取浏览器密钥，不发起模型推理。模型和搜索渠道的实际可用性需在 API 管理中测试。</p></section></main>
+<script>
+const refresh=document.querySelector('#refresh'),stamp=document.querySelector('#stamp'),checks=document.querySelector('#checks');
+function panel(name,state,desc){
+ const section=document.createElement('section');section.className='dv-panel';
+ for(const [type,text] of [['small',name],['h2',state],['p',desc]]){
+  const el=document.createElement(type);el.textContent=text;section.append(el);
+ }
+ checks.append(section);
+}
+async function read(path){
+ if(location.protocol==='file:')return null;
+ try{
+ const res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(8000)});
+ return res.ok?await res.json():null;
+ }catch{return null}
+}
+async function update(){
+ refresh.disabled=true;checks.replaceChildren();stamp.textContent='正在刷新…';
+ const [s,c]=await Promise.all([read('/api/health'),read('/api/factcheck/config')]);
+ panel('01　工作台',s?.frontend==='ok'?'在线':'未确认','本地代理与网页服务');
+ panel('02　用户服务',s?.user_service===true||s?.user_service==='ok'?'在线':'未确认','登录与本地账户管理');
+ panel('03　核验引擎',c?.version||'未连接',c?.copyThreshold?'正文去重阈值 '+c.copyThreshold+' · 最多 '+c.maxEvidencePages+' 页证据':'等待新版引擎配置');
+ panel('04　正文提取',c?.ok?(c.extractorReady?'已加载':'未加载'):'未确认','检查 trafilatura 依赖');
+ panel('05　模型配置',c?.model||'未确认',c?.ok?(c.serverConfigured?'已配置服务端密钥':'未配置服务端密钥'):'未读取配置');
+ panel('06　检索预算',c?.ok?c.maxSearchQueries+' 次查询':'未确认','单次核查的搜索请求上限');
+ stamp.textContent='检查时间 '+new Date().toLocaleTimeString()+' · '+(s&&c?'已读取两个接口':'部分状态不可用，请检查启动方式');
+ refresh.disabled=false;
+}
+refresh.onclick=update;update();
+</script></body></html>

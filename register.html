@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepVerify - 注册</title>
+<script defer src="js/type-motion.js"></script>
+    <style>
+        :root { --ink:#111; --muted:#666; --line:#ddd; --paper:#fff; --soft:#f6f6f6; }
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px;
+            color: var(--ink); background-color: var(--paper);
+            background-image: linear-gradient(#00000008 1px, transparent 1px), linear-gradient(90deg, #00000008 1px, transparent 1px);
+            background-size: 48px 48px; font-family: Georgia, "Noto Serif SC", serif;
+        }
+        .card { width: min(100%, 480px); padding: 40px; border: 1px solid var(--ink); background: var(--paper); }
+        .toolbar { display:flex; justify-content:flex-end; margin-bottom:18px; }
+        .lang { border:1px solid var(--line); background:var(--paper); padding:7px 12px; cursor:pointer; }
+        h1 { margin:0; text-align:center; font-size:38px; }
+        .subtitle { margin:8px 0 32px; text-align:center; color:var(--muted); font:12px/1.5 monospace; letter-spacing:.12em; text-transform:uppercase; }
+        .message { display:none; margin-bottom:18px; padding:12px; border:1px solid; font:13px/1.5 monospace; }
+        .message.error { display:block; color:#b42318; background:#fff5f4; }
+        label { display:block; margin:0 0 7px; font:12px monospace; letter-spacing:.08em; text-transform:uppercase; }
+        input { width:100%; padding:13px; border:1px solid var(--line); font:16px Georgia, serif; }
+        input:focus { outline:2px solid var(--ink); outline-offset:-1px; }
+        .field { margin-bottom:18px; }
+        .hint { margin-top:6px; color:var(--muted); font:11px/1.4 monospace; }
+        button[type="submit"] { width:100%; margin-top:6px; padding:14px; border:1px solid var(--ink); background:var(--ink); color:white; cursor:pointer; font:13px monospace; letter-spacing:.08em; text-transform:uppercase; }
+        button:disabled { opacity:.55; cursor:wait; }
+        .login { margin:22px 0 0; text-align:center; color:var(--muted); font:12px monospace; }
+        a { color:var(--ink); text-underline-offset:4px; }
+        @media (max-width:540px) { .card { padding:28px 22px; } }
+    </style>
+<style>
+@media(prefers-reduced-motion:no-preference){
+article, .page-panel.active, #registerForm{animation:dvAcquire .32s ease-out both}
+@keyframes dvAcquire{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+}
+</style><link rel="stylesheet" href="experience.css"><script defer src="js/experience.js"></script></head>
+<body>
+    <main class="card">
+        <div class="toolbar"><button class="lang" id="langButton" type="button">EN</button></div>
+        <h1>DeepVerify</h1>
+        <p class="subtitle" data-text="subtitle">创建账户，立即开始事实核查</p>
+        <div id="message" class="message" role="alert"></div>
+        <form id="registerForm">
+            <div class="field">
+                <label for="username" data-text="username">用户名</label>
+                <input id="username" name="username" autocomplete="username" minlength="2" maxlength="40" required>
+            </div>
+            <div class="field">
+                <label for="email" data-text="email">邮箱</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+                <label for="password" data-text="password">密码</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                <div class="hint" data-text="passwordHint">至少 8 个字符</div>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" required style="width:16px;height:16px"><span data-text="agree">我同意</span><a href="login.html#terms" target="_blank" rel="noopener" data-text="terms">使用条款</a> · <a href="login.html#privacy" target="_blank" rel="noopener" data-text="privacy">隐私说明</a></label>
+            <button id="submitButton" type="submit" data-text="submit">注册并进入系统</button>
+        </form>
+        <p class="login"><a href="splash.html">DeepVerify</a> · <span data-text="hasAccount">已有账户？</span> <a href="login.html" data-text="login">直接登录</a></p>
+    </main>
+    <script src="js/auth.js"></script>
+    <script>
+        const copy = {
+            zh: { agree:'我同意',terms:'使用条款',privacy:'隐私说明', subtitle:'创建账户，立即开始事实核查', username:'用户名', email:'邮箱', password:'密码', passwordHint:'至少 8 个字符', submit:'注册并进入系统', working:'正在创建…', hasAccount:'已有账户？', login:'直接登录', fallback:'注册失败，请重试' },
+            en: { agree:'I agree to',terms:'Terms',privacy:'Privacy Notice', subtitle:'Create an account and start verifying', username:'Username', email:'Email', password:'Password', passwordHint:'At least 8 characters', submit:'Create account', working:'Creating…', hasAccount:'Already registered?', login:'Sign in', fallback:'Registration failed. Please try again.' }
+        };
+        let lang = ['en','ja','es'].includes(localStorage.getItem('deepverify_lang')) ? 'en' : 'zh';
+
+        function renderLanguage() {
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            document.getElementById('langButton').textContent = lang === 'zh' ? 'EN' : '中文';
+            document.querySelectorAll('[data-text]').forEach(element => {
+                element.textContent = copy[lang][element.dataset.text];
+            });
+        }
+
+        document.getElementById('langButton').addEventListener('click', () => {
+            lang = lang === 'zh' ? 'en' : 'zh';
+            localStorage.setItem('deepverify_lang', lang);
+            renderLanguage();
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async event => {
+            event.preventDefault();
+            const button = document.getElementById('submitButton');
+            const message = document.getElementById('message');
+            button.disabled = true;
+            button.textContent = copy[lang].working;
+            message.className = 'message';
+            try {
+                const data = await DeepVerifyAuth.request('/api/auth/register', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        username: document.getElementById('username').value.trim(),
+                        email: document.getElementById('email').value.trim(),
+                        password: document.getElementById('password').value
+                    })
+                });
+                DeepVerifyAuth.saveSession(data,{remember:false});
+                localStorage.setItem("dv-session-change",Date.now());DeepVerifyAuth.goToDashboard();
+            } catch (error) {
+                message.textContent = error.message || copy[lang].fallback;
+                message.className = 'message error';
+            } finally {
+                button.disabled = false;
+                button.textContent = copy[lang].submit;
+            }
+        });
+
+        renderLanguage();
+    </script>
+</body>
+</html>

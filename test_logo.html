@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Test Logo Display</h1>
+<p>Direct img tag:</p>
+<img src="logo.png" style="width:100px;height:100px;border:1px solid red">
+<p>Base64 encoded:</p>
+<img id="base64img" style="width:100px;height:100px;border:1px solid blue">
+<script>
+fetch('logo.png')
+  .then(r => r.blob())
+  .then(blob => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      document.getElementById('base64img').src = reader.result;
+    };
+    reader.readAsDataURL(blob);
+  })
+  .catch(e => console.error('Fetch error:', e));
+</script>
+</body>
+</html>

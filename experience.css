@@ -1,0 +1,86 @@
+.dv-language,.dv-control{font:500 13px/1.3 system-ui,sans-serif;letter-spacing:0;background:#fff;color:#181818;border:1px solid #c7c7c7;border-radius:6px;padding:9px 13px;width:auto;cursor:pointer;min-height:38px}
+.dv-language{max-width:125px}
+.dv-controls,.dv-layout,.dv-move,.dv-start{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.dv-layout,.dv-move{justify-content:flex-end}
+body>.dv-layout,body>.dv-move{max-width:1200px;margin:14px auto;padding-inline:5vw}
+.dv-move{position:relative;z-index:1;margin-bottom:4px}
+.dv-move:not([hidden])+*{scroll-margin-top:155px;outline:1px dashed #888;outline-offset:3px}
+.dv-layout [hidden],.dv-move[hidden],.dv-start [hidden],.dv-control[hidden],#lang[hidden],#langButton[hidden]{display:none!important}
+.dv-control:disabled{opacity:.4;cursor:default}
+.dv-control:hover:not(:disabled),.dv-language:focus-visible{border-color:#111}
+.dv-controls small{color:#656565;font:12px system-ui}
+#paper-list summary{grid-template-columns:40px minmax(0,1fr) auto 24px!important}
+#paper-list summary strong,#papers h2,.paper-body h3{overflow-wrap:anywhere}
+#paper-list summary small{grid-area:auto}
+#paper-list code,#papers code{align-self:start;white-space:normal;overflow-wrap:anywhere}
+#paper-list+.dv-control,#papers+.dv-control{display:block;margin:28px auto}
+#papers a{float:none}
+#papers h3{font:italic 17px/1.45 Georgia,serif}
+#papers .dv-panel{min-width:0}
+body>.section-divider{display:none}
+#features,#research,#workflow,#examples{scroll-margin-top:72px;padding:clamp(58px,7vw,104px) 0;border-top:1px solid #ddd}
+#workflow .workflow-grid{gap:16px;align-items:start}
+#workflow .workflow-step{border-top:1px solid #222;text-align:left;min-width:0}
+#workflow summary{cursor:pointer;list-style:none;padding:18px 12px 22px 2px;position:relative}
+#workflow summary::-webkit-details-marker{display:none}
+#workflow summary:after{content:'+';position:absolute;right:10px;top:18px;font:25px Georgia;transition:transform .25s}
+#workflow [open] summary:after{transform:rotate(45deg)}
+#workflow .workflow-step:after{display:none}
+#workflow summary span{display:block}
+#workflow .step-number{font:italic 36px Georgia;color:#777}
+#workflow .step-title{margin:18px 0 8px;line-height:1.4}
+#workflow .step-desc,#workflow .case{font:14px/1.8 system-ui;color:#555}
+#workflow .case{margin:0;padding:16px;background:#111;color:white}
+#features .feature-card,.action-cards-wrapper .action-card{height:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+#features .feature-card .feature-icon,.action-card .dv-icon{flex:none}
+.feature-title,.action-title{line-height:1.4}
+@media(prefers-reduced-motion:no-preference){
+ .feature-icon,.tool-index,.dv-no,.step-number{transition:transform .35s ease,color .3s}
+ .feature-card:is(:hover,:focus-visible) .feature-icon{transform:rotate(-8deg) scale(1.09)}
+ .feature-card:hover .tool-index,.action-card:hover .dv-no{transform:translate(3px,-3px)}
+ #workflow summary:hover .step-number{transform:translateX(6px);color:#111}
+ .workflow-step[open] .case,#paper-list details[open] .paper-body{animation:dv-in .35s ease-out}
+ @keyframes dv-in{from{opacity:0;translate:0 7px}to{opacity:1;translate:none}}
+}
+body:has(#form),body:has(#registerForm){background:white}
+body:has(#form) article,body:has(#registerForm) main{border:1px solid #bbb;border-radius:10px;box-shadow:0 16px 54px #1111}
+#heading,.sidebar-brand,#panel-dashboard h1.section-title,body:has(#registerForm) h1{font-family:Georgia,"Songti SC",serif;font-weight:700;letter-spacing:-.035em}
+#form .primary,#form .field,#form .box,#other .guest,#tabs,#tabs button{border-radius:6px}
+#panel-dashboard .section-header{margin:0 0 18px}
+#panel-dashboard .section-title{font-size:clamp(30px,4vw,48px);line-height:1.2}
+#panel-dashboard .dv-start{margin:0 0 18px}
+#panel-dashboard .stat-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#panel-dashboard .stats-bar,#panel-dashboard .action-cards-wrapper,#panel-dashboard .dv-recent{margin:0 0 26px}
+#panel-dashboard .action-cards-wrapper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#panel-dashboard .dv-layout{margin:-2px 0 12px}
+#panel-dashboard .btn,.dv-links a,.dv-links button,.header-actions .header-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.3;margin:0;border-radius:5px}
+.header-actions,.dv-links,.card-header{align-items:center;gap:10px}
+#panel-dashboard .card-title{margin:0;font-size:18px}
+.dv-recent{width:100%}
+.dv-record{display:flex;align-items:center;gap:14px;border:0;border-top:1px solid #ddd;width:100%;padding:16px 20px;background:white;color:#111;font:14px/1.6 system-ui;text-align:left;cursor:pointer}
+.dv-record:hover{background:#f4f4f4}
+.dv-record strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dv-record small{color:#666}
+#factcheckRecentRows>p{padding:24px;color:#666}
+@media(max-width:1100px){#panel-dashboard .action-cards-wrapper{grid-template-columns:repeat(2,minmax(0,1fr))}.navbar .nav-links{display:none}}
+@media(max-width:680px){
+#panel-dashboard .action-cards-wrapper{grid-template-columns:1fr}
+#paper-list summary{grid-template-columns:25px 1fr 20px!important}
+#paper-list summary small:first-of-type{grid-area:2/2/3/3}
+.dv-language{max-width:96px;padding:6px;font-size:12px}
+.navbar-content,.header-actions{gap:6px}
+.navbar .nav-logo{font-size:15px}.navbar .nav-cta{font-size:12px;padding:10px}
+.dv-record{gap:6px;padding:12px}.dv-record small{display:none}
+#panel-dashboard .stats-bar{display:grid;grid-template-columns:1fr 1fr}
+}
+.dv-layout.editing{position:sticky;top:82px;z-index:15;background:#fffffff5;padding-block:8px;border-bottom:1px solid #ddd}
+#panel-dashboard .dv-layout.editing{top:0}
+.dv-layout.editing+.dv-move{margin-top:6px}
+#workflow summary:focus-visible,.dv-record:focus-visible,.dv-control:focus-visible{outline:2px solid #111;outline-offset:3px}
+#workflow .step-title{padding-right:4px}
+#workflow .step-desc{display:block}
+#paper-list .paper-body>div:only-child{grid-column:1/-1}
+@media(prefers-reduced-motion:no-preference){
+ .dv-reveal{animation:dv-in .54s cubic-bezier(.18,.72,.21,1) both;animation-delay:var(--delay,0ms)}
+ .dv-record:hover strong{transform:translateX(3px)}.dv-record strong{transition:transform .18s}
+}

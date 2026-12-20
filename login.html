@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · DeepVerify</title>
+<script defer src="js/type-motion.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#191b1e;background:radial-gradient(ellipse at 50% 15%,white 25%,#f1f3f5);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100svh}
+header,footer,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header,footer{padding:22px 5vw}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{font:inherit}button{background:none;border:none;padding:0}
+.brand{font:bold 25px Georgia;letter-spacing:-1px}.pill{padding:5px 15px;border:1px solid #d9dde0;border-radius:30px}
+main{display:grid;place-items:center;min-height:calc(100svh - 150px);padding:12px}
+article,dialog{background:white;border:1px solid #e3e6e9;border-radius:26px;width:min(448px,100%);padding:clamp(22px,5vw,40px);box-shadow:0 20px 60px #2233440a}
+dialog::backdrop{background:#12223555}h1{font-size:29px;line-height:1.25;margin:0 0 10px;letter-spacing:-.8px}p,footer,.small{color:#606771;font-size:13px;margin:0}nav{margin:24px 0 18px;background:#f2f3f5;border-radius:13px;padding:4px;gap:0}nav button{flex:1;padding:9px;color:#616670;border-radius:10px}nav [aria-pressed=true]{color:#111;background:white;box-shadow:0 1px 5px #0001;font-weight:600}
+label{display:block;margin:15px 0 6px}.box,input.field{border:1px solid #d8dcdf;border-radius:12px;padding:0 14px;height:48px;width:100%;background:white}
+input{border:none;min-width:0;flex:1;font-size:16px;accent-color:#111}.box input{outline:none}.box:focus-within,input.field:focus{outline:2px solid #555;outline-offset:1px}
+.box button,.box span{white-space:nowrap;font-weight:500}.box span{padding-right:10px;border-right:1px solid #ddd}
+.primary,.guest{border-radius:12px;width:100%;padding:13px;font-weight:600;background:#191b1e;color:white}.guest{background:white;color:#26282b;border:1px solid #ddd;margin-top:10px}
+button:disabled{opacity:.5;cursor:default}.small a,.small button,.under{text-decoration:underline;text-underline-offset:3px}
+#status{color:#95360e;margin:10px 0}#notice{margin-top:12px}#register{text-align:center;margin-top:19px}.consent{display:flex;align-items:flex-start;gap:6px;margin:18px 0}.consent input{flex:none;margin:4px 0;width:15px;height:15px}
+[hidden]{display:none!important}footer{flex-wrap:wrap;font-size:12px}button:hover:not(:disabled),a:hover{opacity:.75}
+</style><style>
+@media(prefers-reduced-motion:no-preference){
+article, .page-panel.active, #registerForm{animation:dvAcquire .32s ease-out both}
+@keyframes dvAcquire{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+}
+</style><style>body{isolation:isolate}.flow-grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.63;mask-image:linear-gradient(transparent,black 25%,black 76%,transparent)}</style><link rel="stylesheet" href="experience.css"><script defer src="js/experience.js"></script></head>
+<body><canvas class="flow-grid" aria-hidden="true"></canvas><script defer src="js/flow-grid.js"></script>
+
+<header><a class="brand" href="splash.html">DeepVerify</a><button id="lang" class="pill">EN</button></header>
+<main><article>
+<h1 id="heading"></h1><p id="intro"></p>
+<nav id="tabs"><button id="mailTab" data-en="Email">邮箱登录</button><button id="phoneTab" data-en="SMS code">短信登录</button></nav>
+<form id="form">
+<div id="mail"><label for="email" data-en="Email address">邮箱地址</label><input class="field" id="email" type="email" autocomplete="username" placeholder="name@company.com" required></div>
+<div id="pwd"><label for="password" data-en="Account password">账户密码</label><div class="box row"><input type="password" autocomplete="current-password" id="password" required><button type="button" id="show"></button></div></div>
+<div id="mobile" hidden>
+<label for="phone" data-en="Mobile number · Mainland China">手机号码 · 中国大陆</label>
+<div class="box row"><span>+86</span><input id="phone" autocomplete="tel-national" inputmode="tel" type="tel" pattern="1[3-9][0-9]{9}" maxlength="11" required></div>
+<label for="code" data-en="6-digit code">六位验证码</label>
+<div class="box row"><input id="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required><button id="send" type="button"></button></div>
+<p id="notice" aria-live="polite"></p></div>
+<div class="small consent"><input id="agree" type="checkbox" required aria-labelledby="consentText"><span id="consentText"><label style="display:inline" for="agree" data-en="I agree to the ">我已阅读并同意</label><button type="button" id="terms" data-en="Terms of Use">《使用条款》</button><span data-en=" and ">和</span><button type="button" id="privacy" data-en="Privacy Notice">《隐私说明》</button></span></div>
+<p id="status" role="alert"></p>
+<button class="primary" id="submit"></button>
+</form>
+<div id="other"><a class="guest" style="display:block;text-align:center" href="research.html" data-en="Explore public research">浏览公开研究</a>
+<p class="small" id="register"><span data-en="New to DeepVerify? ">还没有账户？</span><a href="register.html" data-en="Register with email">使用邮箱注册</a></p></div>
+</article></main>
+<footer><a id="back" href="splash.html" data-en="← Back to home">← 返回首页</a></footer>
+<dialog id="info"><h2 id="caption"></h2><p id="policy"></p><br><button class="primary" id="close" data-en="Close">关闭</button></dialog>
+<script src="js/auth.js"></script>
+<script>
+const $=id=>document.getElementById(id), auth=DeepVerifyAuth, query=new URLSearchParams(location.search);
+const bind=query.get('mode')==='bind';
+let en=['en','ja','es'].includes(localStorage.getItem('deepverify_lang')), mobile=bind||query.get('mode')==='sms';
+let ready=false,busy=false,rid='',retry=0,expiry=0,policy='';
+const t=(zh,eng)=>en?eng:zh;
+document.querySelectorAll('[data-en]').forEach(el=>el.dataset.zh=el.textContent);
+function legal(kind){
+ policy=kind;
+ $('caption').textContent=$(kind).textContent+t(' · 试点草案',' · Pilot draft');
+ $('policy').textContent=kind==='terms'?t('仅使用获授权的材料。核验结果供人工复核，请勿直接用于对个人或机构作出决定。请妥善保管密码和验证码，公用设备使用后请退出。','Use authorized material only. Review findings before making decisions about people or organizations. Keep credentials private and sign out on shared devices.'):
+ t('账户服务保存账户资料和登录标识。短信登录时，手机号和验证码会提交给阿里云号码认证服务。应用保存手机号的带密钥摘要用于识别账户。报告保存在当前浏览器。启用联网检索时，查询内容可能发送给所选服务商。','The account service stores account details and identifiers. SMS sign-in shares your number and code with Alibaba Cloud for verification. The app retains a keyed digest of the number. Reports stay in this browser. Online search may send queries to your selected provider.');
+ if(!$('info').open)$('info').showModal();
+}
+function tick(){
+ const sec=Math.max(0,Math.ceil((retry-Date.now())/1000));
+ $('send').disabled=busy||!ready||!!sec;
+ $('send').textContent=sec?sec+t(' 秒后重发','s to resend'):t('获取验证码','Send code');
+ $('submit').disabled=busy||(mobile&&(!ready||!rid||Date.now()>=expiry));
+ $('notice').textContent=!ready?t('短信服务暂未开通，请使用邮箱登录。','SMS is unavailable. Please sign in with email.'):!rid?t('验证码 5 分钟内有效，请勿转发。','Codes expire in 5 minutes. Never share your code.'):Date.now()>=expiry?t('验证码已过期，请重新获取。','Code expired. Request a new one.'):t('已提交发送请求，请查收尾号 ','Request accepted for •••• ')+$('phone').value.slice(-4)+t(' 的短信，5 分钟内有效。',' · valid for 5 minutes.');
+}
+function paint(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ document.querySelectorAll('[data-en]').forEach(el=>el.textContent=en?el.dataset.en:el.dataset.zh);
+ $('lang').textContent=t('EN','中文');
+ $('heading').textContent=bind?t('绑定手机号','Link a mobile number'):t('登录 DeepVerify','Sign in to DeepVerify');
+ document.title=$('heading').textContent;
+ $('intro').textContent=bind?t('输入当前账户密码，再验证手机号。绑定后仍可使用原账户的本地报告。','Confirm your password and number to keep using the same local reports.'):mobile?t('首次验证将创建账户。已有邮箱账户？请先用邮箱登录，再到账户页绑定手机号。','First use creates an account. Already registered? Sign in with email and link your number in Account.'):t('进入你的事实核验工作台。','Open your fact-checking workspace.');
+ $('tabs').hidden=$('other').hidden=bind;
+ $('mailTab').setAttribute('aria-pressed',!mobile);
+ $('phoneTab').setAttribute('aria-pressed',mobile);
+ $('mail').hidden=$('email').disabled=mobile;
+ $('pwd').hidden=$('password').disabled=mobile&&!bind;
+ $('mobile').hidden=$('phone').disabled=$('code').disabled=!mobile;
+ $('show').textContent=$('password').type==='password'?t('显示','Show'):t('隐藏','Hide');
+ $('submit').setAttribute('aria-busy',busy);$('submit').textContent=busy?t('处理中…','Working…'):bind?t('确认绑定','Link number'):mobile?t('验证并登录','Verify and sign in'):t('登录','Sign in');
+ if(bind){$('back').href='dashboard.html?tab=profile';$('back').textContent=t('← 返回账户','← Account')}
+ if($('info').open)legal(policy);
+ tick();
+}
+function resetCode(){rid='';$('code').value='';$('status').textContent='';tick()}
+function switchMode(value){if(!busy){mobile=value;resetCode();$('password').value='';$('password').type='password';paint()}}
+$('mailTab').onclick=()=>switchMode(false);
+$('phoneTab').onclick=()=>switchMode(true);
+$('phone').oninput=resetCode;
+$('lang').onclick=()=>{en=!en;localStorage.setItem('deepverify_lang',en?'en':'zh');$('status').textContent='';paint()};
+$('show').onclick=()=>{$('password').type=$('password').type==='password'?'text':'password';paint()};
+$('terms').onclick=()=>legal('terms');$('privacy').onclick=()=>legal('privacy');$('close').onclick=()=>$('info').close();
+async function action(send){
+ if(busy)return;
+ if(send&&(!ready||Date.now()<retry||!$('phone').reportValidity()||(bind&&!$('password').reportValidity())||!$('agree').reportValidity()))return;
+ const body=mobile?{phone:$('phone').value,purpose:bind?'bind':'login'}:{email:$('email').value.trim(),password:$('password').value};
+ if(mobile){
+  if(send){resetCode();if(bind)body.password=$('password').value}
+  else if(!rid||Date.now()>=expiry)return;
+  else Object.assign(body,{request_id:rid,code:$('code').value});
+ }
+ busy=true;$('phone').readOnly=true;$('status').textContent='';paint();
+ try{
+  const data=await auth.request('/api/auth/'+(mobile?(send?'sms/send':'sms/verify'):'login'),{method:'POST',body:JSON.stringify(body)});
+  if(send){rid=data.request_id;retry=Date.now()+data.retry_after*1000;expiry=Date.now()+data.expires_in*1000;$('code').focus();return}
+  if(bind){location.replace('dashboard.html?tab=profile&linked=1');return}
+  auth.saveSession(data,{remember:false});localStorage.setItem("dv-session-change",Date.now());auth.goToDashboard();
+ }catch(e){
+  const errors={limited:t('请求过于频繁，请稍后重试。','Too many requests. Try later.'),password:t('账户密码有误。','Check your password.'),conflict:t('号码或账户已绑定，请勿重复绑定。','This number or account is already linked.'),invalid_code:t('验证码有误或失效，请检查或重新获取。','Invalid or expired code. Check it or request another.')};
+  $('status').textContent=errors[e.message]||(!mobile?t('登录失败，请检查邮箱、密码或服务状态。','Check your email, password and service status.'):t('请求失败，请检查登录状态和短信服务。','Check your session and SMS availability.'));
+ }finally{busy=false;$('phone').readOnly=false;paint()}
+}
+$('send').onclick=()=>action(true);
+$('form').onsubmit=e=>{e.preventDefault();action(false)};
+if(query.has('next'))$('register').querySelector('a').href='register.html?next='+encodeURIComponent(query.get('next'));
+paint();setInterval(tick,1000);
+if(['terms','privacy'].includes(location.hash.slice(1)))legal(location.hash.slice(1));
+auth.request('/api/auth/sms/config').then(data=>{ready=data.enabled===true;tick()}).catch(()=>{});
+</script></body></html>

@@ -1,1045 +1,238 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DeepVerify 产品作品集</title>
-<script defer src="js/type-motion.js"></script>
-  <meta
-    name="description"
-    content="DeepVerify 产品界面作品集：真相验证系统的界面矩阵、核心流程、功能模块与优化成果。"
-  />
-  <style>
-    :root {
-      --bg: #07111f;
-      --bg-soft: #0d1b2f;
-      --panel: rgba(255, 255, 255, 0.08);
-      --panel-strong: rgba(255, 255, 255, 0.12);
-      --text: #f7fbff;
-      --muted: #a9b9cc;
-      --line: rgba(255, 255, 255, 0.14);
-      --blue: #58a6ff;
-      --cyan: #22d3ee;
-      --green: #35d399;
-      --orange: #ffb86b;
-      --purple: #b794f6;
-      --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
-      --radius-lg: 28px;
-      --radius-md: 20px;
-      --radius-sm: 14px;
-      --max: 1180px;
-      color-scheme: dark;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family:
-        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-        sans-serif;
-      background:
-        radial-gradient(circle at 8% 10%, rgba(88, 166, 255, 0.22), transparent 34%),
-        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.2), transparent 32%),
-        radial-gradient(circle at 50% 70%, rgba(183, 148, 246, 0.12), transparent 38%),
-        linear-gradient(180deg, #07111f 0%, #07111f 52%, #0b1422 100%);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .page {
-      overflow: hidden;
-    }
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(18px);
-      background: rgba(7, 17, 31, 0.76);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      width: min(100% - 32px, var(--max));
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 72px;
-      gap: 24px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      box-shadow: 0 12px 36px rgba(34, 211, 238, 0.28);
-      color: #04111f;
-      font-weight: 900;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .nav-links a {
-      padding: 9px 12px;
-      border-radius: 999px;
-    }
-
-    .nav-links a:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-    }
-
-    .hero,
-    .section {
-      width: min(100% - 32px, var(--max));
-      margin: 0 auto;
-    }
-
-    .hero {
-      min-height: 660px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.98fr);
-      align-items: center;
-      gap: 48px;
-      padding: 76px 0 58px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border: 1px solid rgba(88, 166, 255, 0.32);
-      border-radius: 999px;
-      background: rgba(88, 166, 255, 0.1);
-      color: #c8e2ff;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1 {
-      margin: 22px 0 18px;
-      font-size: clamp(44px, 7vw, 86px);
-      line-height: 0.95;
-      letter-spacing: -0.075em;
-    }
-
-    h2 {
-      margin-bottom: 14px;
-      font-size: clamp(30px, 4.5vw, 52px);
-      line-height: 1;
-      letter-spacing: -0.055em;
-    }
-
-    h3 {
-      margin-bottom: 9px;
-      font-size: 20px;
-      letter-spacing: -0.025em;
-    }
-
-    .lead {
-      max-width: 720px;
-      color: var(--muted);
-      font-size: clamp(17px, 2vw, 21px);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.08);
-      font-weight: 800;
-      transition:
-        transform 180ms ease,
-        border-color 180ms ease,
-        background 180ms ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.34);
-      background: rgba(255, 255, 255, 0.13);
-    }
-
-    .btn.primary {
-      border-color: transparent;
-      color: #04111f;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      box-shadow: 0 18px 42px rgba(88, 166, 255, 0.24);
-    }
-
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 36px;
-    }
-
-    .metric {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.07);
-    }
-
-    .metric strong {
-      display: block;
-      font-size: 26px;
-      line-height: 1;
-      letter-spacing: -0.05em;
-    }
-
-    .metric span {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .hero-board {
-      position: relative;
-      min-height: 520px;
-    }
-
-    .glass-board {
-      position: absolute;
-      inset: 28px 0 0 0;
-      border: 1px solid var(--line);
-      border-radius: 34px;
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04)),
-        rgba(255, 255, 255, 0.06);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .glass-board::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 52px 52px;
-      mask-image: linear-gradient(to bottom, black, transparent 88%);
-      opacity: 0.26;
-    }
-
-    .floating-card {
-      position: absolute;
-      z-index: 2;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: rgba(8, 19, 35, 0.82);
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(18px);
-      overflow: hidden;
-    }
-
-    .floating-card.main {
-      left: 8%;
-      right: 7%;
-      top: 76px;
-      min-height: 310px;
-      padding: 20px;
-    }
-
-    .floating-card.side {
-      right: -8px;
-      bottom: 36px;
-      width: 270px;
-      padding: 18px;
-    }
-
-    .floating-card.side-left {
-      left: -8px;
-      bottom: 80px;
-      width: 230px;
-      padding: 18px;
-    }
-
-    .fake-browser {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .verify-score {
-      display: grid;
-      grid-template-columns: 150px minmax(0, 1fr);
-      gap: 20px;
-      align-items: center;
-    }
-
-    .score-ring {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(circle at center, #081323 55%, transparent 56%),
-        conic-gradient(var(--green) 0 78%, rgba(255, 255, 255, 0.14) 78% 100%);
-      box-shadow: inset 0 0 42px rgba(53, 211, 153, 0.18);
-    }
-
-    .score-ring b {
-      font-size: 42px;
-      letter-spacing: -0.08em;
-    }
-
-    .bars {
-      display: grid;
-      gap: 12px;
-    }
-
-    .bar {
-      height: 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.11);
-      overflow: hidden;
-    }
-
-    .bar span {
-      display: block;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--cyan), var(--green));
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .chip {
-      padding: 7px 10px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.06);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .section {
-      padding: 72px 0;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 28px;
-    }
-
-    .section-head p {
-      max-width: 560px;
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .screen-card,
-    .feature-card,
-    .flow-card,
-    .deliverable-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: var(--panel);
-      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.18);
-      overflow: hidden;
-    }
-
-    .screen-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 20px 20px 16px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .screen-top p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .screen-actions {
-      display: flex;
-      gap: 8px;
-      flex: 0 0 auto;
-    }
-
-    .mini-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 32px;
-      padding: 0 11px;
-      border-radius: 999px;
-      color: #cfe6ff;
-      border: 1px solid rgba(88, 166, 255, 0.24);
-      background: rgba(88, 166, 255, 0.1);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .frame-wrap {
-      position: relative;
-      height: 360px;
-      background: #07111f;
-    }
-
-    .frame-wrap iframe {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 1440px;
-      height: 900px;
-      border: 0;
-      transform: translate(-50%, -50%) scale(0.36);
-      transform-origin: center;
-      pointer-events: none;
-      background: #07111f;
-    }
-
-    .frame-wrap.tall iframe {
-      transform: translate(-50%, -48%) scale(0.34);
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .feature-card {
-      padding: 22px;
-    }
-
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-      border-radius: 15px;
-      background: rgba(88, 166, 255, 0.13);
-      border: 1px solid rgba(88, 166, 255, 0.2);
-      color: #a6d4ff;
-      font-size: 20px;
-    }
-
-    .feature-card p,
-    .flow-card p,
-    .deliverable-card p {
-      color: var(--muted);
-      margin-bottom: 0;
-    }
-
-    .flow {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .flow-card {
-      position: relative;
-      padding: 22px;
-      min-height: 180px;
-    }
-
-    .flow-card::after {
-      content: "→";
-      position: absolute;
-      top: 24px;
-      right: -18px;
-      color: rgba(255, 255, 255, 0.42);
-      font-size: 24px;
-      z-index: 2;
-    }
-
-    .flow-card:last-child::after {
-      display: none;
-    }
-
-    .flow-step {
-      display: inline-grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      margin-bottom: 18px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #061320;
-      font-weight: 900;
-    }
-
-    .deliverables {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .deliverable-card {
-      padding: 26px;
-    }
-
-    .list {
-      display: grid;
-      gap: 14px;
-      padding: 0;
-      margin: 22px 0 0;
-      list-style: none;
-    }
-
-    .list li {
-      display: grid;
-      grid-template-columns: 28px minmax(0, 1fr);
-      gap: 12px;
-      color: #dbe9f8;
-    }
-
-    .list li::before {
-      content: "✓";
-      width: 24px;
-      height: 24px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: rgba(53, 211, 153, 0.16);
-      color: var(--green);
-      font-weight: 900;
-      font-size: 13px;
-    }
-
-    .timeline {
-      position: relative;
-      display: grid;
-      gap: 18px;
-      padding-left: 24px;
-    }
-
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 6px;
-      bottom: 6px;
-      width: 2px;
-      background: linear-gradient(var(--blue), var(--green));
-      border-radius: 999px;
-    }
-
-    .timeline-item {
-      position: relative;
-      padding: 2px 0;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -22px;
-      top: 9px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.12);
-    }
-
-    .timeline-item strong {
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .timeline-item span {
-      color: var(--muted);
-    }
-
-    .footer {
-      width: min(100% - 32px, var(--max));
-      margin: 0 auto;
-      padding: 52px 0 72px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .footer strong {
-      color: var(--text);
-    }
-
-    @media (max-width: 980px) {
-      .hero,
-      .deliverables {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: auto;
-      }
-
-      .hero-board {
-        min-height: 480px;
-      }
-
-      .showcase-grid,
-      .feature-grid,
-      .flow {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .nav-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 16px 0;
-      }
-
-      .nav-links {
-        width: 100%;
-        overflow-x: auto;
-        padding-bottom: 4px;
-      }
-
-      .metric-grid,
-      .showcase-grid,
-      .feature-grid,
-      .flow {
-        grid-template-columns: 1fr;
-      }
-
-      .section-head {
-        display: block;
-      }
-
-      .hero {
-        padding-top: 52px;
-      }
-
-      .hero-board {
-        min-height: 430px;
-      }
-
-      .floating-card.main {
-        left: 0;
-        right: 0;
-      }
-
-      .floating-card.side,
-      .floating-card.side-left {
-        display: none;
-      }
-
-      .verify-score {
-        grid-template-columns: 1fr;
-      }
-
-      .frame-wrap {
-        height: 300px;
-      }
-
-      .frame-wrap iframe {
-        transform: translate(-50%, -50%) scale(0.3);
-      }
-
-      .flow-card::after {
-        display: none;
-      }
-
-      .footer {
-        display: block;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
-    <nav class="nav" aria-label="作品集导航">
-      <div class="nav-inner">
-        <a class="brand" href="#top" aria-label="DeepVerify Portfolio">
-          <span class="brand-mark">D</span>
-          <span>DeepVerify Portfolio</span>
-        </a>
-        <div class="nav-links">
-          <a href="#interfaces">界面矩阵</a>
-          <a href="#features">功能模块</a>
-          <a href="#flow">产品流程</a>
-          <a href="#deliverables">产出说明</a>
-          <a href="login.html">进入产品</a>
-        </div>
-      </div>
-    </nav>
-
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <span class="eyebrow">Truth Verification System · Product Case Study</span>
-          <h1 id="hero-title">把复杂核查流程，压缩成清晰可信的产品体验。</h1>
-          <p class="lead">
-            DeepVerify 是一个本地运行的网络信息核查原型，围绕“搜索、抓取、AI 检测、跨源比对、报告导出”
-            构建完整工作台。本作品集将现有产品界面整理成可展示、可跳转、可复用的案例页面。
-          </p>
-          <div class="hero-actions">
-            <a class="btn primary" href="#interfaces">查看界面作品集</a>
-            <a class="btn" href="dashboard.html">打开 Dashboard</a>
-            <a class="btn" href="research.html">研究与算法</a>
-          </div>
-          <div class="metric-grid" aria-label="项目概要">
-            <div class="metric">
-              <strong>4</strong>
-              <span>核心入口界面</span>
-            </div>
-            <div class="metric">
-              <strong>8+</strong>
-              <span>产品功能模块</span>
-            </div>
-            <div class="metric">
-              <strong>1</strong>
-              <span>端到端核查流程</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-board" aria-hidden="true">
-          <div class="glass-board"></div>
-          <div class="floating-card main">
-            <div class="fake-browser">
-              <span class="dot"></span>
-              <span class="dot"></span>
-              <span class="dot"></span>
-            </div>
-            <div class="verify-score">
-              <div class="score-ring"><b>92</b></div>
-              <div>
-                <h3>Verification Confidence</h3>
-                <p style="color: var(--muted); margin-bottom: 18px;">
-                  将多源证据、AI 痕迹、来源可信度和冲突信号汇总为可解释评分。
-                </p>
-                <div class="bars">
-                  <div class="bar"><span style="width: 86%;"></span></div>
-                  <div class="bar"><span style="width: 72%; background: linear-gradient(90deg, var(--blue), var(--purple));"></span></div>
-                  <div class="bar"><span style="width: 94%; background: linear-gradient(90deg, var(--green), var(--orange));"></span></div>
-                </div>
-              </div>
-            </div>
-            <div class="chip-row">
-              <span class="chip">Multi-Source Search</span>
-              <span class="chip">AI Detection</span>
-              <span class="chip">Crawler</span>
-              <span class="chip">Report Export</span>
-            </div>
-          </div>
-          <div class="floating-card side-left">
-            <h3>Source Map</h3>
-            <p style="color: var(--muted); margin: 0;">搜索引擎、网页抓取和媒体检测结果统一进入证据池。</p>
-          </div>
-          <div class="floating-card side">
-            <h3>Decision Ready</h3>
-            <p style="color: var(--muted); margin: 0;">从原始信息到结论报告，减少人工整理和重复跳转。</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="interfaces" class="section" aria-labelledby="interfaces-title">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Interface Portfolio</span>
-            <h2 id="interfaces-title">产品界面矩阵</h2>
-          </div>
-          <p>
-            这里直接嵌入现有产品页面作为实时预览。它不是静态截图，所以后续你优化原页面，作品集也会自动同步呈现最新状态。
-          </p>
-        </div>
-
-        <div class="showcase-grid">
-          <article class="screen-card">
-            <div class="screen-top">
-              <div>
-                <h3>启动封面 / Splash</h3>
-                <p>建立产品第一印象，强调真相验证和科技感。</p>
-              </div>
-              <div class="screen-actions">
-                <a class="mini-btn" href="splash.html">打开</a>
-              </div>
-            </div>
-            <div class="frame-wrap">
-              <iframe src="splash.html" title="DeepVerify 启动封面预览" loading="lazy"></iframe>
-            </div>
-          </article>
-
-          <article class="screen-card">
-            <div class="screen-top">
-              <div>
-                <h3>登录界面 / Sign In</h3>
-                <p>账户、访客和 Demo 登录统一入口，降低试用门槛。</p>
-              </div>
-              <div class="screen-actions">
-                <a class="mini-btn" href="login.html">打开</a>
-              </div>
-            </div>
-            <div class="frame-wrap">
-              <iframe src="login.html" title="DeepVerify 登录界面预览" loading="lazy"></iframe>
-            </div>
-          </article>
-
-          <article class="screen-card">
-            <div class="screen-top">
-              <div>
-                <h3>注册界面 / Register</h3>
-                <p>精简注册字段，聚焦用户名、邮箱、密码三步完成。</p>
-              </div>
-              <div class="screen-actions">
-                <a class="mini-btn" href="register.html">打开</a>
-              </div>
-            </div>
-            <div class="frame-wrap">
-              <iframe src="register.html" title="DeepVerify 注册界面预览" loading="lazy"></iframe>
-            </div>
-          </article>
-
-          <article class="screen-card">
-            <div class="screen-top">
-              <div>
-                <h3>核查工作台 / Dashboard</h3>
-                <p>多源搜索、AI 检测、跨平台比对、报告和设置的统一控制台。</p>
-              </div>
-              <div class="screen-actions">
-                <a class="mini-btn" href="dashboard.html">打开</a>
-              </div>
-            </div>
-            <div class="frame-wrap tall">
-              <iframe src="dashboard.html" title="DeepVerify Dashboard 预览" loading="lazy"></iframe>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="features" class="section" aria-labelledby="features-title">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Product Modules</span>
-            <h2 id="features-title">核心功能模块</h2>
-          </div>
-          <p>
-            主工作台被整理成八个可讲述的产品能力，方便向团队、客户或作品集读者说明“这个系统解决了什么问题”。
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon">🔎</div>
-            <h3>多源实时搜索</h3>
-            <p>整合 Bocha、Tavily、SearXNG 等检索来源，减少用户在多个平台间来回复制关键词。</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🧠</div>
-            <h3>AI 痕迹检测</h3>
-            <p>覆盖文本、图片、视频、音频等内容类型，为信息可信度判断提供机器生成线索。</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🧭</div>
-            <h3>跨平台比对</h3>
-            <p>把同一事件的不同来源放入同一视图，帮助用户快速识别一致、缺失和冲突信息。</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🕷️</div>
-            <h3>网页抓取</h3>
-            <p>从指定页面抓取正文、链接和结构化线索，让网页证据沉淀到统一核查链路中。</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">📊</div>
-            <h3>可解释评分</h3>
-            <p>用总分、维度分、来源分和冲突提示把复杂判断变成可阅读的决策依据。</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">📄</div>
-            <h3>报告导出</h3>
-            <p>把核查结果沉淀为 HTML、JSON、CSV 等格式，便于交付、复盘和后续审计。</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🗃️</div>
-            <h3>本地数据管理</h3>
-            <p>使用本地持久化账号和核查数据，适合原型演示、离线试用和隐私敏感场景。</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">⚙️</div>
-            <h3>服务配置中心</h3>
-            <p>把 API 测试、配置保存、密钥管理和数据危险操作集中到设置界面。</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">👤</div>
-            <h3>账户与访客体验</h3>
-            <p>支持注册、登录、Demo 和访客模式，让演示路径更短，也让真实用户路径更完整。</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="flow" class="section" aria-labelledby="flow-title">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">User Journey</span>
-            <h2 id="flow-title">从信息输入到可信报告</h2>
-          </div>
-          <p>
-            作品集用四步表达产品主线：少讲技术堆栈，多讲用户如何完成一次核查。这也是评审者最容易理解的故事线。
-          </p>
-        </div>
-
-        <div class="flow">
-          <article class="flow-card">
-            <span class="flow-step">1</span>
-            <h3>输入线索</h3>
-            <p>用户输入关键词、链接或媒体内容，选择搜索、抓取或 AI 检测入口。</p>
-          </article>
-          <article class="flow-card">
-            <span class="flow-step">2</span>
-            <h3>收集证据</h3>
-            <p>系统从多个来源拉取结果，保留标题、摘要、来源、时间和原始链接。</p>
-          </article>
-          <article class="flow-card">
-            <span class="flow-step">3</span>
-            <h3>比对判断</h3>
-            <p>对相同事件的不同结果做一致性、冲突性、可信度和 AI 痕迹分析。</p>
-          </article>
-          <article class="flow-card">
-            <span class="flow-step">4</span>
-            <h3>生成报告</h3>
-            <p>输出可解释结论、评分、来源列表和建议动作，形成可交付成果。</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="deliverables" class="section" aria-labelledby="deliverables-title">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Portfolio Output</span>
-            <h2 id="deliverables-title">本次作品集产出</h2>
-          </div>
-          <p>
-            这个页面可以直接作为作品集入口、项目展示页或 Demo 介绍页使用，也可以后续继续扩展截图、视频和案例数据。
-          </p>
-        </div>
-
-        <div class="deliverables">
-          <article class="deliverable-card">
-            <h3>交付内容</h3>
-            <ul class="list">
-              <li>新增独立作品集页面，集中展示所有核心产品界面。</li>
-              <li>为 Splash、登录、注册、Dashboard 提供实时页面预览和打开入口。</li>
-              <li>将主工作台功能整理为可讲述的产品模块和用户旅程。</li>
-              <li>保留静态部署友好特性：无需构建、无需后端即可打开作品集页面。</li>
-            </ul>
-          </article>
-
-          <article class="deliverable-card">
-            <h3>产品叙事结构</h3>
-            <div class="timeline" aria-label="作品集叙事结构">
-              <div class="timeline-item">
-                <strong>定位</strong>
-                <span>面向网络信息真实性核查的本地原型系统。</span>
-              </div>
-              <div class="timeline-item">
-                <strong>能力</strong>
-                <span>多源检索、网页抓取、AI 检测、跨源比对、报告导出。</span>
-              </div>
-              <div class="timeline-item">
-                <strong>体验</strong>
-                <span>降低重复跳转和手工整理，把核查链路集中到一个工作台。</span>
-              </div>
-              <div class="timeline-item">
-                <strong>价值</strong>
-                <span>让用户更快判断“这条信息是否可信、依据是什么、下一步怎么做”。</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div>
-        <strong>DeepVerify 产品作品集</strong>
-        <div>为本地原型项目生成的可展示案例页。</div>
-      </div>
-      <div>
-        <a href="review.html">研报复核</a> ·  · <a href="splash.html">产品首页</a> · <a href="#top">回到顶部 ↑</a>
-      </div>
-    </footer>
-  </div>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepVerify · 研报复核</title><meta name="description" content="发稿前，研究员常要在正文、附表与公告之间来回翻页。贴入待核数据，逐项复算，沿着每处差异找到原文。"><style>:root{--ink:#08684f;--soft:#e2f2e9}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:#f9faf7;color:#18231f;font:15px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}nav,main{max-width:1050px;width:90%;margin:auto}a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--ink);background:var(--soft)}nav,.row,#privacy,#samples,.entry,footer,#actions,#versions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:76px;gap:30px;font-size:14px}#brand{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:21px;font-weight:680;letter-spacing:-.7px}#other{border-left:1px solid #ced7cf;padding-left:23px;color:var(--ink)}header{border-bottom:1px solid #dfe4dd}main{max-width:970px}#hero{display:grid;grid-template-columns:1.43fr 1fr;align-items:center;gap:22px;padding:55px 0 31px}h1{font-size:clamp(38px,4.35vw,59px);line-height:1.18;letter-spacing:-2.5px;margin:19px 0}em{font-style:normal;color:var(--ink)}p{color:#52615d;font-size:16px;margin:0 0 10px;max-width:780px}#hero p{max-width:510px}#figure svg{display:block;width:100%;color:var(--ink)}.eyebrow{color:var(--ink);font-size:13px;letter-spacing:1px;font-weight:650}i{display:inline-block;width:8px;height:8px;background:var(--ink);border-radius:50%;margin-right:8px;box-shadow:0 0 0 4px var(--soft)}#box,dialog{background:white;border:1px solid #cbd5cf;box-shadow:0 8px 32px #1527180b,0 2px 6px #15271806;padding:17px 20px;border-radius:20px}#box:focus-within{border-color:var(--ink)}#label{font-size:14px;font-weight:600;color:var(--ink)}textarea{font:16px/1.6 inherit;font-family:inherit;font-size:16px;line-height:1.65;display:block;width:100%;padding:8px 0;resize:vertical;min-height:82px;max-height:360px;border:none;outline:none;background:white;color:inherit;margin-bottom:10px}button{color:inherit;font:inherit;font-size:14px;border:none;border-radius:10px;background:#f1f4f0;padding:8px 14px;cursor:pointer}button span{font-size:18px;line-height:1}button.primary,.active,.primary:hover{background:var(--ink);color:white;padding:10px 20px;font-weight:600}.primary:hover{filter:brightness(1.16)}.spacer{flex:1}#privacy,#samples,.muted,small,footer{font-size:13px;color:#63706c}#privacy,footer{justify-content:space-between}input{accent-color:var(--ink);vertical-align:-2px}#privacy{padding:7px}#samples{margin:16px 0 60px}#samples button,#versions button:not(.active){border:1px solid #dbe2dc;background:white;border-radius:24px}#samples button:hover{border-color:var(--ink);color:var(--ink)}#status:not(:empty){color:#984930;padding:10px}#story,#guide,footer{padding:45px 0;border-top:1px solid #dce2db}h2{font-size:32px;margin:9px 0 14px}h3{margin:23px 0 6px}#stats{display:flex;gap:9%;margin:30px 0;border-left:3px solid var(--ink);padding-left:25px}#stats strong{display:block;font-size:29px;color:var(--ink)}details{border-bottom:1px solid #dde3de;padding:12px 0}summary{cursor:pointer}pre,blockquote{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;background:#f0f3ef;padding:14px;border-radius:10px;font-size:14px}#session{padding:32px 0 20px}#versions{margin:18px 0;gap:6px}#versions button{font-size:13px;padding:5px 15px}.entry{gap:14px}.entry b{min-width:148px}.tag{font-size:12px;border-radius:6px;padding:3px 10px;color:var(--ink);background:var(--soft)}.warn{background:#fbecde;color:#984018}.entry:after{content:'⌄';color:#75817b;margin-left:auto}details[open] .entry:after{content:'⌃'}details[open] .entry{margin-bottom:14px}#output{overflow-wrap:anywhere}#output h2{font-size:23px}#output p{font-size:15px}.next{border-radius:12px;background:var(--soft);color:var(--ink);padding:14px 18px;margin-top:17px}#rules{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:12px}dialog{color:inherit;width:min(92vw,530px);padding:25px}dialog h3{margin-top:0}dialog::backdrop{background:#0c241f60;backdrop-filter:blur(3px)}#actions{margin-top:22px}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}
+@media(max-width:760px){nav{gap:14px;height:65px;font-size:13px}#brand{font-size:17px;gap:6px}#other{display:none}nav #guideBtn{display:none}#hero{display:block;padding:35px 0 17px}#figure{display:none}h1{font-size:clamp(32px,8.8vw,44px);letter-spacing:-1px;margin:12px 0}#hero p,p{font-size:15px}#box{padding:13px}button,button.primary{font-size:13px;padding:8px 10px}.row,#samples{gap:6px}#samples>span{width:100%}#samples{margin-bottom:33px}#privacy{font-size:12px;gap:4px;padding:6px 0}#stats{gap:6%;padding-left:12px}#stats strong{font-size:22px}#stats div{font-size:12px}h2{font-size:26px}.entry{gap:7px}.entry b{min-width:auto}.entry .value{width:100%;order:3}#session{padding-top:18px}#ref{font-size:11px}#output h2{font-size:20px}#story,#guide{padding:30px 0}#send{margin-left:auto}#help{padding:8px 5px}}
+@media(max-width:370px){nav a[href="#story"]{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><nav><a id="brand" href="#" aria-label="首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="10" fill="var(--ink)"/><path d="M7 12 16 7 25 12 16 17Z M7 17 16 22 25 17 M7 22 16 27 25 22" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>DeepVerify</a>
+<a href="#story">需求与验证</a><a href="#guide" id="guideBtn">使用范围</a><a href="https://github.com/goodmore/deepverify" target="_blank" rel="noopener">GitHub ↗</a><a id="other" href="https://wu-tianhao-ai-lab.awu55955.chatgpt.site/crm-lead-agent">商机助手 ↗</a></nav></header>
+<main>
+<section id="hero"><div><div class="eyebrow"><i></i> 研报复核　/　规则驱动 Agent</div><h1>报告里写的数字，<br><em>能算得回来吗？</em></h1><p>发稿前，研究员常要在正文、附表与公告之间来回翻页。贴入待核数据，逐项复算，沿着每处差异找到原文。</p></div><div id="figure" aria-label="示例数据"></div></section>
+<section id="session" hidden><div class="row"><b>研报复核</b><span class="muted" id="ref"></span><div class="spacer"></div><button id="export">导出</button><button id="leave">结束任务</button></div><div id="versions"></div><div id="output"></div></section>
+<section id="box"><label for="draft" id="label">提交材料</label><textarea id="draft" maxlength="20000" rows="3" placeholder="粘贴表格行，或写一条待核引文…"></textarea><div class="row">
+<input id="file" type="file" accept=".txt,.md,.csv,.tsv" hidden><button id="attach" title="导入 UTF-8 文本"><span>＋</span> 导入文本</button><button id="help">格式说明</button><div class="spacer"></div><button id="reset" hidden>取消编辑</button><button id="clear" hidden>清空</button><button id="send" class="primary">开始复核 ↑</button></div></section>
+<div id="status" role="status"></div>
+<div id="privacy"><span>仅使用你提供的材料，请先脱敏</span><label><input type="checkbox" id="local" checked> 仅在本机处理</label></div>
+<div id="samples"><span>试试示例</span></div>
+<section id="story"><div class="eyebrow">01　/　需求与验证</div><h2>为什么做这个工具？</h2><p>复核人既要发现差异，也要能告诉作者该回到哪一页。访谈中反复出现的问题是切换来源和找回判断依据。已有公式的单张表格可以直接用电子表格，跨页、跨版本的复核才值得多做一步。</p><div id="stats"></div><h3>处理路径</h3><p>每条计算保留页码、报告值、输入和代入式。先把能复算的条目与资料不全的条目分开，再对照原文修订。旧版判断仍可回查。</p><h3>这些数字还不能回答什么？</h3><p>访谈与试用人群可能重合，继续使用意愿也无法代替真实留存。下一轮让同一批人交叉使用原流程和工具，比较相同难度材料的复核用时、漏检数和次周主动复用人数。如果时间没有缩短或漏检增加，就先收窄到高频公式。</p></section>
+<section id="guide"><div class="eyebrow">02　/　使用范围</div><h2>可以交给它什么？</h2><p>支持研报、财报、公告和新闻摘录中的结构化数字与原话。每次只核对一条引文，采用最后提交的引文与各来源的最新摘录。引文只比对连续字串，原句命中仍要查看上下文。不会抓取链接、核实来源真伪或提供投资建议。</p><h3>输入约定</h3><p>每行依次填来源、项目、规则、报告值、计算输入，用逗号或制表符分列，多项输入用 | 分隔。百分比要带 %。补交相同来源和项目可替换旧行。计算与报告值均四舍五入至两位后比较。引文按「引文：原话」和「来源：页码｜摘录」分行填写。</p><p>支持导入 UTF-8 的 TXT、MD、CSV、TSV 纯文本，单文件最多 80 KB。每个任务最多 20 轮、40 个版本、200 行、2 万字符，单行最多 2000 字符。</p>
+<details><summary>查看规则与示例</summary><div id="rules"></div><pre id="example"></pre></details>
+<h3>数据与退出</h3><p>默认在本机计算。取消勾选后，每次会将当前任务的全部文本发往本站接口重新计算，应用不建档。不要上传个人信息、未公开报告或商业机密。可随时停止请求，已经发送的材料无法撤回。结束任务会清空当前页面的记录，已导出的文件仍由你保管。刷新或离开页面后无法恢复进度。</p></section>
+<footer><a href="https://wu-tianhao-ai-lab.awu55955.chatgpt.site/crm-lead-agent">商机助手 ↗</a>DeepVerify　 /　 研报复核<a href="#">回到顶部 ↑</a></footer>
+</main><dialog><h3 id="dt"></h3><p id="desc"></p><div id="actions"></div></dialog>
+<script>'use strict';const project="deepverify";
+const deep = {
+ id:'deepverify', name:'DeepVerify', label:'研报复核', color:'#08684f', soft:'#e2f2e9',
+ question:'报告里写的数字，', emphasis:'能算得回来吗？',
+ intro:'发稿前，研究员常要在正文、附表与公告之间来回翻页。贴入待核数据，逐项复算，沿着每处差异找到原文。',
+ prompt:'粘贴表格行，或写一条待核引文…', submit:'开始复核', later:'补充复核',
+ samples:[
+ ['复核一份研报','来源,项目,规则,报告值,计算输入\nP3,2025 营收增长,同比增速,23.5%,125.6|100\nP6,2025 收入,分部合计,125.6,71.2|52\nP8,2025 毛利水平,毛利率,40%,100|60\nP9,2025 估值,市盈率,18,270|0\nP10,同业估值,平均PE,30,24|30|36'],
+ ['核对公告引文','引文：计划于第三季度投产\n来源：公告第 3 页｜项目计划于第三季度投产，具体进度视验收而定。\n来源：修订稿｜项目预计年底试产。'],
+ ['检查缺失值','表2,主营占比,收入占比,42%,21|\n表3,每股收益,每股收益,1.20,120|100']
+ ],
+ how:'每行依次填来源、项目、规则、报告值、计算输入，用逗号或制表符分列，多项输入用 | 分隔。百分比要带 %。补交相同来源和项目可替换旧行。计算与报告值均四舍五入至两位后比较。引文按「引文：原话」和「来源：页码｜摘录」分行填写。',
+ scope:'支持研报、财报、公告和新闻摘录中的结构化数字与原话。每次只核对一条引文，采用最后提交的引文与各来源的最新摘录。引文只比对连续字串，原句命中仍要查看上下文。不会抓取链接、核实来源真伪或提供投资建议。',
+ why:'复核人既要发现差异，也要能告诉作者该回到哪一页。访谈中反复出现的问题是切换来源和找回判断依据。已有公式的单张表格可以直接用电子表格，跨页、跨版本的复核才值得多做一步。',
+ method:'每条计算保留页码、报告值、输入和代入式。先把能复算的条目与资料不全的条目分开，再对照原文修订。旧版判断仍可回查。',
+ stats:[['15 人','潜在用户访谈'],['30 余人','原型试用'],['2 人','表达继续使用意愿']],
+ limit:'访谈与试用人群可能重合，继续使用意愿也无法代替真实留存。下一轮让同一批人交叉使用原流程和工具，比较相同难度材料的复核用时、漏检数和次周主动复用人数。如果时间没有缩短或漏检增加，就先收窄到高频公式。',
+ figure:['报告值','23.50%','复算值','25.60%','+2.10 pp','P3  /  营收增长'],
+ rules:{'同比增速':'(a ÷ b − 1) × 100','毛利率':'(a − b) ÷ a × 100','净利率':'a ÷ b × 100','收入占比':'a ÷ b × 100','每股收益':'a ÷ b','市盈率':'a ÷ b','市值':'a × b','隐含市值':'a × b','分部合计':'各项求和','平均PE':'各项均值'}
+}
+function compute(cols,ref,raw){
+ const [src,key,rule,shown,input]=cols
+ const item={title:src+' · '+key,ref,raw,detail:rule+' · 报告值 '+shown}
+ const hold=msg=>({...item,state:'待核',value:msg,fix:raw})
+ if(!Object.hasOwn(deep.rules,rule))return hold('请改用支持的规则名称')
+ const pct=['同比增速','毛利率','净利率','收入占比'].includes(rule)
+ const terms=input.split('|').map(x=>x.trim())
+ const num=/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/
+ if(!num.test(shown.replace(/%$/,''))||pct!==shown.endsWith('%'))return hold(pct?'报告值需带 %':'请填写数值，不带单位')
+ const aggregate=['分部合计','平均PE'].includes(rule)
+ if(terms.length<2||(!aggregate&&terms.length!==2)||terms.some(x=>!num.test(x)))return hold('请补全数值并检查输入项数')
+ const values=terms.map(Number), [a,b]=values, report=Number(shown.replace('%',''))
+ if([report,...values].some(x=>!Number.isFinite(x)||Math.abs(x)>1e12))return hold('请先统一并缩小计量单位')
+ const mul=['市值','隐含市值'].includes(rule)
+ if(!aggregate&&!mul&&(rule==='毛利率'?a:b)<=0)return hold('分母非正，请核对口径')
+ const sum=values.reduce((x,y)=>x+y,0)
+ const actual=aggregate?(rule==='平均PE'?sum/values.length:sum):mul?a*b:rule==='毛利率'?(a-b)/a*100:rule==='同比增速'?(a/b-1)*100:a/b*(pct?100:1)
+ if(!Number.isFinite(actual)||Math.abs(actual)>1e12)return hold('计算超出范围')
+ const round=x=>Math.sign(x)*Math.round((Math.abs(x)+Number.EPSILON*Math.abs(x))*100)
+ const delta=(round(actual)-round(report))/100
+ const result=(round(actual)/100).toFixed(2)+(pct?'%':'')
+ const formula=aggregate?'('+terms.join(' + ')+')'+(rule==='平均PE'?' ÷ '+values.length:''):deep.rules[rule].replace('a',terms[0]).replace('b',terms[1])
+ return {...item,state:delta?'差异':'一致',value:result+(delta?'  ·  '+(delta>0?'+':'')+delta.toFixed(2)+(pct?' 个百分点':''):''),detail:item.detail+' ｜ '+formula+' = '+result,fix:raw}
+}
+function review(turns){
+ const rows=new Map(), quotes=new Map()
+ let claim='',origin='',unknown=0
+ for(const [i,turn] of turns.entries()){
+  for(const [j,line] of turn.split('\n').entries()){
+   const raw=line.trim(),ref='第 '+(i+1)+' 轮 · L'+(j+1)
+   if(!raw||/^来源[,，\t]项目[,，\t]规则/.test(raw))continue
+   if(/^引文[:：].+/.test(raw)){claim=raw.slice(3).trim();origin=ref;continue}
+   if(/^来源[:：].+[|｜].+/.test(raw)){
+    const [src,...parts]=raw.slice(3).split(/[|｜]/)
+    if(src.trim()&&parts.join('|').trim()){quotes.set(src.trim(),{ref,raw,body:parts.join('|')});continue}
+   }
+   const cols=raw.replaceAll('％','%').split(raw.includes('\t')?'\t':/[,，]/).map(x=>x.trim())
+   if(cols.length!==5||!cols[0]||!cols[1]){
+    rows.set(ref,{title:'未识别行',raw,ref,state:'待核',value:'请按五列格式整理，或标明引文与来源',detail:deep.how,fix:raw});unknown++;continue
+   }
+   rows.set(JSON.stringify(cols.slice(0,2)),compute(cols,ref,raw))
+  }
+ }
+ const items=Array.from(rows.values())
+ if(claim&&quotes.size){
+  for(const [src,q] of quotes){
+   const hit=q.body.includes(claim)
+   items.push({title:src,ref:q.ref,raw:q.raw,detail:origin+' 引文「'+claim+'」 · 请检查上下文和否定词',state:hit?'命中':'待核',value:hit?'摘录含此字串':'未找到完全相同的表述',fix:q.raw})
+  }
+ }else if(claim||quotes.size)items.push({title:'引文核对',ref:origin||quotes.values().next().value.ref,raw:claim||quotes.values().next().value.raw,state:'待核',value:claim?'请追加来源摘录':'请补充引文',detail:deep.how,fix:claim?'来源：页码｜':'引文：'})
+ if(!items.length)throw Error('请在表头下面添加数据行')
+ const n=s=>items.filter(x=>x.state===s).length
+ return {items,headline:items.length+' 项核对，'+n('差异')+' 项差异，'+n('待核')+' 项待核',
+ next:unknown?'有行无法识别，请返回该轮编辑后重算。':n('待核')||n('差异')?'展开标记项查看依据。核实原始材料后，可补交同名行，或直接修改该轮输入。':'已完成比对。请人工核对单位、期间和原文语境后导出。'}
+}
+
+
+const apps = {deepverify:[deep,review]}
+function run(data){
+ const {project,task,turns}=data||{}
+ if(!Object.hasOwn(apps,project)||typeof task!=='string'||!/^[\w-]{1,64}$/.test(task))throw Error('项目或任务标识无效')
+ if(!Array.isArray(turns)||!turns.length||turns.length>20||turns.some(x=>typeof x!=='string'||!x.trim()))throw Error('每次任务请提交 1 至 20 轮非空文本')
+ const all=turns.join('\n')
+ if(all.length>20000||all.split('\n').length>200||all.split('\n').some(x=>x.length>2000))throw Error('任务上限为 2 万字符、200 行，单行最多 2000 字符')
+ return {task,project,revision:turns.length,...apps[project][1](turns)}
+}
+function api(path,method,body){
+ if(path==='/api/health')return [200,{version:1,projects:Object.keys(apps)}]
+ if(path==='/api/capabilities')return [200,Object.values(apps).map(([a])=>a)]
+ if(path!=='/api/review')return [404,{error:'接口不存在'}]
+ if(method!=='POST')return [405,{error:'请用 POST 提交任务'}]
+ if(body.length>100000)return [413,{error:'请求体过大'}]
+ try{return [200,run(JSON.parse(body))]}catch(e){return [422,{error:e instanceof SyntaxError?'JSON 格式无效':e.message}]}
+}
+
+const $=id=>document.getElementById(id)
+const el=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n}
+const btn=(label,fn,cls)=>{const b=el('button',label,cls);b.onclick=fn;return b}
+const cfg=apps[project][0],draft=$('draft')
+let historyLog=[],view=-1,editing=-1,busy=null,task=crypto.randomUUID(),fileSeq=0
+const modal=document.querySelector('dialog')
+function ask(title,body,buttons){
+ $('dt').textContent=title;$('desc').textContent=body
+ $('actions').replaceChildren(...buttons.map(([t,fn,c])=>btn(t,()=>{modal.close();fn()},c)),btn('返回',()=>modal.close()))
+ modal.showModal()
+}
+const note=t=>$('status').textContent=t
+function draw(){
+ const [a,b,c,d,e,f]=cfg.figure
+ $('figure').innerHTML='<svg viewBox="0 0 390 270" role="img" aria-label="示例 '+f+'"><defs><pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="currentColor" opacity=".17"/></pattern></defs><rect width="390" height="270" fill="url(#grid)"/><circle cx="201" cy="137" r="119" fill="var(--soft)" opacity=".7"/><g transform="rotate(-6 188 130)"><rect x="55" y="32" width="201" height="190" rx="10" stroke="currentColor" fill="white"/><path d="M74 59h14m-7 -7v14M74 81h161M74 163h161M74 182h110M74 197h86" stroke="currentColor" opacity=".42"/><text x="101" y="64" font-size="12" fill="currentColor">'+f+'</text><text x="74" y="107" font-size="13">'+a+'</text><text x="74" y="144" font-size="31" font-weight="600">'+b+'</text></g><path d="M178 132 Q217 132 217 162" fill="none" stroke="currentColor" stroke-dasharray="3 3"/><rect x="195" y="115" width="166" height="119" rx="13" fill="currentColor"/><g fill="white"><text x="212" y="140" font-size="13">'+c+'</text><text x="212" y="177" font-size="32" font-weight="600">'+d+'</text><text x="212" y="214" font-size="15">'+e+'</text><path d="M331 138l4 4 9-10" fill="none" stroke="white" stroke-width="2"/></g><text x="304" y="58" fill="currentColor" font-size="12">示例</text></svg>'
+ cfg.stats.forEach(([n,t])=>{const v=el('div',t);v.prepend(el('strong',n));$('stats').append(v)})
+ Object.entries(cfg.rules).forEach(([k,v])=>$('rules').append(el('b',k),el('span',v)))
+ $('example').textContent=cfg.samples[0][1]
+ cfg.samples.forEach(([t,v])=>$('samples').append(btn(t+' ↗',()=>fill(v))))
+}
+function fill(s){
+ if(busy)return
+ const put=()=>{draft.value=s;draft.oninput();draft.focus();note('')}
+ if(draft.value.trim()&&draft.value!==s)ask('替换当前输入？','尚未提交的文本将被替换。',[['替换',put,'primary']]);else put()
+}
+draft.oninput=()=>{$('clear').hidden=!draft.value;draft.style.height='auto';draft.style.height=Math.min(330,draft.scrollHeight+3)+'px'}
+function mode(){
+ $('reset').hidden=editing<0
+ $('label').textContent=editing>=0?'修订第 '+(editing+1)+' 轮的原始输入':historyLog.length?'继续补充 · 基于最新版本 V'+historyLog.length:'提交材料'
+ $('send').textContent=busy?'停止':editing>=0?'重算 ↑':(historyLog.length?cfg.later:cfg.submit)+' ↑'
+ for(const k of ['attach','reset','clear','local','help'])$(k).disabled=!!busy
+ draft.disabled=!!busy
+}
+function render(){
+ const exists=historyLog.length>0
+ $('hero').hidden=$('samples').hidden=exists
+ $('session').hidden=!exists
+ mode()
+ $('output').replaceChildren();$('versions').replaceChildren()
+ if(!exists)return
+ $('ref').textContent='#'+task.slice(0,6)
+ historyLog.forEach((h,i)=>$('versions').append(btn('V'+(i+1),()=>{view=i;render()},i===view?'active':'')))
+ const h=historyLog[view],out=$('output')
+ out.append(el('small',h.where+' · '+(view===historyLog.length-1?'当前版本':'历史版本 · 新补充将接在最新版后')))
+ h.turns.forEach((t,i)=>{
+  const block=el('details');block.append(el('summary','第 '+(i+1)+' 轮　'+t.slice(0,45)+(t.length>45?'…':'')),el('pre',t))
+  if(view===historyLog.length-1)block.append(btn('修订这轮输入',()=>{if(busy)return;const go=()=>{editing=i;draft.value='';fill(t);mode()};if(draft.value)ask('开始修订？','将替换尚未提交的输入。',[['继续',go]]);else go()}))
+  out.append(block)
+ })
+ out.append(el('h2',h.result.headline))
+ for(const row of h.result.items){
+  const block=el('details'),title=el('summary','','entry')
+  title.append(el('span',row.state,'tag'+(['待核','差异','冲突'].includes(row.state)?' warn':'')),el('b',row.title),el('span',row.value,'value'))
+  block.append(title,el('p',row.detail))
+  if(row.raw)block.append(el('blockquote',row.ref+'\n'+row.raw))
+  if(row.fix&&view===historyLog.length-1)block.append(btn('补充到输入框',()=>{if(editing>=0)note('请先完成或取消修订');else fill(row.fix)}))
+  out.append(block)
+ }
+ out.append(el('p',h.result.next,'next'))
+ draft.placeholder='追加材料，或展开上方条目查看原文并修订…'
+}
+function stop(){
+ if(busy){busy.abort();busy=null;mode();note('已停止，本轮未保存。')}
+}
+async function send(){
+ if(busy){stop();return}
+ if(historyLog.length>=40){note("已到 40 个版本上限，请先导出并结束任务。");return}
+ if(!draft.value.trim()){note('请先输入材料，或选择一条示例。');draft.focus();return}
+ const turns=[...(historyLog.at(-1)?.turns||[])]
+ if(editing>=0)turns[editing]=draft.value;else turns.push(draft.value)
+ const payload={project,task,turns}
+ const controller=busy=new AbortController()
+ mode();note('正在核对材料…')
+ const timer=setTimeout(()=>controller.abort(),12000)
+ try{
+  const local=$('local').checked
+  let result
+  if(local)result=run(payload)
+  else{
+   const r=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal})
+   result=await r.json()
+   if(!r.ok)throw Error(result.error||'接口暂不可用')
+   if(result.task!==task||result.project!==project||result.revision!==turns.length||!Array.isArray(result.items))throw Error('响应与当前任务不一致，请重试')
+  }
+  if(busy!==controller)return
+  historyLog.push({version:historyLog.length+1,turns,result,where:local?'本机计算':'接口计算'})
+  view=historyLog.length-1;editing=-1;draft.value='';draft.oninput();note('');render()
+  $('session').scrollIntoView()
+ }catch(e){if(busy===controller)note(controller.signal.aborted?'请求超时，输入已保留。可重试或改用本机处理。':e instanceof TypeError||e instanceof SyntaxError?'服务不可用。请重试或勾选本机处理。':e.message)}
+ finally{clearTimeout(timer);if(controller===busy){busy=null;mode()}}
+}
+function download(csv=false){
+ const h=historyLog[view]
+ if(!h)return
+ const quote=x=>{let v=String(x??'');if(/^\s*[=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}
+ const data=csv?'\uFEFF'+[['项目','状态','结果','说明','位置','材料'],...h.result.items.map(x=>[x.title,x.state,x.value,x.detail,x.ref,x.raw])].map(line=>line.map(quote).join(',')).join('\r\n'):JSON.stringify({task,project,history:historyLog},null,2)
+ const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:csv?'text/csv':'application/json'}));a.download=project+'-'+task.slice(0,6)+(csv?'-v'+(view+1)+'.csv':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function end(){
+ stop();fileSeq++;task=crypto.randomUUID();historyLog=[];editing=view=-1;draft.value='';draft.placeholder=cfg.prompt;draft.oninput();$('local').checked=true;$('ref').textContent='';render();note('已清空本次任务。');window.scrollTo(0,0)
+}
+$('send').onclick=send
+$('clear').onclick=()=>{draft.value='';draft.oninput();note('')}
+$('reset').onclick=()=>{editing=-1;$('clear').click();mode()}
+$('leave').onclick=()=>{stop();ask('结束并清空任务？','当前页面的所有版本和未提交内容将被清除。导出仅包含已提交的材料。',[['导出全部并退出',()=>{download();end()},'primary'],['直接清空',end]])}
+$('export').onclick=()=>ask('导出核对记录','文件包含原文，请妥善保管。',[['当前版本 CSV',()=>download(true)],['全部版本 JSON',()=>download()]])
+$('local').onchange=()=>note($('local').checked?'仅在本机计算。':'提交后会将所有轮次的原文发往本站接口。请先脱敏。')
+$('help').onclick=()=>ask('输入格式',cfg.how,[['查看全部规则',()=>$('guide').scrollIntoView()]])
+$('attach').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ if(file.size>80000||!/\.(txt|csv|tsv|md)$/i.test(file.name))return note('请选择不超过 80 KB 的纯文本文件。')
+ const seq=++fileSeq
+ try{const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+ if(seq===fileSeq){if(text.length>20000||!text.trim())note('文件为空或超过 2 万字符。');else fill(text)}}
+ catch{note('请将文件另存为 UTF-8 文本。')}
+}
+draft.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();send()}}
+window.onbeforeunload=e=>{if(historyLog.length||draft.value.trim()){e.preventDefault();e.returnValue=true}}
+draw();mode()
+</script></html>

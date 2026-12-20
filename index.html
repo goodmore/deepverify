@@ -934,13 +934,14 @@ function demoInput(){
  const fill=()=>{startOver();[a.value,b.value]=demo;showB(true);invalidate();runCheck(true)}
  if(a.value||b.value||versions.length||evidence.length||sourceDraft.url||excerptDraft||lookupBusy)dialog('打开韦布案例？','将替换当前任务。需保留的报告请先导出。',[['打开案例',fill,'primary']]);else fill()
 }
+const providerHost={archive:'archive.org',papers:'api.crossref.org',news:'api.gdeltproject.org',wiki:'wikipedia.org'}
 const engines={wiki:'百科条目',archive:'网页快照',papers:'学术论文',news:'新闻报道'}
 const platforms=['x.com','facebook.com','instagram.com','t.me','douyin.com','xiaohongshu.com','weibo.com','mp.weixin.qq.com','taobao.com','sohu.com','thepaper.cn']
 function endQuery(){if(lookupBusy)lookupBusy.abort();lookupBusy=null}
 function showSearch(){
  const arch=activeScope==='archive'
  const defaultTerm=arch?(parseText(a.value+'\n'+b.value).links[0]||''):''
- panel.innerHTML='<div class="sheet"><h2>搜索公开来源</h2><p>只发送下方查询词或网址。结果为检索线索，不会直接参与判定。</p><div class="row" id="engines"></div><form id="queryForm" class="row"><input required id="query" aria-label="检索词或公开网址" maxlength="'+(arch?500:160)+'" placeholder="'+(arch?'输入公开网页 URL':'输入关键词、标题或专名')+'"><button class="primary" '+(lookupBusy?'disabled':'')+'>联网检索</button></form><div id="hits" aria-live="polite"></div></div><div class="sheet"><h3>站内公开线索</h3><p>填写关键词后，选择站点打开外部搜索。平台未授权的内容请自行提供有权使用的原文。</p><div id="webLinks" class="row"></div></div><div class="sheet"><h3>补录证据</h3><p>可直接追加到 B，或填写原址后单独保存为一条可排除的来源。日期按页面标记填写。</p><div class="row"><input id="srcUrl" aria-label="来源网址" maxlength="500" placeholder="https://…"><select id="dateKind" aria-label="时间类型"><option>时间不明</option><option>页面发布</option><option>上传</option><option>网页快照</option></select><input type="date" id="srcDate" aria-label="记录日期"></div><textarea id="excerpt" rows="4" placeholder="填写原文摘录" aria-label="补录证据"></textarea><div class="row"><button id="attach" class="primary">添加独立来源</button><button id="append">仅追加正文到 B</button></div></div>'
+ panel.innerHTML='<div class="sheet"><h2>搜索公开来源</h2><p>确认后只发送下方查询词或网址。推荐浏览器直查。检索结果需打开原文并补录后才参与核验。</p><div class="row" id="engines"></div><form id="queryForm" class="row"><input required id="query" aria-label="检索词或公开网址" maxlength="'+(arch?500:160)+'" placeholder="'+(arch?'输入公开网页 URL':'输入关键词、标题或专名')+'"><button class="primary" '+(lookupBusy?'disabled':'')+'>联网检索</button></form><div id="hits" aria-live="polite"></div></div><div class="sheet"><h3>站内公开线索</h3><p>填写关键词后，选择站点打开外部搜索。平台未授权的内容请自行提供有权使用的原文。</p><div id="webLinks" class="row"></div></div><div class="sheet"><h3>补录证据</h3><p>可直接追加到 B，或填写原址后单独保存为一条可排除的来源。日期按页面标记填写。</p><div class="row"><input id="srcUrl" aria-label="来源网址" maxlength="500" placeholder="https://…"><select id="dateKind" aria-label="时间类型"><option>时间不明</option><option>页面发布</option><option>上传</option><option>网页快照</option></select><input type="date" id="srcDate" aria-label="记录日期"></div><textarea id="excerpt" rows="4" placeholder="填写原文摘录" aria-label="补录证据"></textarea><div class="row"><button id="attach" class="primary">添加独立来源</button><button id="append">仅追加正文到 B</button></div></div>'
  const address=$('srcUrl'),kind=$('dateKind'),date=$('srcDate')
  address.value=sourceDraft.url;kind.value=sourceDraft.kind;date.value=sourceDraft.date;date.disabled=kind.value==='时间不明'
  address.oninput=()=>sourceDraft.url=address.value
@@ -967,7 +968,7 @@ function showSearch(){
  const q=arch?safeLink(raw):raw
  if(!q)return notify('请检查输入')
  const vendor={archive:'Internet Archive',wiki:'Wikipedia',papers:'Crossref',news:'GDELT'}[activeScope]
- dialog('确认外发范围','向 '+vendor+' 提交以下内容。请先移除私人信息和敏感参数。\n\n'+q,[['发送查询',()=>doLookup(q),'primary']])
+ dialog('确认外发范围','向 '+vendor+'（'+providerHost[activeScope]+'）提交以下内容。请先移除私人信息和敏感参数。\n\n'+q+'\n\n浏览器直查会向来源暴露网络地址。本站转查会将查询发送到本服务，再由服务请求来源。两种方式均受网络和来源策略限制。',[['本站转查',()=>doLookup(q)],['浏览器直查',()=>doLookup(q,true),'primary']])
  }
  renderHits()
 }
@@ -999,7 +1000,8 @@ function renderHits(){
    const term=encodeURIComponent(log.q)
    const links={papers:'https://search.crossref.org/?q='+term,wiki:'https://'+(/[\u3400-\u9fff]/.test(log.q)?'zh':'en')+'.wikipedia.org/wiki/Special:Search?search='+term,news:'https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=html&query='+term,archive:'https://web.archive.org/web/*/'+log.q}
    const box=el('div','','row')
-   if(log.via==='本站接口')box.append(button('改用浏览器直查',()=>dialog('由浏览器直接查询？','浏览器将向 '+new URL(links[log.kind]).hostname+' 对应的检索服务提交下方内容。服务可能获得你的网络地址，跨站限制也可能阻止读取。\n\n'+log.q,[['确认直查',()=>doLookup(log.q,true),'primary']])))
+   if(log.via==='浏览器直查')box.append(button('改用本站转查',()=>dialog('由本站转发查询？','本站将向 '+providerHost[log.kind]+' 请求下方公开内容。\n\n'+log.q,[['确认转查',()=>doLookup(log.q),'primary']])))
+   if(log.via==='本站接口')box.append(button('改用浏览器直查',()=>dialog('由浏览器直接查询？','浏览器将向 '+providerHost[log.kind]+' 对应的检索服务提交下方内容。服务可能获得你的网络地址，跨站限制也可能阻止读取。\n\n'+log.q,[['确认直查',()=>doLookup(log.q,true),'primary']])))
    const link=el('a','打开原站检索 ↗','link')
    link.href=links[log.kind];link.target='_blank';link.rel='noopener noreferrer';box.append(link);v.append(box)
    v.append(el('small','可从原站复制原文到下方补录。打开原站会传递上一次查询内容。'))

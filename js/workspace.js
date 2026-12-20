@@ -34,7 +34,7 @@ function update(){
 }
 function invalidate(material=true){
  stopReplay();current=null;dirty=true;result.replaceChildren()
- if(material){draftMeta=null;trace=[];selected=[true,true,true];$('deskNotice').textContent='';$('traceInfo').textContent='添加原文或链接后开始解析。'}
+ if(material){draftMeta=null;trace=[];selected=[true,true,true];clearSim();$('deskNotice').textContent='';$('traceInfo').textContent='添加原文或链接后开始解析。'}
  else trace=trace.slice(0,3)
  paint(trace.length-1);if(trace.length)showTrace(trace.length-1)
  update()
@@ -92,12 +92,12 @@ async function runCheck(full){
  if(!a.value.trim()){a.focus();$('deskNotice').textContent='请先提供材料 A，或使用预置案例。';return}
  if(full&&mode==='核对'&&!b.value.trim()&&!evidence.some(o=>o.include)){showB(true);b.focus();$('deskNotice').textContent='核对需要对照材料 B。';return}
  if(versions.length>=40&&full)return notify('已达 40 个版本，请先导出再新建任务。')
- stopReplay();pathLimit=full?5:3
+ stopReplay();pathLimit=full?6:3
  if(page==='dashboard'&&($('chain').getBoundingClientRect().bottom>innerHeight-24||$('chain').getBoundingClientRect().top<68))$('chain').scrollIntoView({block:'center',behavior:reduced()?'instant':'smooth'})
  const ctl=new AbortController(),s=ctl.signal
  const input={a:a.value.trim(),b:b.value.trim(),mode,include:[...selected],evidence:structuredClone(evidence)}
  const captured=Date.now()
- setBusy(ctl);trace=[];$('deskNotice').textContent=''
+ setBusy(ctl);trace=[];clearSim();$('deskNotice').textContent=''
  try{
   let parsed,resp,vector=null,joined,extra
   await stage(0,async()=>{
@@ -114,12 +114,34 @@ async function runCheck(full){
   draftMeta=parsed;$('deskNotice').textContent=metaSummary(parsed)
   if(!full){current=null;result.replaceChildren();$('traceInfo').textContent=trace[2]+' 请选择核验目标。';return}
   await stage(3,async()=>{
+   // 相似度分析：A 的句子 × 对照片段，二元片段 Jaccard，作为图谱连接的权重
+   const demoCase=!evidence.length&&input.a===demo[0]&&input.b===demo[1]
+   const left=parsed.A.chunks.slice(0,4).map((t,i)=>({tag:'A'+(i+1),text:t}))
+   const right=parsed.B.chunks.slice(0,6).map((t,i)=>({tag:'B'+(i+1),text:t}))
+   if(demoCase)sources.forEach((o,i)=>{if(input.include?.[i])right.push({tag:'S'+(i+1),name:o[0],text:o[3]})})
+   right.length=Math.min(right.length,6)
+   const edges=[];let checked=0
+   for(let i=0;i<left.length;i++)for(let j=0;j<right.length;j++){
+    const pair=similarity(left[i].text,right[j].text,2);if(!pair)continue
+    checked++
+    if(pair.similarity>=.08)edges.push({i,j,sim:pair.similarity,containment:pair.containment})
+   }
+   edges.sort((a,b)=>b.sim-a.sim);const top=edges.slice(0,9)
+   for(const e of top)e.shared=sharedPhrases(left[e.i].text,right[e.j].text,2)
+   const compare=demoCase?[input.b,...right.filter(o=>o.tag[0]==='S').map(o=>o.text)].filter(Boolean).join('\n'):joined
+   const pair5=compare.trim()?similarity(input.a,compare,5):null
+   setSimData({left,right,edges:top,threshold:.08,hits:edges.length,checked,pair:pair5})
+   if(!left.length||!right.length)return '只有单侧材料：没有可对照的片段，未计算跨材料相似度。'
+   if(!edges.length)return '对照 '+checked+' 对片段，没有达到 0.08 的二元片段。五字片段相似度 '+pct(pair5?.similarity)+'。'
+   return '对照 '+checked+' 对片段，'+edges.length+' 对达到 0.08，最强 '+top[0].sim.toFixed(2)+'（'+left[top[0].i].tag+' ↔ '+right[top[0].j].tag+'），共同片段 '+(top[0].shared.slice(0,3).join(' / ')||'—')+'。'
+  },s)
+  await stage(4,async()=>{
    resp=local?inspect(input):await post('inspect',input,s)
    if(!Array.isArray(resp.rows)||resp.mode!==input.mode)throw Error('返回与当前操作不一致')
    return mode+' · '+resp.rows.length+' 项记录，'+resp.rows.filter(r=>r.state==='证据不足').length+' 项证据不足。'
   },s)
   let record
-  await stage(4,async()=>{
+  await stage(5,async()=>{
    record={caseId:runKey,version:(versions.at(-1)?.version||0)+1,captured:new Date(captured).toISOString(),input,result:resp,vector,processing:local?'本机规则':'服务端',scope:structuredClone(lookupLog),method:'DV-5.1',digest:await digestText(JSON.stringify(input))}
    return '已生成 V'+record.version+' · 原文与证据可回查，等待人工复核。'
   },s)
@@ -146,9 +168,9 @@ function renderRows(target,rec){
 }
 function bindEvidence(container){container.querySelectorAll('[data-extra]').forEach(v=>v.onchange=()=>retrySource(+v.dataset.extra,v.checked));container.querySelectorAll('[data-evidence]').forEach(v=>v.onchange=()=>selectSource(+v.dataset.evidence,v.checked))}
 function loadCase(o){
- cancel();runKey=o.caseId;current=o;mode=o.input.mode;selected=[...o.input.include];trace=[...o.trace];dirty=false
+ cancel();runKey=o.caseId;current=o;mode=o.input.mode;selected=[...o.input.include];trace=[...o.trace];if(trace.length===5)trace.splice(3,0,'旧版本记录：未保存相似度分析。');dirty=false
  evidence=structuredClone(o.input.evidence||[]);listSources();a.value=o.input.a;b.value=o.input.b;showB(!!b.value);draftMeta=o.result
- paint(4);showTrace(4);update();renderRows(result,o);$('deskNotice').textContent=metaSummary(draftMeta)
+ clearSim();paint(5);showTrace(5);update();renderRows(result,o);$('deskNotice').textContent=metaSummary(draftMeta)
 }
 function startOver(){
  cancel();endQuery();evidence=[];listSources();sourceDraft={url:'',date:'',kind:'时间不明'};excerptDraft='';lookupLog=[];searchText='';hits=[];runKey=crypto.randomUUID();versions=[];a.value=b.value='';mode='查验';showB(false);local=true;semantic=false;invalidate();dirty=false;go('dashboard');a.focus()
@@ -418,5 +440,5 @@ $('file').onchange=async e=>{
 window.addEventListener('hashchange',route)
 window.addEventListener('beforeunload',e=>{if(a.value.trim()||b.value.trim()||versions.length||evidence.length||sourceDraft.url||excerptDraft){e.preventDefault();e.returnValue=true}})
 drawNetwork();paint(-1);motionState();document.addEventListener('DOMContentLoaded',route)
-$('traceInfo').textContent='从原文开始。处理时连线会依次亮起，点击节点可以回查每一步。'
+$('traceInfo').textContent='从原文开始。数据沿核验路径逐步转换，第 4 步会展开相似度图谱；点击节点可以回查每一步。'
 

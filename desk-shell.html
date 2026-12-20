@@ -61,8 +61,9 @@
 <div id="attached" hidden></div><div id="deskNotice" role="status" aria-live="polite"></div></section>
 <section class="surface" id="chain">
 <div class="row railhead"><h2>核验路径</h2><div class="spacer"></div><span id="signal" role="status"></span><button id="stop" hidden>停止处理</button><button id="replay">重放路径</button></div>
-<div class="rail"><svg id="neural" role="group" viewBox="0 0 940 165" aria-label="核验流程，选择节点查看输入和结果"></svg></div>
-<div id="traceInfo"></div></section>
+<div class="rail"><svg id="neural" role="group" viewBox="0 0 940 134" aria-label="核验路径六步信息流，选择节点查看输入和结果"></svg></div>
+<div id="traceInfo"></div>
+<div id="simWrap" hidden role="region" aria-label="相似度图谱"><div class="row simhead"><h3>相似度图谱</h3><span id="simMeta" class="muted"></span></div><svg id="kg" role="img" viewBox="0 0 940 300" aria-label="片段之间的二元片段相似度图谱"></svg><p id="simNote" class="muted"></p></div></section>
 <section id="intent"><div class="row"><h2>选择核验目标</h2><span class="muted">同一组材料可以切换任务</span></div><div id="modes"></div>
 <div class="row"><span class="muted" id="privacy"></span><div class="spacer"></div><button class="primary" id="run">开始查验</button></div></section>
 <div id="result"></div>

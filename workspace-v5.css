@@ -20,34 +20,75 @@
 @media(min-width:621px) and (max-width:970px){.rail:not(.chart) text{font-size:20px}.rail:not(.chart) svg{min-width:0}}
 @media(max-width:800px){.main .desk-path strong{display:inline!important;font-size:14px}.main .desk-path{overflow:hidden;white-space:nowrap}}
 
-/* ---- v5.2 核验路径 · 信息流动效 ---- */
+/* ---- v5.3 核验路径 · 信息流 + 相似度图谱 ---- */
+#neural{display:block}
 #neural g[data-step]{cursor:pointer}
-#neural .edge{stroke:#dbe6e4;stroke-width:2.2;stroke-linecap:round}
-#neural .edge.lit{stroke:#56b3a1;stroke-width:2.6}
-#neural .edge.next{stroke:#9fccc3;stroke-width:2;stroke-dasharray:3 7}
-#neural .edge.flowing{stroke:#008e75;stroke-width:3;stroke-dasharray:12 8;animation:flowdash .9s linear infinite}
-@keyframes flowdash{to{stroke-dashoffset:-40}}
-#neural .stream{opacity:0;transition:opacity .2s}
+#neural .edge{fill:none;stroke:#e2ebe9;stroke-width:2;stroke-linecap:round}
+#neural .edge.track{stroke:#eef3f2;stroke-width:2;stroke-dasharray:1 7}
+#neural .edge.track.lit{stroke:#cfe6e0}
+#neural path.edge[id]{stroke:#dbe6e4;stroke-width:2.4}
+#neural path.edge[id].mute{opacity:.32}
+#neural path.edge[id].lit{stroke:#56b3a1;stroke-width:2.8}
+#neural path.edge[id].next{stroke:#9fccc3;stroke-width:2;stroke-dasharray:2 7;animation:nextdash 1.3s linear infinite}
+#neural path.edge[id].flowing{stroke:#008e75;stroke-width:3.2;stroke-dasharray:14 9;animation:flowdash .7s linear infinite}
+@keyframes flowdash{to{stroke-dashoffset:-46}}
+@keyframes nextdash{to{stroke-dashoffset:-18}}
+#neural .stream{opacity:0;transition:opacity .25s}
 #neural .stream.on{opacity:1}
-#neural .packet{fill:#0b8f7b;filter:drop-shadow(0 0 5px rgba(0,142,117,.55))}
-#neural .halo{fill:none;stroke:none}
-#neural g.working .halo{stroke:rgba(0,142,117,.14);stroke-width:8;animation:haloPulse 1.3s ease-out infinite;transform-box:fill-box;transform-origin:center}
-#neural g.done .halo{stroke:rgba(0,142,117,.12);stroke-width:2}
-#neural g[data-step="4"].done .halo{animation:burst 1.1s ease-out 1}
-#neural .ring{stroke:#c5d3d0;fill:#fff;stroke-width:1.6}
+#neural .carrier{fill:#8fc9bf}
+#neural .carrier.c1{fill:#55b3a4}
+#neural .carrier.c2{fill:#2a9d89}
+#neural .carrier.c3{fill:#0b8f7b}
+#neural .carrier.c4{fill:#006b62}
+#neural .stream.on .carrier{filter:drop-shadow(0 0 4px rgba(0,142,117,.45))}
+#neural .halo{fill:none;stroke:none;transform-box:fill-box;transform-origin:center}
+#neural g.working .halo{stroke:rgba(0,142,117,.16);stroke-width:7;animation:haloPulse 1.5s ease-out infinite}
+#neural g.working .halo.h2{animation-delay:.75s}
+#neural g.done .halo{stroke:rgba(0,142,117,.10);stroke-width:2}
+#neural g[data-step="5"].done .halo{animation:burst 1s ease-out 1;animation-delay:.1s}
+#neural .spin{fill:none;stroke:#008e75;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:44 220;opacity:0;transform-box:fill-box;transform-origin:center}
+#neural g.working .spin{opacity:1;animation:spin 1.05s linear infinite}
+#neural .ring{stroke:#c5d3d0;fill:#fff;stroke-width:1.6;transform-box:fill-box;transform-origin:center}
 #neural g:is(.done,.working,:hover) .ring{stroke:#098574;fill:#e6f6f0}
-#neural g.done .ring{fill:#006b62;stroke:#006b62}
+#neural g.done .ring{fill:#006b62;stroke:#006b62;animation:ringPop .5s cubic-bezier(.3,1.4,.5,1)}
 #neural g.working .ring{stroke:#006b62;stroke-width:2.4;animation:none}
 #neural .num{font:600 15px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#7b9691}
 #neural g.done .num{fill:#ffffff}
 #neural g.working .num{fill:#006b62}
 #neural g.halt .num,#neural g.failed .num{fill:#b05521}
-#neural .stage{font:500 15px system-ui;fill:#3a504c}
-#neural .stage-sub{font:12px system-ui;fill:#93a7a4}
+#neural .stage{font:500 14.5px system-ui;fill:#3a504c}
+#neural .stage-sub{font:11px system-ui;fill:#93a7a4}
 #neural g.working .stage{fill:#006b62;font-weight:600}
+#neural g.working .stage-sub{fill:#2c7a6e}
 #neural g.done .stage{fill:#1f4d44}
+#neural g.done .stage-sub{fill:#5d857d}
 #neural g.halt .ring,#neural g.failed .ring{stroke:#b05521;fill:#ffefda}
-@keyframes haloPulse{0%{stroke-width:6;opacity:.9}100%{stroke-width:26;opacity:0}}
-@keyframes burst{0%{stroke-width:2;opacity:.9;transform:scale(1)}100%{stroke-width:2;opacity:0;transform:scale(1.6)}}
-html.quiet #neural .stream{display:none}
-@media (prefers-reduced-motion: reduce){#neural .stream{display:none}#neural .edge.flowing{animation:none}}
+@keyframes haloPulse{0%{stroke-width:6;opacity:1}100%{stroke-width:30;opacity:0}}
+@keyframes burst{0%{stroke-width:2;opacity:.9;transform:scale(1)}100%{stroke-width:2;opacity:0;transform:scale(1.85)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ringPop{0%{transform:scale(.7)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
+
+/* 相似度图谱：节点与加权连线逐条展开，信号沿最强连接流动 */
+#simWrap{border-top:1px solid #e6ebe9;padding:13px 20px 12px;background:#fbfdfc}
+#simWrap .simhead{gap:10px;margin-bottom:2px}
+#simWrap h3{font-size:14px;margin:0;color:#1f4d44;letter-spacing:0}
+#simMeta{font-size:12.5px;line-height:1.5}
+#simNote{font-size:12.5px;margin:6px 0 0;color:#566364}
+#kg{display:block;width:100%;height:auto;overflow:visible}
+#kg .kg-node{animation:kgIn .5s cubic-bezier(.2,.75,.3,1) both;animation-delay:var(--d,0s)}
+#kg .kg-node rect{fill:#fff;stroke:#d3e3df;stroke-width:1.2}
+#kg .kg-node.left rect{stroke:#b7d8d1}
+#kg .kg-node:hover rect{stroke:#098574}
+#kg .kg-node text{font:500 12.5px system-ui;fill:#33433f}
+#kg .kg-tag{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#0b7e6d}
+#kg .kg-edge{fill:none;stroke:#0b8f7b;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:kgDraw .85s ease-out both;animation-delay:var(--d,0s)}
+#kg .kg-edge.weak{stroke:#79bfb2;stroke-dasharray:.035 .025;animation:kgFade .7s ease-out both}
+#kg .kg-val{font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#056957;paint-order:stroke;stroke:#fbfdfc;stroke-width:4px;stroke-linejoin:round;animation:kgFade .6s ease-out both;animation-delay:var(--d,0s)}
+#kg .kg-pulse{fill:#008e75;filter:drop-shadow(0 0 4px rgba(0,142,117,.5))}
+@keyframes kgIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes kgDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes kgFade{from{opacity:0}to{opacity:1}}
+
+html.quiet #neural .stream,html.quiet #neural .spin,html.quiet .kg-pulse{display:none}
+@media (prefers-reduced-motion: reduce){#neural .stream,#neural .spin,.kg-pulse{display:none}#neural path.edge[id].flowing,#neural path.edge[id].next{animation:none}}
+@media (max-width:620px){#simWrap{padding:10px 12px}}

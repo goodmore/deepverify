@@ -86,7 +86,7 @@
         ctx.setTransform(scale, 0, 0, scale, 0, 0);
         render();
         last = performance.now();
-        if (!motion.matches) frame = requestAnimationFrame(animate);
+        if (!document.documentElement.classList.contains('quiet') && !motion.matches) frame = requestAnimationFrame(animate);
     }
     new ResizeObserver(refresh).observe(canvas);
     new IntersectionObserver(([entry]) => {
@@ -94,6 +94,7 @@
         refresh();
     }).observe(canvas);
     motion.addEventListener('change', refresh);
+    window.addEventListener('dv-motion', refresh);
     document.addEventListener('visibilitychange', refresh);
     refresh();
 })();

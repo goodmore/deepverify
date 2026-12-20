@@ -1,4 +1,4 @@
-export default {async fetch(request){
+export default {async fetch(request,env){
  const path=new URL(request.url).pathname.replace(/\/+$/,'')||'/'
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}
  if(path.startsWith('/api/')){
@@ -18,6 +18,8 @@ export default {async fetch(request){
    }
    body+=decoder.decode()
   }
+  if(path==='/api/features')return json({embedding:!!(env?.DV_EMBED_URL&&env?.DV_EMBED_MODEL),providers:['archive','wiki','papers','news']},200)
+  if(['/api/lookup','/api/inspect','/api/embed'].includes(path))return service(path,body,env,request)
   const [code,payload]=api(path,request.method,body)
   return json(payload,code)
  }

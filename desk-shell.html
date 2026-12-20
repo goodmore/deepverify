@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>DeepVerify · 信息核验工作台</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23192322'/%3E%3Cpath d='M7 16l6 6L25 9' fill='none' stroke='%23a7e5d1' stroke-width='3'/%3E%3C/svg%3E"><meta name="referrer"  content="no-referrer"><style>/*DESKCSS*/</style></head>
+<body><a class="skip" href="#main">跳到工作区</a>
+<div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#dashboard" class="sidebar-brand" style="text-decoration:none">DEEPVERIFY</a>
+                <button type="button" id="deskClose" aria-label="关闭导航 / Close menu" >×</button></div><nav class="sidebar-nav" aria-label="工作区"><div class="nav-section"><span class="nav-label">工作空间</span><a href="#dashboard" class="nav-item" data-tab="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg><span class="nav-text">核验工作台</span></a>
+<a href="#search" class="nav-item" data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg><span class="nav-text">来源检索</span></a>
+<a href="#compare" class="nav-item" data-tab="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                        </svg><span class="nav-text">证据图谱</span></a>
+<a href="#review" class="nav-item" data-tab="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg><span class="nav-text">研报复核</span></a>
+</div><div class="nav-section"><span class="nav-label">记录与复核</span><a href="#report" class="nav-item" data-tab="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg><span class="nav-text">核验报告</span></a>
+<a href="#history" class="nav-item" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg><span class="nav-text">任务历史</span></a>
+<a href="#verify" class="nav-item" data-tab="verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+                            <circle cx="7.5" cy="14.5" r="1.5"/>
+                            <circle cx="16.5" cy="14.5" r="1.5"/>
+                        </svg><span class="nav-text">文件验签</span></a>
+</div><div class="nav-section"><span class="nav-label">支持</span><a href="#research" class="nav-item" data-tab="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg><span class="nav-text">方法与文献</span></a>
+<a href="#api" class="nav-item" data-tab="api"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2zm10-10V7a4 4 0 0 0-8 0v4h8z"/>
+                        </svg><span class="nav-text">使用与设置</span></a>
+</div></nav>
+<div class="sidebar-footer"><div class="row"><span class="avatar">DV</span><div><strong>本地工作区</strong><div class="muted">个人设备 · V5.1</div></div></div></div></aside>
+<main class="main" id="main" tabindex="-1"><header class="header"><button id="sidebarToggle" aria-label="展开导航" aria-expanded="false">☰</button><div class="desk-path"><a href="#dashboard">工作区</a>　/　<strong id="deskPath">核验工作台</strong></div>
+<div class="header-actions"><button id="deskFind">搜索任务 <kbd>⌘ K</kbd></button><button id="motion" aria-pressed="true">暂停动效</button><a href="https://github.com/goodmore/deepverify" target="_blank" rel="noopener">GitHub</a></div></header>
+<div class="content-area"><div class="page-panel active" id="panel-dashboard">
+<div class="desk-heading"><canvas aria-hidden="true" class="flow-grid"></canvas><h1 data-ui="Workspace">核验工作台</h1><div class="row"><button id="newTask">＋ 新任务</button><button id="exitTask">结束任务</button></div></div>
+<section class="desk-compose">
+<div class="desk-line"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 9 4v6q-1 7-9 10-8-3-9-10V6z"/><path d="m8 12 3 3 5-6"/></svg><span data-ui="New check">待核材料 A</span></h2><button id="deskExample" data-ui="Try an example">试用韦布案例</button></div>
+<textarea id="deskClaim" maxlength="20000" rows="3" aria-label="声明 / Claim" placeholder="输入或粘贴需要核验的声明，例如新闻引述、统计数据或政策生效日期…"></textarea>
+
+<div id="second" hidden><label for="deskUrls">对照材料 B</label><textarea id="deskUrls" rows="3" maxlength="20000" placeholder="粘贴对照原文、数据或出处链接。核对模式需要此项。"></textarea></div>
+<div class="desk-tools"><button id="deskAdd" aria-controls="second" aria-expanded="false">＋ 对照材料</button><button id="upload">导入文本</button><button id="deskLookup">来源检索</button><input hidden id="file" type="file" accept=".md,.csv,.tsv,.txt"><button id="deskRun">解析材料</button></div>
+<div id="attached" hidden></div><div id="deskNotice" role="status" aria-live="polite"></div></section>
+<section class="surface" id="chain">
+<div class="row railhead"><h2>核验路径</h2><div class="spacer"></div><span id="signal" role="status"></span><button id="stop" hidden>停止处理</button><button id="replay">重放路径</button></div>
+<div class="rail"><svg id="neural" role="group" viewBox="0 0 940 165" aria-label="核验流程，选择节点查看输入和结果"></svg></div>
+<div id="traceInfo"></div></section>
+<section id="intent"><div class="row"><h2>选择核验目标</h2><span class="muted">同一组材料可以切换任务</span></div><div id="modes"></div>
+<div class="row"><span class="muted" id="privacy"></span><div class="spacer"></div><button class="primary" id="run">开始查验</button></div></section>
+<div id="result"></div>
+<iframe hidden title="研报复核" id="finance"></iframe><div id="panels"></div>
+</div></div></main></div><dialog id="modal"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row" id="modalActions"></div></dialog>
+<div id="toast" role="status" hidden></div><script>/*DESKJS*/</script><script type="application/json" id="financeData">FINANCE_PAYLOAD</script></body></html>

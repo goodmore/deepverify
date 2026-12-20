@@ -1,238 +1,1295 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DeepVerify · 研报复核</title><meta name="description" content="发稿前，研究员常要在正文、附表与公告之间来回翻页。贴入待核数据，逐项复算，沿着每处差异找到原文。"><style>:root{--ink:#08684f;--soft:#e2f2e9}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:#f9faf7;color:#18231f;font:15px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}nav,main{max-width:1050px;width:90%;margin:auto}a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--ink);background:var(--soft)}nav,.row,#privacy,#samples,.entry,footer,#actions,#versions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:76px;gap:30px;font-size:14px}#brand{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:21px;font-weight:680;letter-spacing:-.7px}#other{border-left:1px solid #ced7cf;padding-left:23px;color:var(--ink)}header{border-bottom:1px solid #dfe4dd}main{max-width:970px}#hero{display:grid;grid-template-columns:1.43fr 1fr;align-items:center;gap:22px;padding:55px 0 31px}h1{font-size:clamp(38px,4.35vw,59px);line-height:1.18;letter-spacing:-2.5px;margin:19px 0}em{font-style:normal;color:var(--ink)}p{color:#52615d;font-size:16px;margin:0 0 10px;max-width:780px}#hero p{max-width:510px}#figure svg{display:block;width:100%;color:var(--ink)}.eyebrow{color:var(--ink);font-size:13px;letter-spacing:1px;font-weight:650}i{display:inline-block;width:8px;height:8px;background:var(--ink);border-radius:50%;margin-right:8px;box-shadow:0 0 0 4px var(--soft)}#box,dialog{background:white;border:1px solid #cbd5cf;box-shadow:0 8px 32px #1527180b,0 2px 6px #15271806;padding:17px 20px;border-radius:20px}#box:focus-within{border-color:var(--ink)}#label{font-size:14px;font-weight:600;color:var(--ink)}textarea{font:16px/1.6 inherit;font-family:inherit;font-size:16px;line-height:1.65;display:block;width:100%;padding:8px 0;resize:vertical;min-height:82px;max-height:360px;border:none;outline:none;background:white;color:inherit;margin-bottom:10px}button{color:inherit;font:inherit;font-size:14px;border:none;border-radius:10px;background:#f1f4f0;padding:8px 14px;cursor:pointer}button span{font-size:18px;line-height:1}button.primary,.active,.primary:hover{background:var(--ink);color:white;padding:10px 20px;font-weight:600}.primary:hover{filter:brightness(1.16)}.spacer{flex:1}#privacy,#samples,.muted,small,footer{font-size:13px;color:#63706c}#privacy,footer{justify-content:space-between}input{accent-color:var(--ink);vertical-align:-2px}#privacy{padding:7px}#samples{margin:16px 0 60px}#samples button,#versions button:not(.active){border:1px solid #dbe2dc;background:white;border-radius:24px}#samples button:hover{border-color:var(--ink);color:var(--ink)}#status:not(:empty){color:#984930;padding:10px}#story,#guide,footer{padding:45px 0;border-top:1px solid #dce2db}h2{font-size:32px;margin:9px 0 14px}h3{margin:23px 0 6px}#stats{display:flex;gap:9%;margin:30px 0;border-left:3px solid var(--ink);padding-left:25px}#stats strong{display:block;font-size:29px;color:var(--ink)}details{border-bottom:1px solid #dde3de;padding:12px 0}summary{cursor:pointer}pre,blockquote{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;background:#f0f3ef;padding:14px;border-radius:10px;font-size:14px}#session{padding:32px 0 20px}#versions{margin:18px 0;gap:6px}#versions button{font-size:13px;padding:5px 15px}.entry{gap:14px}.entry b{min-width:148px}.tag{font-size:12px;border-radius:6px;padding:3px 10px;color:var(--ink);background:var(--soft)}.warn{background:#fbecde;color:#984018}.entry:after{content:'⌄';color:#75817b;margin-left:auto}details[open] .entry:after{content:'⌃'}details[open] .entry{margin-bottom:14px}#output{overflow-wrap:anywhere}#output h2{font-size:23px}#output p{font-size:15px}.next{border-radius:12px;background:var(--soft);color:var(--ink);padding:14px 18px;margin-top:17px}#rules{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:12px}dialog{color:inherit;width:min(92vw,530px);padding:25px}dialog h3{margin-top:0}dialog::backdrop{background:#0c241f60;backdrop-filter:blur(3px)}#actions{margin-top:22px}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}
-@media(max-width:760px){nav{gap:14px;height:65px;font-size:13px}#brand{font-size:17px;gap:6px}#other{display:none}nav #guideBtn{display:none}#hero{display:block;padding:35px 0 17px}#figure{display:none}h1{font-size:clamp(32px,8.8vw,44px);letter-spacing:-1px;margin:12px 0}#hero p,p{font-size:15px}#box{padding:13px}button,button.primary{font-size:13px;padding:8px 10px}.row,#samples{gap:6px}#samples>span{width:100%}#samples{margin-bottom:33px}#privacy{font-size:12px;gap:4px;padding:6px 0}#stats{gap:6%;padding-left:12px}#stats strong{font-size:22px}#stats div{font-size:12px}h2{font-size:26px}.entry{gap:7px}.entry b{min-width:auto}.entry .value{width:100%;order:3}#session{padding-top:18px}#ref{font-size:11px}#output h2{font-size:20px}#story,#guide{padding:30px 0}#send{margin-left:auto}#help{padding:8px 5px}}
-@media(max-width:370px){nav a[href="#story"]{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-<header><nav><a id="brand" href="#" aria-label="首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="10" fill="var(--ink)"/><path d="M7 12 16 7 25 12 16 17Z M7 17 16 22 25 17 M7 22 16 27 25 22" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>DeepVerify</a>
-<a href="#story">需求与验证</a><a href="#guide" id="guideBtn">使用范围</a><a href="https://github.com/goodmore/deepverify" target="_blank" rel="noopener">GitHub ↗</a><a id="other" href="https://wu-tianhao-ai-lab.awu55955.chatgpt.site/crm-lead-agent">商机助手 ↗</a></nav></header>
-<main>
-<section id="hero"><div><div class="eyebrow"><i></i> 研报复核　/　规则驱动 Agent</div><h1>报告里写的数字，<br><em>能算得回来吗？</em></h1><p>发稿前，研究员常要在正文、附表与公告之间来回翻页。贴入待核数据，逐项复算，沿着每处差异找到原文。</p></div><div id="figure" aria-label="示例数据"></div></section>
-<section id="session" hidden><div class="row"><b>研报复核</b><span class="muted" id="ref"></span><div class="spacer"></div><button id="export">导出</button><button id="leave">结束任务</button></div><div id="versions"></div><div id="output"></div></section>
-<section id="box"><label for="draft" id="label">提交材料</label><textarea id="draft" maxlength="20000" rows="3" placeholder="粘贴表格行，或写一条待核引文…"></textarea><div class="row">
-<input id="file" type="file" accept=".txt,.md,.csv,.tsv" hidden><button id="attach" title="导入 UTF-8 文本"><span>＋</span> 导入文本</button><button id="help">格式说明</button><div class="spacer"></div><button id="reset" hidden>取消编辑</button><button id="clear" hidden>清空</button><button id="send" class="primary">开始复核 ↑</button></div></section>
-<div id="status" role="status"></div>
-<div id="privacy"><span>仅使用你提供的材料，请先脱敏</span><label><input type="checkbox" id="local" checked> 仅在本机处理</label></div>
-<div id="samples"><span>试试示例</span></div>
-<section id="story"><div class="eyebrow">01　/　需求与验证</div><h2>为什么做这个工具？</h2><p>复核人既要发现差异，也要能告诉作者该回到哪一页。访谈中反复出现的问题是切换来源和找回判断依据。已有公式的单张表格可以直接用电子表格，跨页、跨版本的复核才值得多做一步。</p><div id="stats"></div><h3>处理路径</h3><p>每条计算保留页码、报告值、输入和代入式。先把能复算的条目与资料不全的条目分开，再对照原文修订。旧版判断仍可回查。</p><h3>这些数字还不能回答什么？</h3><p>访谈与试用人群可能重合，继续使用意愿也无法代替真实留存。下一轮让同一批人交叉使用原流程和工具，比较相同难度材料的复核用时、漏检数和次周主动复用人数。如果时间没有缩短或漏检增加，就先收窄到高频公式。</p></section>
-<section id="guide"><div class="eyebrow">02　/　使用范围</div><h2>可以交给它什么？</h2><p>支持研报、财报、公告和新闻摘录中的结构化数字与原话。每次只核对一条引文，采用最后提交的引文与各来源的最新摘录。引文只比对连续字串，原句命中仍要查看上下文。不会抓取链接、核实来源真伪或提供投资建议。</p><h3>输入约定</h3><p>每行依次填来源、项目、规则、报告值、计算输入，用逗号或制表符分列，多项输入用 | 分隔。百分比要带 %。补交相同来源和项目可替换旧行。计算与报告值均四舍五入至两位后比较。引文按「引文：原话」和「来源：页码｜摘录」分行填写。</p><p>支持导入 UTF-8 的 TXT、MD、CSV、TSV 纯文本，单文件最多 80 KB。每个任务最多 20 轮、40 个版本、200 行、2 万字符，单行最多 2000 字符。</p>
-<details><summary>查看规则与示例</summary><div id="rules"></div><pre id="example"></pre></details>
-<h3>数据与退出</h3><p>默认在本机计算。取消勾选后，每次会将当前任务的全部文本发往本站接口重新计算，应用不建档。不要上传个人信息、未公开报告或商业机密。可随时停止请求，已经发送的材料无法撤回。结束任务会清空当前页面的记录，已导出的文件仍由你保管。刷新或离开页面后无法恢复进度。</p></section>
-<footer><a href="https://wu-tianhao-ai-lab.awu55955.chatgpt.site/crm-lead-agent">商机助手 ↗</a>DeepVerify　 /　 研报复核<a href="#">回到顶部 ↑</a></footer>
-</main><dialog><h3 id="dt"></h3><p id="desc"></p><div id="actions"></div></dialog>
-<script>'use strict';const project="deepverify";
-const deep = {
- id:'deepverify', name:'DeepVerify', label:'研报复核', color:'#08684f', soft:'#e2f2e9',
- question:'报告里写的数字，', emphasis:'能算得回来吗？',
- intro:'发稿前，研究员常要在正文、附表与公告之间来回翻页。贴入待核数据，逐项复算，沿着每处差异找到原文。',
- prompt:'粘贴表格行，或写一条待核引文…', submit:'开始复核', later:'补充复核',
- samples:[
- ['复核一份研报','来源,项目,规则,报告值,计算输入\nP3,2025 营收增长,同比增速,23.5%,125.6|100\nP6,2025 收入,分部合计,125.6,71.2|52\nP8,2025 毛利水平,毛利率,40%,100|60\nP9,2025 估值,市盈率,18,270|0\nP10,同业估值,平均PE,30,24|30|36'],
- ['核对公告引文','引文：计划于第三季度投产\n来源：公告第 3 页｜项目计划于第三季度投产，具体进度视验收而定。\n来源：修订稿｜项目预计年底试产。'],
- ['检查缺失值','表2,主营占比,收入占比,42%,21|\n表3,每股收益,每股收益,1.20,120|100']
- ],
- how:'每行依次填来源、项目、规则、报告值、计算输入，用逗号或制表符分列，多项输入用 | 分隔。百分比要带 %。补交相同来源和项目可替换旧行。计算与报告值均四舍五入至两位后比较。引文按「引文：原话」和「来源：页码｜摘录」分行填写。',
- scope:'支持研报、财报、公告和新闻摘录中的结构化数字与原话。每次只核对一条引文，采用最后提交的引文与各来源的最新摘录。引文只比对连续字串，原句命中仍要查看上下文。不会抓取链接、核实来源真伪或提供投资建议。',
- why:'复核人既要发现差异，也要能告诉作者该回到哪一页。访谈中反复出现的问题是切换来源和找回判断依据。已有公式的单张表格可以直接用电子表格，跨页、跨版本的复核才值得多做一步。',
- method:'每条计算保留页码、报告值、输入和代入式。先把能复算的条目与资料不全的条目分开，再对照原文修订。旧版判断仍可回查。',
- stats:[['15 人','潜在用户访谈'],['30 余人','原型试用'],['2 人','表达继续使用意愿']],
- limit:'访谈与试用人群可能重合，继续使用意愿也无法代替真实留存。下一轮让同一批人交叉使用原流程和工具，比较相同难度材料的复核用时、漏检数和次周主动复用人数。如果时间没有缩短或漏检增加，就先收窄到高频公式。',
- figure:['报告值','23.50%','复算值','25.60%','+2.10 pp','P3  /  营收增长'],
- rules:{'同比增速':'(a ÷ b − 1) × 100','毛利率':'(a − b) ÷ a × 100','净利率':'a ÷ b × 100','收入占比':'a ÷ b × 100','每股收益':'a ÷ b','市盈率':'a ÷ b','市值':'a × b','隐含市值':'a × b','分部合计':'各项求和','平均PE':'各项均值'}
-}
-function compute(cols,ref,raw){
- const [src,key,rule,shown,input]=cols
- const item={title:src+' · '+key,ref,raw,detail:rule+' · 报告值 '+shown}
- const hold=msg=>({...item,state:'待核',value:msg,fix:raw})
- if(!Object.hasOwn(deep.rules,rule))return hold('请改用支持的规则名称')
- const pct=['同比增速','毛利率','净利率','收入占比'].includes(rule)
- const terms=input.split('|').map(x=>x.trim())
- const num=/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/
- if(!num.test(shown.replace(/%$/,''))||pct!==shown.endsWith('%'))return hold(pct?'报告值需带 %':'请填写数值，不带单位')
- const aggregate=['分部合计','平均PE'].includes(rule)
- if(terms.length<2||(!aggregate&&terms.length!==2)||terms.some(x=>!num.test(x)))return hold('请补全数值并检查输入项数')
- const values=terms.map(Number), [a,b]=values, report=Number(shown.replace('%',''))
- if([report,...values].some(x=>!Number.isFinite(x)||Math.abs(x)>1e12))return hold('请先统一并缩小计量单位')
- const mul=['市值','隐含市值'].includes(rule)
- if(!aggregate&&!mul&&(rule==='毛利率'?a:b)<=0)return hold('分母非正，请核对口径')
- const sum=values.reduce((x,y)=>x+y,0)
- const actual=aggregate?(rule==='平均PE'?sum/values.length:sum):mul?a*b:rule==='毛利率'?(a-b)/a*100:rule==='同比增速'?(a/b-1)*100:a/b*(pct?100:1)
- if(!Number.isFinite(actual)||Math.abs(actual)>1e12)return hold('计算超出范围')
- const round=x=>Math.sign(x)*Math.round((Math.abs(x)+Number.EPSILON*Math.abs(x))*100)
- const delta=(round(actual)-round(report))/100
- const result=(round(actual)/100).toFixed(2)+(pct?'%':'')
- const formula=aggregate?'('+terms.join(' + ')+')'+(rule==='平均PE'?' ÷ '+values.length:''):deep.rules[rule].replace('a',terms[0]).replace('b',terms[1])
- return {...item,state:delta?'差异':'一致',value:result+(delta?'  ·  '+(delta>0?'+':'')+delta.toFixed(2)+(pct?' 个百分点':''):''),detail:item.detail+' ｜ '+formula+' = '+result,fix:raw}
-}
-function review(turns){
- const rows=new Map(), quotes=new Map()
- let claim='',origin='',unknown=0
- for(const [i,turn] of turns.entries()){
-  for(const [j,line] of turn.split('\n').entries()){
-   const raw=line.trim(),ref='第 '+(i+1)+' 轮 · L'+(j+1)
-   if(!raw||/^来源[,，\t]项目[,，\t]规则/.test(raw))continue
-   if(/^引文[:：].+/.test(raw)){claim=raw.slice(3).trim();origin=ref;continue}
-   if(/^来源[:：].+[|｜].+/.test(raw)){
-    const [src,...parts]=raw.slice(3).split(/[|｜]/)
-    if(src.trim()&&parts.join('|').trim()){quotes.set(src.trim(),{ref,raw,body:parts.join('|')});continue}
-   }
-   const cols=raw.replaceAll('％','%').split(raw.includes('\t')?'\t':/[,，]/).map(x=>x.trim())
-   if(cols.length!==5||!cols[0]||!cols[1]){
-    rows.set(ref,{title:'未识别行',raw,ref,state:'待核',value:'请按五列格式整理，或标明引文与来源',detail:deep.how,fix:raw});unknown++;continue
-   }
-   rows.set(JSON.stringify(cols.slice(0,2)),compute(cols,ref,raw))
-  }
- }
- const items=Array.from(rows.values())
- if(claim&&quotes.size){
-  for(const [src,q] of quotes){
-   const hit=q.body.includes(claim)
-   items.push({title:src,ref:q.ref,raw:q.raw,detail:origin+' 引文「'+claim+'」 · 请检查上下文和否定词',state:hit?'命中':'待核',value:hit?'摘录含此字串':'未找到完全相同的表述',fix:q.raw})
-  }
- }else if(claim||quotes.size)items.push({title:'引文核对',ref:origin||quotes.values().next().value.ref,raw:claim||quotes.values().next().value.raw,state:'待核',value:claim?'请追加来源摘录':'请补充引文',detail:deep.how,fix:claim?'来源：页码｜':'引文：'})
- if(!items.length)throw Error('请在表头下面添加数据行')
- const n=s=>items.filter(x=>x.state===s).length
- return {items,headline:items.length+' 项核对，'+n('差异')+' 项差异，'+n('待核')+' 项待核',
- next:unknown?'有行无法识别，请返回该轮编辑后重算。':n('待核')||n('差异')?'展开标记项查看依据。核实原始材料后，可补交同名行，或直接修改该轮输入。':'已完成比对。请人工核对单位、期间和原文语境后导出。'}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>DeepVerify · 信息核验工作台</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23192322'/%3E%3Cpath d='M7 16l6 6L25 9' fill='none' stroke='%23a7e5d1' stroke-width='3'/%3E%3C/svg%3E"><meta name="referrer"  content="no-referrer"><style>body:has(#panel-dashboard){--brand:#101010;--deep:#101010;--dim:#707070;--edge:#e8e8e8;color:var(--deep);background:#f9f9f9;font-family:system-ui,"PingFang SC",sans-serif}
+.layout .sidebar{background:#fff;border-color:var(--edge);width:228px}
+.sidebar-header{padding:0 21px;display:flex;height:65px;align-items:center;border-bottom:1px solid var(--edge);flex:none}
+.sidebar-header .sidebar-brand{display:flex;align-items:center;gap:10px;font:700 21px system-ui;letter-spacing:-.9px;color:var(--deep)}
+.sidebar-subtitle{display:none}
+.sidebar .sidebar-nav{padding:10px 0}
+.sidebar .nav-section{margin:0 0 16px}
+.sidebar .nav-label{display:block;font:600 11px/1.5 system-ui;color:#8c8c8c;letter-spacing:.08em;padding:8px 23px;margin:0}
+.sidebar .nav-item{margin:2px 10px;display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:3px;color:#4a4a4a;font:500 14px/1.4 system-ui;min-height:41px;text-decoration:none}
+.sidebar .nav-item svg{width:18px;height:18px}
+.sidebar .nav-item:hover{background:#f7f7f7;color:#181818}
+.sidebar .nav-item.active,.sidebar .nav-item.active:hover{background:#f4f4f4;color:var(--brand);font-weight:650}
+.sidebar .sidebar-footer{padding:14px 18px;border-color:var(--edge)}
+.sidebar .sidebar-user{cursor:pointer;padding:4px}
+.sidebar .user-avatar{border-radius:50%;background:#efefef;color:var(--brand);border:none}
+.sidebar .user-name{font:600 14px system-ui;max-width:135px;overflow:hidden;text-overflow:ellipsis}
+.sidebar .user-role{font:12px system-ui;color:var(--dim);text-transform:none;letter-spacing:0}
+.layout .main{min-width:0;margin-left:228px;background:#f9f9f9}
+.main .header{border-color:var(--edge);background:white;gap:16px;padding-inline:clamp(18px,3vw,48px);height:65px}
+.desk-path{font:13px system-ui;color:#9c9c9c;margin-right:auto}
+.desk-path a{color:var(--dim);text-decoration:none}
+.desk-path strong{color:var(--deep);font-weight:600}
+.main .header-actions{gap:8px;margin:0;display:flex;align-items:center}
+.main .header-btn,.main .dv-language,#deskFind{background:#fff;color:#4c4c4c;border:1px solid var(--edge);border-radius:3px;height:36px;min-height:36px;font-size:13px;cursor:pointer}
+.main .header-btn{width:36px}
+#deskFind{display:flex;align-items:center;gap:9px;padding:0 11px;min-width:190px;background:#fafafa}
+#deskFind kbd{margin-left:auto;font:11px system-ui;color:#878787;padding:2px 5px;border:1px solid var(--edge);border-radius:4px;background:white}
+.main .header-btn:hover,#deskFind:hover{background:#f5f5f5;color:var(--brand)}
+.main .content-area{padding:30px clamp(18px,3.2vw,54px) 60px;overflow:visible}
+#panel-dashboard{max-width:1190px;margin:auto;--space:20px}
+#panel-dashboard [hidden]{display:none!important}
+.desk-heading,.desk-line,.desk-tools,.desk-filter,.desk-line h2{display:flex;align-items:center;gap:12px}
+.desk-heading,.desk-filter{flex-wrap:wrap}
+.desk-heading{margin-bottom:20px}
+.desk-heading h1{margin:0 auto 0 0;font:680 clamp(23px,2.2vw,30px)/1.4 system-ui;letter-spacing:-.045em}
+#panel-dashboard .dv-layout{position:static;margin:0;padding:0;background:none;border:0;gap:4px}
+#panel-dashboard .dv-control,#panel-dashboard button{cursor:pointer;font:500 13px/1.4 system-ui;letter-spacing:0;transition:background .16s,color .16s}
+#panel-dashboard button:focus-visible,#panel-dashboard a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#panel-dashboard button:disabled{opacity:.4;cursor:default}
+#panel-dashboard .dv-control,#dvContinue,.desk-tools button{padding:8px 13px;border-radius:3px;border:1px solid #e2e2e2;color:#3e3e3e;background:white;min-height:36px}
+#panel-dashboard .dv-control:hover,#dvContinue:hover,.desk-tools button:hover{background:#f6f6f6;color:var(--brand)}
+.desk-compose,.dv-recent{background:white;border:1px solid var(--edge);border-radius:3px;box-shadow:0 2px 4px #15151504}
+.desk-compose{padding:19px 23px 14px;position:relative;border-color:#dfdfdf;box-shadow:0 3px 12px #36363606}
+.desk-compose:focus-within{border-color:#b0b0b0;box-shadow:0 0 0 3px #f4f4f4}
+.desk-line,.desk-filter{justify-content:space-between}
+.desk-line h2{font:650 17px/1.5 system-ui;letter-spacing:-.02em;margin:0;gap:8px}
+.desk-line svg{color:var(--brand)}
+.desk-line button,#deskMore{border:0;background:none;color:var(--brand);padding:5px 0}
+.desk-line button:hover,#deskMore:hover{text-decoration:underline}
+.desk-compose textarea{font:15px/1.7 system-ui;width:100%;resize:vertical;min-height:65px;max-height:38vh;display:block;color:var(--deep);padding:0;margin:13px 0;outline:none;border:0;background:white}
+.desk-compose textarea::placeholder,#deskQuery::placeholder{color:#939393}
+#deskUrls{font-size:13px;background:#f9f9f9;padding:9px;border-radius:3px}
+.desk-tools{border-top:1px solid #f1f1f1;padding-top:12px;gap:8px}
+.desk-tools button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#deskAdd{margin-right:auto;border-color:transparent;padding-left:2px}
+#deskAdd[aria-expanded=true]{color:var(--brand)}
+#panel-dashboard #deskRun{color:white;background:var(--brand);border-color:var(--brand);padding-inline:19px;font-weight:650}
+#panel-dashboard #deskRun:hover{background:#4e4e4e}
+.desk-compose small{display:block;color:#858585;font:12px/1.6 system-ui;margin-top:9px}
+#deskNotice{color:#454545;font:13px/1.6 system-ui}
+#panel-dashboard .action-cards-wrapper{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:16px 0 26px}
+#panel-dashboard .action-cards-wrapper .action-card{padding:13px 5px;display:flex;align-items:center;justify-content:center;flex-direction:row;gap:7px;border:1px solid var(--edge);border-radius:3px;background:white;color:#323232;min-height:50px;text-decoration:none}
+#panel-dashboard .action-card:is(:hover,:focus-visible){background:#f5f5f5;color:var(--brand);border-color:#d6d6d6}
+#panel-dashboard .action-title{font:550 13px/1.4 system-ui;letter-spacing:0;margin:0}
+#panel-dashboard .dv-icon{display:grid;place-items:center;margin:0;border:none;width:19px;height:19px;color:var(--brand)}
+#panel-dashboard .dv-icon svg{width:18px;height:18px}
+#panel-dashboard .action-desc,#panel-dashboard .dv-no{display:none}
+#panel-dashboard .dv-recent{margin:0 0 var(--space);overflow:hidden}
+.dv-recent .desk-line{padding:18px 22px 12px}
+.desk-filter{padding:0 22px 16px}
+#panel-dashboard .stats-bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0;background:none;border:none}
+#panel-dashboard .stats-bar .stat-card{display:inline-flex;align-items:center;flex-direction:row;gap:6px;border:none;padding:7px 10px;background:none;color:var(--dim);border-radius:3px;box-shadow:none;min-height:0;transform:none}
+#panel-dashboard .stat-card[aria-pressed=true],#panel-dashboard .stats-bar .stat-card:hover{background:#f5f5f5;color:var(--brand)}
+#panel-dashboard .stat-card .stat-label,#panel-dashboard .stat-card .stat-value{font:inherit;letter-spacing:0;color:inherit;margin:0;text-transform:none}
+#panel-dashboard .stat-card .stat-value{font-size:12px;opacity:.85}
+#deskQuery{border:1px solid #e4e4e4;border-radius:3px;padding:8px 11px;font:13px system-ui;max-width:100%;width:210px;background:#fff}
+#deskQuery:focus{outline:2px solid #dcdcdc}
+.desk-columns,#panel-dashboard .dv-record{display:grid;grid-template-columns:minmax(0,1fr) 14% 17% 14% 12px;align-items:center;gap:10px;border:0;border-top:1px solid #f1f1f1;color:#4e4e4e;padding:14px 22px;text-align:left;width:100%}
+.desk-columns{background:#fafafa;font:500 12px system-ui;color:#818181;padding-block:10px}
+#panel-dashboard .dv-record strong{font-weight:550;color:#1e1e1e;font-size:14px}
+#panel-dashboard .dv-record:hover{background:#fbfbfb}
+.dv-record span:last-child{font-size:20px;color:#a4a4a4}
+.desk-badge{font-size:12px;padding:4px 9px;justify-self:start;background:#f5f5f5;border-radius:20px;overflow-wrap:anywhere}
+.desk-badge.ok{background:#eeeeee;color:#353535}.desk-badge.no{background:#f3f3f3;color:#656565}.desk-badge.wait{background:#efefef;color:#414141}
+#deskMore{display:block;margin:12px auto}
+#factcheckRecentRows>p{text-align:center;padding:40px 12px;font:14px system-ui}
+.main .page-panel:not(#panel-dashboard) .card,.main .search-hero{border:1px solid var(--edge)!important;border-radius:3px}
+.main .page-panel:not(#panel-dashboard) .section-title{font:650 26px system-ui}
+.main .btn-primary,.main .search-box button{background:var(--brand);border-color:var(--brand);border-radius:3px}
+#demoDialog{width:min(420px,90vw);border:none;box-shadow:0 20px 80px #0c0c0c30;border-radius:14px;margin:auto;padding:25px;font:15px/1.7 system-ui;overflow-wrap:anywhere}
+#demoDialog::backdrop{background:#15151555}
+#demoDialog p{margin:16px 0}
+#demoDialog button{padding:8px 22px;border:0;color:white;background:var(--brand);border-radius:3px;cursor:pointer}
+@media(max-width:1200px){#panel-dashboard .action-cards-wrapper{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:940px){.desk-path a,.desk-path strong,#deskFind span,#deskFind kbd{display:none}.desk-path{font-size:0}#deskFind{min-width:36px;padding:9px}#deskQuery{width:100%}}
+@media(max-width:768px){.layout .main{margin:0}.main .header{gap:7px;padding:0 12px}.sidebar.open{box-shadow:0 0 0 100vw #0c0c0c45}.main .content-area{padding:18px 13px}.layout .sidebar{min-height:0;overflow:auto}.desk-compose{padding:15px}.desk-tools{flex-wrap:wrap}.desk-filter,.dv-recent .desk-line{padding-inline:13px}}
+@media(max-width:600px){#panel-dashboard .action-cards-wrapper{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-columns,#panel-dashboard .dv-record{grid-template-columns:minmax(0,1fr) 95px 10px;padding-inline:13px}.desk-columns span:nth-child(2),.desk-columns span:nth-child(4),.dv-record span:nth-child(2),.dv-record span:nth-child(4){display:none}#panel-dashboard .stats-bar .stat-card{padding:6px}.desk-heading{gap:6px}#dvContinue{order:3}.desk-tools button,#panel-dashboard #deskRun{padding-inline:7px}.desk-tools{gap:4px}.header-actions .header-btn[title=Notifications]{display:none}}
+.archive-link{cursor:pointer;color:#7a7a7a;border:1px solid #e2e2e2;background:#fafafa;padding:5px 9px;border-radius:3px;font:12px system-ui}
+#archiveDialog{margin:auto;border:1px solid var(--edge);border-radius:3px;width:min(510px,94vw);max-height:90svh;overflow:auto;padding:24px;color:var(--deep);background:white;box-shadow:0 24px 86px #0e0e0e2b}
+#archiveDialog::backdrop{background:#0e0e0e55;backdrop-filter:blur(3px)}
+#archiveDialog header{display:flex;align-items:center;justify-content:space-between}
+#archiveDialog small{color:var(--brand);font:600 10px system-ui;letter-spacing:.1em}
+#archiveDialog h2{font:650 23px system-ui;margin:5px 0 0}
+#archiveDialog button{cursor:pointer;border:none;color:inherit;background:none;font-size:24px;padding:4px 10px}
+#archiveDialog label{display:block;font:550 14px system-ui;margin-top:18px}
+#archiveDialog input{display:block;box-sizing:border-box;width:100%;min-width:0;padding:10px;border:1px solid #dfdfdf;border-radius:3px;margin-top:6px;font:15px system-ui}
+#archiveDialog p{margin:14px 0;color:#707070;font:13px/1.6 system-ui;overflow-wrap:anywhere}
+#archiveDialog button[type=submit]{width:100%;background:var(--brand);color:#fff;border-radius:3px;padding:11px;font:600 15px system-ui}
+#archiveDialog button:disabled{opacity:.6}
+#archiveDialog [role=status]:not(:empty){padding-top:18px;font:14px/1.7 system-ui}
+#archiveDialog a{display:inline-block;color:var(--brand);margin:6px 16px 0 0}
+
+/* Shared editorial typography, with compact controls for daily work. */
+body:has(#panel-dashboard){--brand:#111;--edge:#dededc;--deep:#121212;--dim:#626262;--display:"Playfair Display",Georgia,"Songti SC","STSong",serif}
+.layout .sidebar{background:#fafaf9;border-color:#dcdcd9}
+.sidebar-header .sidebar-brand{font:700 22px var(--display);letter-spacing:-.055em}
+.layout .main,.main .header{background:#fff}
+.main .header{border-bottom:1px solid #171717}
+.main .header-actions{margin-left:0}
+.sidebar .nav-item.active,.sidebar .nav-item.active:hover,#panel-dashboard .stats-bar .stat-card[aria-pressed=true]{background:#131313;color:white}
+.sidebar .nav-item{border-radius:2px}
+.sidebar .nav-label{font:600 11px/1.5 var(--mono);color:#666;letter-spacing:.12em}
+.sidebar .user-avatar{color:white;background:#171717}
+.sidebar .nav-item:focus-visible,#panel-dashboard a:focus-visible,#panel-dashboard button:focus-visible{outline:2px solid #555;outline-offset:2px}
+.desk-heading{position:relative;isolation:isolate;min-height:92px;border-bottom:1px solid #151515;margin:0 0 22px;padding:10px 0}
+.desk-heading canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.65;mask-image:linear-gradient(90deg,transparent 17%,#000 45%,#000 65%,transparent 89%)}
+.desk-heading h1,.main .page-panel:not(#panel-dashboard) .section-title{font:700 clamp(29px,3vw,43px)/1.3 var(--display);letter-spacing:-.045em}
+.desk-line h2{font:700 20px/1.45 var(--display)}
+.desk-compose,.dv-recent{border-radius:3px;border:1px solid #bcbcb9;box-shadow:none}
+.desk-compose:focus-within{border-color:#111;box-shadow:0 0 0 1px #111}
+.desk-compose textarea{font:17px/1.65 var(--display)}
+.desk-compose textarea::placeholder,#deskQuery::placeholder{color:#747474}
+#panel-dashboard #deskRun{background:#111;color:white;border:1px solid #111}
+#panel-dashboard #deskRun:hover{background:#343434}
+#panel-dashboard .action-cards-wrapper .action-card{border:1px solid #ccc;border-radius:2px}
+#panel-dashboard .action-cards-wrapper .action-card:is(:hover,:focus-visible){background:#111;color:white;border-color:#111}
+#panel-dashboard .action-card:is(:hover,:focus-visible) .dv-icon{color:white}
+.desk-badge{border:1px solid #ddd;background:#fff;border-radius:3px;color:#333}
+.desk-badge.ok{background:#eaf3ed;color:#205640;border-color:#dcece0}
+.desk-badge.wait{background:#faf3e8;color:#805917;border-color:#f2e5cf}
+.desk-badge.no{background:#fcf0ee;color:#91372b;border-color:#f2dbd7}
+#panel-dashboard .dv-record strong{min-width:0;color:#202020}
+#panel-dashboard .dv-record:hover{background:#f7f7f5}
+#panel-dashboard .dv-recent{margin-bottom:20px}
+.main .page-panel .btn,.main .dv-language,.main .header-btn,#deskFind{border-radius:3px}
+.main .btn:focus-visible,.main .nav-item:focus-visible{outline:2px solid #222;outline-offset:2px}
+#panel-dashboard .dv-layout.editing{position:static}
+.manual-evidence{display:grid;gap:10px;margin-bottom:18px;font:14px/1.65 var(--ui)}
+.manual-evidence textarea{resize:vertical;min-height:110px}
+.main .page-panel .section-number{color:#666;letter-spacing:.09em}
+.embedded-tool iframe{width:100%;height:calc(100dvh - 120px);min-height:530px;display:block;border:0;background:#fff}
+#deskClose{display:none}
+#panel-dashboard .dv-move:not([hidden]){margin-top:16px}
+#panel-dashboard .action-cards-wrapper .action-card{min-width:0;overflow-wrap:anywhere}
+.preview-note{padding:9px 14px;border-left:2px solid #111;background:#f5f5f3;margin-bottom:12px;font:13px/1.6 system-ui;color:#444}
+@media(max-width:768px){
+ .sidebar.open #deskClose{display:block;margin-left:auto;border:none;background:none;font-size:24px;cursor:pointer}
+ .layout .sidebar{min-height:0;height:100dvh}
+ .desk-heading{min-height:72px;gap:8px}.desk-heading canvas{opacity:.28}
+ .main .header{padding:0 10px}
+ .desk-tools{flex-wrap:wrap}
+ .main .content-area{overflow-x:clip}
+ .main .page-panel .card-body{padding:14px}
+ .main .page-panel .section-header{display:block}
+ .main .page-panel .section-title{overflow-wrap:anywhere}
 }
 
+*{box-sizing:border-box}body{margin:0;--accent:#006b62;--mono:ui-monospace,monospace;font-size:16px;line-height:1.6}button,a,input,textarea{font:inherit;color:inherit}a{text-decoration:none}button{border:1px solid #d8d9d8;background:white;border-radius:6px;padding:8px 13px;cursor:pointer}button:hover,a.link:hover{background:#f0f4f2}button:disabled{opacity:.45;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,g:focus-visible{outline:2px solid #08887d;outline-offset:3px}[hidden]{display:none!important}.skip{position:fixed;left:0;top:-100px;background:white;z-index:30}.skip:focus{top:0}h1,h2,h3,h4,p{margin:0}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:16px;margin:12px 0 5px}p,pre{margin:8px 0 14px;color:#475255;line-height:1.7;overflow-wrap:anywhere}pre{white-space:pre-wrap;font:15px/1.7 system-ui;background:#f5f7f7;padding:14px}small,.muted,#traceInfo,#deskNotice{font:14px/1.6 system-ui;color:#566364;overflow-wrap:anywhere}small{display:block}.row,.main .header,#modes,.metrics{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spacer,.desk-path{flex:1}.link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}#panel-dashboard button{font-size:14px;min-height:36px}#panel-dashboard .primary,#panel-dashboard .chosen{border-color:#142221;background:#142221;color:white}#panel-dashboard .primary:hover{background:#006b62}.layout .sidebar{position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;border-right:1px solid #dededc;z-index:6}.layout .sidebar-nav{flex:1;overflow:auto;padding-top:20px}.sidebar .nav-label{font:600 13px/1.4 system-ui;color:#687271}.sidebar .nav-item{border-radius:6px;min-height:43px}.sidebar .nav-item.active{background:#192322}.sidebar .nav-item.active svg{color:#a7e5d1}.sidebar-footer{border-top:1px solid #e2e6e3;font-size:14px}.avatar{display:grid;place-items:center;width:36px;height:36px;background:#deeee9;border-radius:50%;color:#03544d;font:bold 13px system-ui}.main .header{border-bottom:1px solid #dededc;font-size:14px;justify-content:space-between;position:sticky;top:0;z-index:4}.main .header-actions a{padding:5px}.main .header-actions button{font-size:14px}.main .content-area{padding-top:12px;max-width:1260px;margin:auto}#sidebarToggle{display:none}#panel-dashboard .desk-heading{min-height:85px;border-color:#ddd;margin-bottom:20px}.desk-heading canvas{opacity:.44;mask-image:linear-gradient(90deg,transparent 20%,#000 47%,transparent 78%)}.desk-heading h1{font-size:clamp(28px,2.45vw,38px)}#panel-dashboard .desk-compose,.surface,.sheet,#intent{border:1px solid #d4dcda;border-radius:12px;padding:18px 22px;background:white;margin:0 0 16px}#panel-dashboard .desk-compose:focus-within{box-shadow:0 0 0 3px #0a795211;border-color:#608a81}.desk-line h2{font-size:16px}.desk-line h2 svg{color:var(--accent)}#panel-dashboard #deskExample{margin-left:auto;color:var(--accent);border:0;background:#e9f5ef;border-radius:6px;padding:6px 12px}.desk-compose #deskClaim,.desk-compose #deskUrls{min-height:68px;line-height:1.65;font:16px/1.55 system-ui;margin:12px 0}.desk-compose #deskUrls{border:1px solid #dee6e5;border-radius:6px;padding:12px;min-height:100px}.desk-tools{flex-wrap:wrap}#panel-dashboard #deskRun{margin-left:auto;border-radius:6px;background:#182423}#deskNotice:empty{display:none}#deskNotice:not(:empty){margin-top:10px}#second label{font-weight:600}#chain{padding:0;overflow:hidden}#signal{font-size:14px;color:#006b62}#chain .railhead{padding:12px 20px 0}#panel-dashboard #replay{border:none;color:#526766}.rail{overflow:auto;background:radial-gradient(#819b961f 1px,transparent 1px) center/14px 14px;padding:0 16px 10px}.rail svg{width:100%;min-width:640px;display:block}.edge,.relation{stroke:#cad7d4;stroke-width:1.25;fill:none}.edge.lit,.relation{stroke:#499c8e;stroke-width:1.55}.edge.flowing{stroke-dasharray:6 4;stroke:#008e75;animation:current 650ms linear infinite;stroke-width:2.2}@keyframes current{to{stroke-dashoffset:-40}}.rail g{cursor:pointer}.rail text{font:500 15px system-ui;fill:#3a504c}.rail .ring{stroke:#91a7a2;fill:white;stroke-width:1.4}.rail .core{fill:#adbfba}.rail g:is(.done,.working,:hover) .ring{stroke:#098574;fill:#e6f6f0}.rail g:is(.working,.done) .core{fill:#08695e}.rail .working .ring{transform-box:fill-box;transform-origin:center;animation:pulse .75s infinite alternate}.rail .failed .ring,.rail .halt .ring{stroke:#b05521;fill:#ffefda}@keyframes pulse{to{transform:scale(1.42);opacity:.7}}#traceInfo{padding:12px 21px;background:#f6f9f8;border-top:1px solid #e6ebe9;min-height:46px}#modes,.metrics{margin:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#modes button{display:flex;gap:12px;align-items:center;text-align:left;padding:13px;height:100%;background:#fff}#modes button[aria-pressed=true]{border-color:#117c6b;background:#edf7f4;color:#075e52;box-shadow:inset 0 0 0 .5px #117c6b}.glyph{font:26px system-ui}#modes b,.metrics b{font-size:16px;display:block}.metrics>div{font-size:14px;background:#f1f5f4;padding:14px;border-radius:6px}.metrics b{font-size:20px}.sheet{overflow-wrap:anywhere}.sheet h2{margin:8px 0}.sheet input:not([type=checkbox]),.sheet textarea{max-width:100%;width:100%;flex:1;border:1px solid #c8d5d3;padding:10px 13px;border-radius:6px;margin:10px 0;min-width:145px}.source,.finding{border-top:1px solid #e2e7e5;margin-top:12px;padding-top:13px}.source label,.finding summary{cursor:pointer;font-weight:600}.source p{font-size:15px}.state{border-radius:5px;padding:4px 8px;font:500 14px system-ui;margin:0 6px}.ok{background:#e0f2e9;color:#126544}.warn{background:#fff1dd;color:#884317}input{accent-color:#006b62}input[type=checkbox]{margin-right:9px;width:16px;height:16px}.noPrint{margin-bottom:16px}.chart rect{fill:#f2f9f6;stroke:#83b2a6}.chart g:hover rect{stroke-width:2.3}.relation.weak{stroke-dasharray:4 5}.chart .off{opacity:.38}#peek{min-height:40px;color:#056957}#finance{border:0;width:100%;height:calc(100dvh - 205px);min-height:530px}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#142827;color:white;padding:10px 20px;border-radius:9px;z-index:12;width:max-content;max-width:90vw}dialog{width:min(92vw,490px);border:1px solid #d2dfdd;padding:25px;border-radius:14px}dialog::backdrop{background:#10272760}#modalBody{margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}#modalActions{justify-content:flex-end}html.quiet *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1000px){#deskFind{min-width:36px}#deskFind kbd,.desk-path a{display:none}.main .header{padding-inline:15px}.main .content-area{padding-inline:16px}#modes .glyph{display:none}}
+@media(max-width:800px){.layout .sidebar{display:none}.layout .sidebar.open{display:flex;box-shadow:0 0 0 100vw #0015114d}.layout .main{margin:0}#sidebarToggle,.sidebar.open #deskClose{display:block}.main .header{gap:6px;height:58px;flex-wrap:nowrap}.desk-path{font-size:0}.desk-path strong{font-size:14px}#deskClose{margin-left:auto}}
+@media(max-width:620px){.main .header-actions a,#deskFind,.desk-heading canvas,#modes small{display:none}.main .content-area{padding:7px 12px}.desk-heading h1{font-size:24px}#panel-dashboard .desk-heading{min-height:65px;margin:0 0 10px}.row{gap:6px}#panel-dashboard .desk-compose,.sheet,#intent{padding:13px}.desk-tools button,#panel-dashboard button{padding:6px 8px}#panel-dashboard #deskRun{margin-left:0}#modes{gap:6px}#modes button{justify-content:center}.metrics{grid-template-columns:1fr}#chain .railhead{padding:9px 11px 0}.rail{padding:3px 4px 12px}.rail:not(.chart) svg{min-width:0}.rail:not(.chart) text{font-size:24px}#privacy{max-width:63%}.desk-heading button{font-size:13px!important}#traceInfo{padding:9px 13px}.sheet input{width:auto}#second{margin-top:12px}}
+@media print{.sidebar,.header,.desk-heading,.noPrint,#toast,.skip{display:none!important}.layout .main{margin:0}.main .content-area{padding:0}.sheet{border:0;padding:0}.finding,.source{break-inside:avoid}a.link:after{content:' (' attr(href) ')';font-size:11px}}
 
-const apps = {deepverify:[deep,review]}
-function run(data){
- const {project,task,turns}=data||{}
- if(!Object.hasOwn(apps,project)||typeof task!=='string'||!/^[\w-]{1,64}$/.test(task))throw Error('项目或任务标识无效')
- if(!Array.isArray(turns)||!turns.length||turns.length>20||turns.some(x=>typeof x!=='string'||!x.trim()))throw Error('每次任务请提交 1 至 20 轮非空文本')
- const all=turns.join('\n')
- if(all.length>20000||all.split('\n').length>200||all.split('\n').some(x=>x.length>2000))throw Error('任务上限为 2 万字符、200 行，单行最多 2000 字符')
- return {task,project,revision:turns.length,...apps[project][1](turns)}
-}
-function api(path,method,body){
- if(path==='/api/health')return [200,{version:1,projects:Object.keys(apps)}]
- if(path==='/api/capabilities')return [200,Object.values(apps).map(([a])=>a)]
- if(path!=='/api/review')return [404,{error:'接口不存在'}]
- if(method!=='POST')return [405,{error:'请用 POST 提交任务'}]
- if(body.length>100000)return [413,{error:'请求体过大'}]
- try{return [200,run(JSON.parse(body))]}catch(e){return [422,{error:e instanceof SyntaxError?'JSON 格式无效':e.message}]}
-}
+.edge.next{stroke:#538b83;stroke-width:1.8;stroke-dasharray:2 6}
+#result{scroll-margin-top:85px}
+#traceInfo{font-variant-numeric:tabular-nums}
+#signal{font-weight:600}
+.rail .working .core{fill:#005347}
+.rail .working text{fill:#005347;font-weight:700}
+#neural g:focus-visible .ring,.chart g:focus-visible rect{stroke:#124c41;stroke-width:3}
+#neural{overflow:visible}
+#panel-dashboard #stop{color:#954015;border-color:#e5b9a6}
+@media(max-width:620px){#panel-dashboard #replay,#panel-dashboard #stop,#signal{font-size:12px}.rail:not(.chart) text{font-size:28px}#neural{margin:5px 0}#chain .railhead{padding-inline:9px}#chain .railhead h2{font-size:15px}}
+#dateKind{color:inherit;font:inherit;background:#fff;border:1px solid #c8d5d3;border-radius:6px;padding:10px}
+#attached small{width:100%}#attached label,#peek{overflow-wrap:anywhere}
+@media(min-width:621px) and (max-width:970px){.rail:not(.chart) text{font-size:20px}.rail:not(.chart) svg{min-width:0}}
+@media(max-width:800px){.main .desk-path strong{display:inline!important;font-size:14px}.main .desk-path{overflow:hidden;white-space:nowrap}}
+</style></head>
+<body><a class="skip" href="#main">跳到工作区</a>
+<div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#dashboard" class="sidebar-brand" style="text-decoration:none">DEEPVERIFY</a>
+                <button type="button" id="deskClose" aria-label="关闭导航 / Close menu" >×</button></div><nav class="sidebar-nav" aria-label="工作区"><div class="nav-section"><span class="nav-label">工作空间</span><a href="#dashboard" class="nav-item" data-tab="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg><span class="nav-text">核验工作台</span></a>
+<a href="#search" class="nav-item" data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg><span class="nav-text">来源检索</span></a>
+<a href="#compare" class="nav-item" data-tab="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                        </svg><span class="nav-text">证据图谱</span></a>
+<a href="#review" class="nav-item" data-tab="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg><span class="nav-text">研报复核</span></a>
+</div><div class="nav-section"><span class="nav-label">记录与复核</span><a href="#report" class="nav-item" data-tab="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg><span class="nav-text">核验报告</span></a>
+<a href="#history" class="nav-item" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg><span class="nav-text">任务历史</span></a>
+<a href="#verify" class="nav-item" data-tab="verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+                            <circle cx="7.5" cy="14.5" r="1.5"/>
+                            <circle cx="16.5" cy="14.5" r="1.5"/>
+                        </svg><span class="nav-text">文件验签</span></a>
+</div><div class="nav-section"><span class="nav-label">支持</span><a href="#research" class="nav-item" data-tab="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg><span class="nav-text">方法与文献</span></a>
+<a href="#api" class="nav-item" data-tab="api"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2zm10-10V7a4 4 0 0 0-8 0v4h8z"/>
+                        </svg><span class="nav-text">使用与设置</span></a>
+</div></nav>
+<div class="sidebar-footer"><div class="row"><span class="avatar">DV</span><div><strong>本地工作区</strong><div class="muted">个人设备 · V5.1</div></div></div></div></aside>
+<main class="main" id="main" tabindex="-1"><header class="header"><button id="sidebarToggle" aria-label="展开导航" aria-expanded="false">☰</button><div class="desk-path"><a href="#dashboard">工作区</a>　/　<strong id="deskPath">核验工作台</strong></div>
+<div class="header-actions"><button id="deskFind">搜索任务 <kbd>⌘ K</kbd></button><button id="motion" aria-pressed="true">暂停动效</button><a href="https://github.com/goodmore/deepverify" target="_blank" rel="noopener">GitHub</a></div></header>
+<div class="content-area"><div class="page-panel active" id="panel-dashboard">
+<div class="desk-heading"><canvas aria-hidden="true" class="flow-grid"></canvas><h1 data-ui="Workspace">核验工作台</h1><div class="row"><button id="newTask">＋ 新任务</button><button id="exitTask">结束任务</button></div></div>
+<section class="desk-compose">
+<div class="desk-line"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 9 4v6q-1 7-9 10-8-3-9-10V6z"/><path d="m8 12 3 3 5-6"/></svg><span data-ui="New check">待核材料 A</span></h2><button id="deskExample" data-ui="Try an example">试用韦布案例</button></div>
+<textarea id="deskClaim" maxlength="20000" rows="3" aria-label="声明 / Claim" placeholder="输入或粘贴需要核验的声明，例如新闻引述、统计数据或政策生效日期…"></textarea>
 
-const $=id=>document.getElementById(id)
-const el=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n}
-const btn=(label,fn,cls)=>{const b=el('button',label,cls);b.onclick=fn;return b}
-const cfg=apps[project][0],draft=$('draft')
-let historyLog=[],view=-1,editing=-1,busy=null,task=crypto.randomUUID(),fileSeq=0
-const modal=document.querySelector('dialog')
-function ask(title,body,buttons){
- $('dt').textContent=title;$('desc').textContent=body
- $('actions').replaceChildren(...buttons.map(([t,fn,c])=>btn(t,()=>{modal.close();fn()},c)),btn('返回',()=>modal.close()))
- modal.showModal()
-}
-const note=t=>$('status').textContent=t
-function draw(){
- const [a,b,c,d,e,f]=cfg.figure
- $('figure').innerHTML='<svg viewBox="0 0 390 270" role="img" aria-label="示例 '+f+'"><defs><pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="currentColor" opacity=".17"/></pattern></defs><rect width="390" height="270" fill="url(#grid)"/><circle cx="201" cy="137" r="119" fill="var(--soft)" opacity=".7"/><g transform="rotate(-6 188 130)"><rect x="55" y="32" width="201" height="190" rx="10" stroke="currentColor" fill="white"/><path d="M74 59h14m-7 -7v14M74 81h161M74 163h161M74 182h110M74 197h86" stroke="currentColor" opacity=".42"/><text x="101" y="64" font-size="12" fill="currentColor">'+f+'</text><text x="74" y="107" font-size="13">'+a+'</text><text x="74" y="144" font-size="31" font-weight="600">'+b+'</text></g><path d="M178 132 Q217 132 217 162" fill="none" stroke="currentColor" stroke-dasharray="3 3"/><rect x="195" y="115" width="166" height="119" rx="13" fill="currentColor"/><g fill="white"><text x="212" y="140" font-size="13">'+c+'</text><text x="212" y="177" font-size="32" font-weight="600">'+d+'</text><text x="212" y="214" font-size="15">'+e+'</text><path d="M331 138l4 4 9-10" fill="none" stroke="white" stroke-width="2"/></g><text x="304" y="58" fill="currentColor" font-size="12">示例</text></svg>'
- cfg.stats.forEach(([n,t])=>{const v=el('div',t);v.prepend(el('strong',n));$('stats').append(v)})
- Object.entries(cfg.rules).forEach(([k,v])=>$('rules').append(el('b',k),el('span',v)))
- $('example').textContent=cfg.samples[0][1]
- cfg.samples.forEach(([t,v])=>$('samples').append(btn(t+' ↗',()=>fill(v))))
-}
-function fill(s){
- if(busy)return
- const put=()=>{draft.value=s;draft.oninput();draft.focus();note('')}
- if(draft.value.trim()&&draft.value!==s)ask('替换当前输入？','尚未提交的文本将被替换。',[['替换',put,'primary']]);else put()
-}
-draft.oninput=()=>{$('clear').hidden=!draft.value;draft.style.height='auto';draft.style.height=Math.min(330,draft.scrollHeight+3)+'px'}
-function mode(){
- $('reset').hidden=editing<0
- $('label').textContent=editing>=0?'修订第 '+(editing+1)+' 轮的原始输入':historyLog.length?'继续补充 · 基于最新版本 V'+historyLog.length:'提交材料'
- $('send').textContent=busy?'停止':editing>=0?'重算 ↑':(historyLog.length?cfg.later:cfg.submit)+' ↑'
- for(const k of ['attach','reset','clear','local','help'])$(k).disabled=!!busy
- draft.disabled=!!busy
-}
-function render(){
- const exists=historyLog.length>0
- $('hero').hidden=$('samples').hidden=exists
- $('session').hidden=!exists
- mode()
- $('output').replaceChildren();$('versions').replaceChildren()
- if(!exists)return
- $('ref').textContent='#'+task.slice(0,6)
- historyLog.forEach((h,i)=>$('versions').append(btn('V'+(i+1),()=>{view=i;render()},i===view?'active':'')))
- const h=historyLog[view],out=$('output')
- out.append(el('small',h.where+' · '+(view===historyLog.length-1?'当前版本':'历史版本 · 新补充将接在最新版后')))
- h.turns.forEach((t,i)=>{
-  const block=el('details');block.append(el('summary','第 '+(i+1)+' 轮　'+t.slice(0,45)+(t.length>45?'…':'')),el('pre',t))
-  if(view===historyLog.length-1)block.append(btn('修订这轮输入',()=>{if(busy)return;const go=()=>{editing=i;draft.value='';fill(t);mode()};if(draft.value)ask('开始修订？','将替换尚未提交的输入。',[['继续',go]]);else go()}))
-  out.append(block)
- })
- out.append(el('h2',h.result.headline))
- for(const row of h.result.items){
-  const block=el('details'),title=el('summary','','entry')
-  title.append(el('span',row.state,'tag'+(['待核','差异','冲突'].includes(row.state)?' warn':'')),el('b',row.title),el('span',row.value,'value'))
-  block.append(title,el('p',row.detail))
-  if(row.raw)block.append(el('blockquote',row.ref+'\n'+row.raw))
-  if(row.fix&&view===historyLog.length-1)block.append(btn('补充到输入框',()=>{if(editing>=0)note('请先完成或取消修订');else fill(row.fix)}))
-  out.append(block)
- }
- out.append(el('p',h.result.next,'next'))
- draft.placeholder='追加材料，或展开上方条目查看原文并修订…'
-}
-function stop(){
- if(busy){busy.abort();busy=null;mode();note('已停止，本轮未保存。')}
-}
-async function send(){
- if(busy){stop();return}
- if(historyLog.length>=40){note("已到 40 个版本上限，请先导出并结束任务。");return}
- if(!draft.value.trim()){note('请先输入材料，或选择一条示例。');draft.focus();return}
- const turns=[...(historyLog.at(-1)?.turns||[])]
- if(editing>=0)turns[editing]=draft.value;else turns.push(draft.value)
- const payload={project,task,turns}
- const controller=busy=new AbortController()
- mode();note('正在核对材料…')
- const timer=setTimeout(()=>controller.abort(),12000)
+<div id="second" hidden><label for="deskUrls">对照材料 B</label><textarea id="deskUrls" rows="3" maxlength="20000" placeholder="粘贴对照原文、数据或出处链接。核对模式需要此项。"></textarea></div>
+<div class="desk-tools"><button id="deskAdd" aria-controls="second" aria-expanded="false">＋ 对照材料</button><button id="upload">导入文本</button><button id="deskLookup">来源检索</button><input hidden id="file" type="file" accept=".md,.csv,.tsv,.txt"><button id="deskRun">解析材料</button></div>
+<div id="attached" hidden></div><div id="deskNotice" role="status" aria-live="polite"></div></section>
+<section class="surface" id="chain">
+<div class="row railhead"><h2>核验路径</h2><div class="spacer"></div><span id="signal" role="status"></span><button id="stop" hidden>停止处理</button><button id="replay">重放路径</button></div>
+<div class="rail"><svg id="neural" role="group" viewBox="0 0 940 165" aria-label="核验流程，选择节点查看输入和结果"></svg></div>
+<div id="traceInfo"></div></section>
+<section id="intent"><div class="row"><h2>选择核验目标</h2><span class="muted">同一组材料可以切换任务</span></div><div id="modes"></div>
+<div class="row"><span class="muted" id="privacy"></span><div class="spacer"></div><button class="primary" id="run">开始查验</button></div></section>
+<div id="result"></div>
+<iframe hidden title="研报复核" id="finance"></iframe><div id="panels"></div>
+</div></div></main></div><dialog id="modal"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row" id="modalActions"></div></dialog>
+<div id="toast" role="status" hidden></div><script>// Text normalization is only for comparison. Keep unmodified excerpts in the report.
+const sources=[
+ ['NASA · 22-070','2022-07-11','https://www.nasa.gov/news-release/president-biden-reveals-first-image-from-nasas-webb-telescope/','白宫在 7 月 11 日公开韦布首幅全彩图，整批资料预定于 7 月 12 日 10:30 EDT 发布。'],
+ ['ESA · 特别简报','2022-07-12','https://www.esa.int/Newsroom/Press_Releases/Webb_Delivers_Deepest_Infrared_Image_of_Universe_Yet_in_Special_Briefing','白宫于 7 月 11 日公开首幅图像，整批资料预定于 7 月 12 日 16:30 CEST 发布。'],
+ ['NASA · 22-071','2022-07-12','https://www.nasa.gov/news-release/nasa-reveals-webb-telescopes-first-images-of-unseen-universe/','韦布首批完整图像及光谱数据已于 7 月 12 日发布。']
+]
+const demo=['2022 年 7 月 11 日，白宫公开了韦布首幅全彩图。当天也发布了整批资料。','ESA 页面标注 7 月 12 日。首批完整图像与光谱数据于 7 月 12 日发布。']
+function safeLink(value){
  try{
-  const local=$('local').checked
-  let result
-  if(local)result=run(payload)
-  else{
-   const r=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal})
-   result=await r.json()
-   if(!r.ok)throw Error(result.error||'接口暂不可用')
-   if(result.task!==task||result.project!==project||result.revision!==turns.length||!Array.isArray(result.items))throw Error('响应与当前任务不一致，请重试')
+  const url=new URL(value)
+  if(!['http:','https:'].includes(url.protocol)||url.username||url.password)return ''
+  url.hash=''
+  for(const key of [...url.searchParams.keys()])if(/token|auth|session|sig|secret|key|password|code|^utm_|^fbclid/i.test(key))url.searchParams.delete(key)
+  return url.href
+ }catch{return ''}
+}
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu,'')
+function grams(s,n){
+ const a=new Set()
+ for(let i=0;i<=s.length-n;i++)a.add(s.slice(i,i+n))
+ return a
+}
+function similarity(x,y,n=5){
+ const a=grams(norm(x),n),b=grams(norm(y),n)
+ if(!a.size||!b.size)return null
+ let hits=0
+ for(const x of a)if(b.has(x))hits++
+ return {similarity:hits/(a.size+b.size-hits),containment:hits/a.size}
+}
+function parseText(raw){
+ const links=[...raw.matchAll(/https?:\/\/[^\s<>，。；！？、）)]{1,2048}/giu)]
+ const clean=raw.replace(/https?:\/\/[^\s<>，。；！？、）)]{1,2048}/giu,' ')
+ const chunks=Array.from(clean.matchAll(/[^。！？!?\n；;]+/g),m=>m[0].trim()).filter(Boolean)
+ const numbers=[...clean.matchAll(/[-+]?\d+(?:\.\d+)?\s*(?:个百分点|万亿|百万|亿元|万元|美元|亿|万|元|%|％|倍|人|吨|件|台|例)/g)].map(m=>m[0].trim())
+ const dates=[...clean.matchAll(/(?<!\d)(?:(?:\d{4}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日?|\d{4}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}:\d{2}(?:\s*(?:EDT|CEST|UTC|CST))?)(?!\d)/gi)].map(m=>m[0].trim())
+ return {chunks,dates,numbers,links:[...new Set(links.map(l=>safeLink(l[0])).filter(Boolean))],negated:/没有|未曾|并非|尚未|否认|\b(?:no|not|never)\b/i.test(clean),planned:/拟|预定|预计|计划|将于|\bwill\b/i.test(clean)}
+}
+function timeLabel(s){
+ return s.replace(/(\d{1,2}):(\d\d)\s*(EDT|CEST|UTC|CST)\b/gi,(t,h,m,zone)=>{
+  if(+h>23||+m>59||zone.toUpperCase()==='CST')return t
+  const hour=+h-({EDT:-4,CEST:2,UTC:0})[zone.toUpperCase()]
+  return (hour<0?'前一日 ':hour>=24?'次日 ':'')+String((hour+24)%24).padStart(2,'0')+':'+m+' UTC'
+ })
+}
+function collect(input){
+ const items=input.evidence??[]
+ if(!Array.isArray(items)||items.length>12)throw Error('最多附加 12 条来源')
+ const refs=[]
+ let total=0
+ for(const o of items){
+  if(!o||typeof o.text!=='string'||!o.text.trim()||typeof o.url!=='string'||o.url.length>500||!safeLink(o.url)||typeof o.include!=='boolean'||typeof o.date!=='string'||!['页面发布','上传','网页快照','时间不明'].includes(o.kind))throw Error('请检查来源、日期类型和摘录')
+  if(o.kind==='时间不明'?o.date!=='':!/^\d{4}-\d\d-\d\d$/.test(o.date)||!Number.isFinite(Date.parse(o.date))||new Date(o.date).toISOString().slice(0,10)!==o.date)throw Error('请检查日期，或选时间不明')
+  total+=o.text.length
+  if(o.include)refs.push({name:'S'+(items.indexOf(o)+1)+' · '+new URL(o.url).hostname,date:o.date,kind:o.kind,text:o.text,url:safeLink(o.url)})
+ }
+ return {refs,total}
+}
+function inspect(input){
+ if(!input||!['查验','核对','追溯'].includes(input.mode))throw Error('需要选择核验目标')
+ const {a,mode}=input
+ const extra=collect(input)
+ if(typeof input.b!=='string'||typeof a!=='string'||a.length+input.b.length+extra.total>20000)throw Error('材料与摘录合计不超过 2 万字符')
+ const b=[input.b,...extra.refs.map(o=>o.text)].filter(Boolean).join('\n')
+ if(typeof a!=='string'||!a.trim())throw Error('请输入材料，合计不超过 2 万字符')
+ if(mode==='核对'&&!b.trim())throw Error('核对需要材料 B')
+ const A=parseText(a),B=parseText(b)
+ if(!Array.isArray(input.include)||input.include.length!==3||input.include.some(x=>typeof x!=='boolean'))throw Error('证据选择无效')
+ const isDemo=!input.evidence?.length&&demo[0]===a&&demo[1]===b
+ const refs=isDemo?sources.filter((x,i)=>input.include[i]).map(x=>({name:x[0],date:x[1],url:x[2],text:x[3]})):extra.refs
+ const rows=[]
+ const add=(title,state,reason,source)=>rows.push({title,state,reason,source})
+ const selected=refs.map(x=>x.name).join('、')||'无入选材料'
+ if(isDemo){
+  const [p,q,r]=input.include
+  if(mode==='查验'){
+   add('白宫在 7 月 11 日公开首幅图',p||q?'支持':'证据不足',p||q?'正文指向 7 月 11 日的白宫活动。':'需补充首幅公开的直接记录。',[p&&sources[0][0],q&&sources[1][0]].filter(Boolean).join('、')||'无直接证据')
+   add('整批资料也在 7 月 11 日发布',r?'反驳':'证据不足',r?'NASA 的事后记录明确为 7 月 12 日。':p||q?'只有预告，不能确认实际发布时间。':'还需事后记录。',selected)
   }
-  if(busy!==controller)return
-  historyLog.push({version:historyLog.length+1,turns,result,where:local?'本机计算':'接口计算'})
-  view=historyLog.length-1;editing=-1;draft.value='';draft.oninput();note('');render()
-  $('session').scrollIntoView()
- }catch(e){if(busy===controller)note(controller.signal.aborted?'请求超时，输入已保留。可重试或改用本机处理。':e instanceof TypeError||e instanceof SyntaxError?'服务不可用。请重试或勾选本机处理。':e.message)}
- finally{clearTimeout(timer);if(controller===busy){busy=null;mode()}}
+  if(mode==='核对')add('整批发布计划',p&&q?'时间一致':'证据不足',p&&q?timeLabel('10:30 EDT')+' = '+timeLabel('16:30 CEST')+'，相差 0 分钟。预告不能证明实际上传时间。':'同时勾选前两条记录才能换算。',[p&&sources[0][0],q&&sources[1][0]].filter(Boolean).join('、')||'缺预告')
+ }
+ const pair=b.trim()?similarity(a,b):null
+ if(mode==='核对'){
+  for(const [k,title] of [['dates','日期与时间'],['numbers','数值与单位']]){
+   const left=A[k].map(timeLabel),right=B[k].map(timeLabel)
+   add(title,!left.length||!right.length?'待补充':left.join('|')===right.join('|')?'字面一致':'需核对','A  '+(left.join('、')||'未提取')+'   /   B  '+(right.join('、')||'未提取'),'A、B · 按出现顺序。口径或时间角色不同不可直接比较。')
+  }
+  add('措辞与上下文',A.negated!==B.negated||A.planned!==B.planned?'需核对':'人工复核',[A.negated!==B.negated?'否定表达有差异。':'',A.planned!==B.planned?'计划与实际状态可能不同。':'','请核对主体、量词与段落语境。'].join(''),'A、B')
+ }
+ if(mode==='查验'&&!isDemo){
+  const sentences=A.chunks.slice(0,12)
+  for(const s of sentences){
+   const target=grams(norm(s),2)
+   let candidate=null
+   for(const t of B.chunks){
+    const other=grams(norm(t),2)
+    let common=0
+    for(const x of other)if(target.has(x))common++
+    const score=common/(target.size+other.size-common)
+    if(score>0&&(!candidate||score>candidate[1]))candidate=[t,score]
+   }
+   const hit=B.chunks.some(t=>t.includes(s))
+   const found=refs.filter(o=>o.text.includes(s)).map(o=>o.name)
+   add(s,hit?'原句命中':'证据不足',hit?'对照材料中出现相同字串，仍须检查否定、引述和出处。':candidate?.[1]>0?'最接近的片段为「'+candidate[0].slice(0,230)+'」。语义关系待确认。':'未找到可定位的对照片段。',hit?(found.join('、')||'B · 字符起点 '+(b.indexOf(s)+1)):'A · 材料自述')
+  }
+  if(!sentences.length)add('待核内容','证据不足','链接不能代替原文。请补充正文后复核。','材料 A')
+  if(A.chunks.length>12)add('未覆盖的句子','待补充','超过本轮 12 句上限，请分批核验。','A')
+ }
+ const urls=[...new Set([...A.links,...B.links,...refs.map(r=>r.url)])]
+ if(mode==='追溯'){
+  const ordered=[...refs].sort((x,y)=>(x.date||'~').localeCompare(y.date||'~'))
+  for(const item of ordered)add((item.date||'日期待补')+' · '+item.name,item.kind||'页面日期',item.text,item.url)
+  for(const url of urls.filter(u=>!refs.some(x=>x.url===u)))add(new URL(url).hostname,'待核对','用户提供的地址。未证明原始发布时刻。',url)
+  add('全网最早来源','证据不足',ordered[0]?.date?'记录中最早日期为 '+ordered[0].date+'（'+(ordered[0].kind||'页面日期')+'）。不同时间类型不能互相替代，仍可能有更早版本。':'未取得可比较的版本链。正文日期不能代替网页发布时间。',selected)
+ }
+ return {A,B,mode,refs,urls,isDemo,rows,pair}
 }
-function download(csv=false){
- const h=historyLog[view]
- if(!h)return
- const quote=x=>{let v=String(x??'');if(/^\s*[=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}
- const data=csv?'\uFEFF'+[['项目','状态','结果','说明','位置','材料'],...h.result.items.map(x=>[x.title,x.state,x.value,x.detail,x.ref,x.raw])].map(line=>line.map(quote).join(',')).join('\r\n'):JSON.stringify({task,project,history:historyLog},null,2)
- const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:csv?'text/csv':'application/json'}));a.download=project+'-'+task.slice(0,6)+(csv?'-v'+(view+1)+'.csv':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+function validateQuery(kind,q){
+ if(!['archive','wiki','papers','news'].includes(kind)||typeof q!=='string'||!q.trim()||q.length>500)throw Error('查询参数无效')
+ if(kind==='archive'&&!safeLink(q))throw Error('请填写有效的公开 URL')
+ if(kind!=='archive'&&q.length>160)throw Error('检索词最多 160 字')
 }
-function end(){
- stop();fileSeq++;task=crypto.randomUUID();historyLog=[];editing=view=-1;draft.value='';draft.placeholder=cfg.prompt;draft.oninput();$('local').checked=true;$('ref').textContent='';render();note('已清空本次任务。');window.scrollTo(0,0)
+async function lookup(kind,q,transport=fetch,signal){
+ validateQuery(kind,q)
+ const v=encodeURIComponent(kind==='archive'?safeLink(q):q.trim())
+ const uri={archive:'https://archive.org/wayback/available?url='+v,papers:'https://api.crossref.org/works?rows=5&query.bibliographic='+v,wiki:'https://'+(/[\u3400-\u9fff]/.test(q)?'zh':'en')+'.wikipedia.org/w/api.php?action=query&list=search&srlimit=5&format=json&origin=*&srsearch='+v,news:'https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=5&query='+v}[kind]
+ const res=await transport(uri,{signal,redirect:'error',headers:{Accept:'application/json'}})
+ if(!res.ok)throw Error('检索服务返回 '+res.status)
+ const data=await res.json()
+ let records=[]
+ if(kind==='archive'){
+  if(!data.archived_snapshots)throw Error('存档服务响应异常')
+  const m=data.archived_snapshots.closest
+  if(m?.available&&m.status=='200'&&/^https?:\/\/web\.archive\.org\//.test(m.url))records.push(['Wayback · '+m.timestamp+' UTC',m.url.replace(/^http:/,'https:'),'最近可用快照，非首次发布时间'])
+ }else if(kind==='papers')records=data.message.items.map(i=>[i.title?.[0],i.URL,i.publisher])
+ else if(kind==='wiki')records=data.query.search.map(i=>[i.title,uri.split('/w/')[0]+'/?curid='+i.pageid,'百科条目'])
+ else records=data.articles.map(i=>[i.title,i.url,i.seendate])
+ return records.slice(0,5).map(([name,url,description])=>({name:String(name||'未命名').slice(0,220),url:safeLink(url),description:String(description||'').slice(0,100)})).filter(x=>x.url)
 }
-$('send').onclick=send
-$('clear').onclick=()=>{draft.value='';draft.oninput();note('')}
-$('reset').onclick=()=>{editing=-1;$('clear').click();mode()}
-$('leave').onclick=()=>{stop();ask('结束并清空任务？','当前页面的所有版本和未提交内容将被清除。导出仅包含已提交的材料。',[['导出全部并退出',()=>{download();end()},'primary'],['直接清空',end]])}
-$('export').onclick=()=>ask('导出核对记录','文件包含原文，请妥善保管。',[['当前版本 CSV',()=>download(true)],['全部版本 JSON',()=>download()]])
-$('local').onchange=()=>note($('local').checked?'仅在本机计算。':'提交后会将所有轮次的原文发往本站接口。请先脱敏。')
-$('help').onclick=()=>ask('输入格式',cfg.how,[['查看全部规则',()=>$('guide').scrollIntoView()]])
-$('attach').onclick=()=>$('file').click()
+;
+// Sign each exported snapshot with its own non-extractable key.
+// Keep the fingerprint separately to distinguish a replacement key.
+async function digestText(text){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
+ return [...new Uint8Array(bytes)].map(v=>v.toString(16).padStart(2,'0')).join('')
+}
+async function seal(payload){
+ const key=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify'])
+ const publicKey=await crypto.subtle.exportKey('jwk',key.publicKey)
+ const content=JSON.stringify(payload)
+ const signature=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key.privateKey,new TextEncoder().encode(content))
+ return {format:'DV5.1',content,publicKey,signature:Array.from(new Uint8Array(signature))}
+}
+async function checkSeal(file){
+ if(file?.format!=='DV5.1'||typeof file.content!=='string'||!Array.isArray(file.signature)||file.signature.length!==64||file.signature.some(x=>!Number.isInteger(x)||x<0||x>255))return false
+ const key=await crypto.subtle.importKey('jwk',file.publicKey,{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
+ return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,new Uint8Array(file.signature),new TextEncoder().encode(file.content))
+}
+;
+window.dvPapers = [
+  {
+    "name": "Cross-Benchmark Evaluation",
+    "year": "2026 · EMNLP",
+    "id": "2026.emnlp-main.1915",
+    "title": "How Robust Are Automated Fact-Checking Systems? A Cross-Benchmark Evaluation",
+    "zh": [
+      "比较不同领域与评测指标下的核验表现，分析检索证据的质量如何影响结论。",
+      ""
+    ],
+    "en": [
+      "Compares verification across domains and metrics, including the effect of evidence quality.",
+      ""
+    ]
+  },
+  {
+    "name": "ClaimCheck",
+    "year": "2025 · KnowledgeNLP",
+    "id": "2025.knowledgenlp-1.26",
+    "title": "ClaimCheck: Automatic Fact-Checking of Textual Claims using Web Evidence",
+    "zh": [
+      "研究如何利用网页证据自动核验文本声明。",
+      ""
+    ],
+    "en": [
+      "Examines automated verification of textual claims using web evidence.",
+      ""
+    ]
+  },
+  {
+    "name": "AVeriTeC",
+    "year": "2024 · FEVER",
+    "id": "2024.fever-1.1",
+    "title": "The Automated Verification of Textual Claims (AVeriTeC) Shared Task",
+    "zh": [
+      "用最优匹配评价问答证据，同时考察结论。",
+      "2024 任务命中 = 标签正确 且 问答证据分 ≥ 0.25"
+    ],
+    "en": [
+      "Match question–answer pairs and assess evidence alongside the verdict.",
+      "2024 credit = correct verdict AND evidence score ≥ 0.25"
+    ]
+  },
+  {
+    "name": "FActScore",
+    "year": "2023 · EMNLP",
+    "id": "2023.emnlp-main.741",
+    "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+    "zh": [
+      "按原子事实统计可靠材料支持的比例。",
+      "支持占比 = 支持的子声明数 / 全部子声明数"
+    ],
+    "en": [
+      "Measure how many atomic claims a reliable source supports.",
+      "Supported fraction = supported claims / all claims"
+    ]
+  },
+  {
+    "name": "SummaC-ZS",
+    "year": "2022 · TACL",
+    "id": "2022.tacl-1.10",
+    "title": "SummaC: Re-Visiting NLI-based Models for Inconsistency Detection in Summarization",
+    "zh": [
+      "为每句摘要选最强支持句，再对各句得分取平均。",
+      "S = meanⱼ maxᵢ Xᵢⱼ"
+    ],
+    "en": [
+      "Find the strongest supporting sentence for each summary sentence and average the scores.",
+      "S = meanⱼ maxᵢ Xᵢⱼ"
+    ]
+  },
+  {
+    "name": "CHEF",
+    "year": "2022 · NAACL",
+    "id": "2022.naacl-main.246",
+    "title": "CHEF: A Pilot Chinese Dataset for Evidence-Based Fact-Checking",
+    "zh": [
+      "提供中文声明与相关证据，用于评测检索及事实核查。",
+      "建议分别报告证据召回率与分类 Macro-F1"
+    ],
+    "en": [
+      "Evaluate retrieval and verification using Chinese claims and evidence.",
+      "Proposed metrics: evidence recall and macro-F1"
+    ]
+  },
+  {
+    "name": "FinQA",
+    "year": "2021 · EMNLP",
+    "id": "2021.emnlp-main.300",
+    "title": "FinQA: A Dataset of Numerical Reasoning over Financial Data",
+    "zh": [
+      "将金融问题转为可执行的计算程序，分别评价结果与程序。",
+      "执行准确率 = 正确执行结果数 / 问题数"
+    ],
+    "en": [
+      "Generate executable financial calculations and assess both the program and its output.",
+      "Execution accuracy = correct outputs / questions"
+    ]
+  },
+  {
+    "name": "DPR",
+    "year": "2020 · EMNLP",
+    "id": "2020.emnlp-main.550",
+    "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "zh": [
+      "双编码器用于找出与声明相关的段落。",
+      "sim(q,p) = E_Q(q)ᵀ E_P(p)"
+    ],
+    "en": [
+      "Use separate encoders to retrieve passages relevant to a claim.",
+      "sim(q,p) = E_Q(q)ᵀ E_P(p)"
+    ]
+  },
+  {
+    "name": "GEAR",
+    "year": "2019 · ACL",
+    "id": "P19-1085",
+    "title": "GEAR: Graph-based Evidence Aggregating and Reasoning for Fact Verification",
+    "zh": [
+      "通过图注意力聚合多条证据的上下文。",
+      "hᵢ′ = Σⱼ softmaxⱼ(pᵢⱼ) hⱼ"
+    ],
+    "en": [
+      "Combine evidence through graph attention.",
+      "hᵢ′ = Σⱼ softmaxⱼ(pᵢⱼ) hⱼ"
+    ]
+  },
+  {
+    "name": "FEVER",
+    "year": "2018 · NAACL",
+    "id": "N18-1074",
+    "title": "FEVER: a Large-scale Dataset for Fact Extraction and VERification",
+    "zh": [
+      "把结论与完整证据集一起评价。",
+      "命中 = 标签正确 且（证据不足类 或 命中完整标准证据集）"
+    ],
+    "en": [
+      "Evaluate the verdict together with a complete set of evidence.",
+      "Credit = correct label AND (insufficient information OR complete evidence set found)"
+    ]
+  }
+];
+;
+// A path reflects completed operations. Replays are explicitly labelled and never run queries.
+const stages=['材料接收','字段解析','证据关联','内容比对','核验报告']
+let pathLimit=5
+function drawNetwork(){
+ const points=[[80],[48,80,112],[26,53,80,107,134],[43,80,117],[80]]
+ const xs=[76,265,470,675,864]
+ const svg=$('neural')
+ let edges='',nodes=''
+
+ points.forEach((ys,i)=>{
+  const x=xs[i]
+  if(i)for(const y of ys)for(const v of points[i-1]){
+   if(Math.abs(v-y)>62)continue
+   const ox=xs[i-1],d='M'+ox+' '+v+' C'+(ox+94)+' '+v+' '+(x-94)+' '+y+' '+x+' '+y
+   edges+='<path class="edge e'+i+'" d="'+d+'"/>'
+  }
+  nodes+='<g tabindex="0" role="button" aria-label="'+stages[i]+'" data-step="'+i+'"><rect x="'+(x-59)+'" y="3" width="118" height="156" fill="transparent"/>'
+  for(const y of ys)nodes+='<circle class="ring" cx="'+x+'" cy="'+y+'" r="'+(y===80?12:7)+'"/><circle class="core" cx="'+x+'" cy="'+y+'" r="'+(y===80?5:2.7)+'"/>'
+  nodes+='<text x="'+x+'" y="160" text-anchor="middle">'+stages[i]+'</text></g>'
+ })
+ svg.innerHTML=edges+nodes
+ for(const g of svg.querySelectorAll('g')){
+  g.onclick=()=>showTrace(+g.dataset.step)
+  g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}}
+ }
+}
+function paint(pos,status='done'){
+ $('neural').querySelectorAll('g').forEach((g,i)=>g.setAttribute('class',i===pos?status:i<pos?'done':'idle'))
+ $('neural').querySelectorAll('path').forEach(p=>{
+  const i=Number(p.classList[1].slice(1))
+  p.classList.toggle('lit',i<=pos)
+  p.classList.toggle('next',status==='working'&&i===pos+1&&i<pathLimit)
+  p.classList.toggle('flowing',i===pos&&status==='working')
+ })
+ if(status==='working'&&!replaying){
+  $('traceInfo').textContent=stages[pos]+'　'+['检查材料长度与接收时间','提取原句、日期、数值和网址','检查材料之间的连接','按当前目标核对原始记录','整理引用与输入摘要'][pos]+(pos+1<pathLimit?'　→　下一步 · '+stages[pos+1]:'')
+ }
+ $('signal').textContent=(replaying?'回放 · ':'')+(pos<0?'等待材料':stages[pos]+' · '+({done:'完成',working:'处理中',halt:'已中断',failed:'未完成'}[status]))
+}
+function showTrace(i){
+ $('traceInfo').textContent=stages[i]+'　'+(trace[i]||['输入材料 A，也可以补充对照材料 B。','从原文提取句子、URL、时间和带单位的数字。','仅关联已提供的材料和已确认的公开记录。','选择查验、核对或追溯后运行。','核查引用后导出当前版本。'][i])
+}
+function replay(){
+ if(busy||replaying)return
+ const limit=pathLimit=trace.length
+ if(!limit)return notify('请先解析材料。')
+ if(reduced())return notify('动效已暂停。选择任一节点可查看记录。')
+ replaying=true
+ let i=0
+ const tick=()=>{
+  if(!replaying)return
+  if(i>=limit||reduced()){stopReplay();return}
+  paint(i,'working');showTrace(i++)
+  replayTimer=setTimeout(tick,640)
+ }
+ tick()
+}
+function stopReplay(){
+ clearTimeout(replayTimer);replaying=false;paint(trace.length-1)
+ if(trace.length)showTrace(trace.length-1)
+}
+;
+const reading=[
+ [
+  "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods",
+  2009,
+  "https://cormack.uwaterloo.ca/cormacksigir09-rrf",
+  "多搜索渠道排名融合",
+  "只表达检索优先级，不增加独立证据数量"
+ ],
+ [
+  "The Probabilistic Relevance Framework: BM25 and Beyond",
+  2009,
+  "https://dl.acm.org/doi/10.1561/1500000019",
+  "目标声明或问题到正文片段的词面检索",
+  "未阅读全文；不同BM25实现的IDF处理不同，不输出事实关系"
+ ],
+ [
+  "The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries",
+  1998,
+  "https://www.cs.cmu.edu/afs/.cs.cmu.edu/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf",
+  "选择相关且较少冗余的候选证据",
+  "多样性不是出版机构独立性；不能过滤掉必要反证"
+ ],
+ [
+  "On the resemblance and containment of documents",
+  1997,
+  "https://www.cs.princeton.edu/courses/archive/spring13/cos598C/broder97resemblance.pdf",
+  "文档shingles、相似性与包含性、MinHash基础",
+  "近似转载候选不等于同一事实；LSH不是精确查询"
+ ],
+ [
+  "Detecting Near-Duplicates for Web Crawling",
+  2007,
+  "https://archives.iw3c2.org/www2007/papers/paper215.pdf",
+  "大规模近重复网页的SimHash指纹筛选",
+  "64位和距离3是论文特定实验设置，不是本项目阈值"
+ ],
+ [
+  "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+  2019,
+  "https://aclanthology.org/D19-1410/",
+  "双编码语义向量召回方法基础",
+  "原始英语实验不证明中文事实核查能力；模型许可另查"
+ ],
+ [
+  "BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+  2024,
+  "https://arxiv.org/html/2402.03216v3",
+  "多语言dense/sparse/multi-vector检索",
+  "arXiv标题随版本有M3-Embedding等变体；bge-small-zh-v1.5不是BGE-M3 checkpoint"
+ ],
+ [
+  "XNLI: Evaluating Cross-lingual Sentence Representations",
+  2018,
+  "https://aclanthology.org/D18-1269/",
+  "包含中文的多语种NLI评测基础",
+  "数据许可未单独核对；NLI关系分数不是世界事实真值"
+ ],
+ [
+  "AVeriTeC: A Dataset for Real-world Claim Verification with Evidence from the Web",
+  2023,
+  "https://proceedings.neurips.cc/paper_files/paper/2023/file/cd86a30526cd1aff61d6f89f107634e4-Paper-Datasets_and_Benchmarks.pdf",
+  "真实网页证据的问题答案分解、解释及时间泄漏控制",
+  "英文任务；当前代码具体版本和再分发条款仍需在使用前确认"
+ ],
+ [
+  "Do We Need Language-Specific Fact-Checking Models? The Case of Chinese",
+  2024,
+  "https://aclanthology.org/2024.emnlp-main.113/",
+  "中文文档级证据选择与高词面重合反标签对抗测试",
+  "已读仓库以对抗数据为主；未验证现成DLR权重或完整训练脚本"
+ ],
+ [
+  "Trafilatura: A Web Scraping Library and Command-Line Tool for Text Discovery and Extraction",
+  2021,
+  "https://aclanthology.org/2021.acl-demo.15.pdf",
+  "正文抽取、导航与页脚清除",
+  "中文表格／动态网页需验证；日期抽取仍需溯源核对"
+ ],
+ [
+  "HeidelTime",
+  2010,
+  "https://aclanthology.org/S10-1071/",
+  "时间表达规范化"
+ ],
+ [
+  "Allen · Maintaining Knowledge about Temporal Intervals",
+  1983,
+  "https://doi.org/10.1145/182.358434",
+  "时间关系"
+ ],
+ [
+  "TabVer",
+  2024,
+  "https://aclanthology.org/2024.tacl-1.89/",
+  "表格事实验证"
+ ],
+ [
+  "TSVer",
+  2025,
+  "https://aclanthology.org/2025.emnlp-main.1519/",
+  "时间序列"
+ ],
+ [
+  "SciFact",
+  2020,
+  "https://aclanthology.org/2020.emnlp-main.609/",
+  "科学论断"
+ ],
+ [
+  "On Calibration of Modern Neural Networks",
+  2017,
+  "https://proceedings.mlr.press/v70/guo17a.html",
+  "概率校准"
+ ],
+ [
+  "Selective Classification for Deep Neural Networks",
+  2017,
+  "https://arxiv.org/abs/1705.08500",
+  "拒答"
+ ],
+ [
+  "Rumors in a Network",
+  2009,
+  "https://arxiv.org/abs/0909.4370",
+  "特定传播假设下的来源估计"
+ ],
+ [
+  "BEIR",
+  2021,
+  "https://arxiv.org/abs/2104.08663",
+  "检索泛化"
+ ],
+ [
+  "Implicit Temporal Reasoning for Evidence-Based Fact-Checking",
+  2023,
+  "https://aclanthology.org/2023.findings-eacl.13/",
+  "时间证据"
+ ],
+ [
+  "Passage Re-ranking with BERT",
+  2019,
+  "https://arxiv.org/abs/1901.04085",
+  "段落重排"
+ ],
+ [
+  "Making Monolingual Sentence Embeddings Multilingual",
+  2020,
+  "https://aclanthology.org/2020.emnlp-main.365/",
+  "跨语言检索"
+ ]
+]
+;
+const $=id=>document.getElementById(id)
+const a=$('deskClaim'),b=$('deskUrls'),panel=$('panels'),result=$('result')
+const tabs=[...document.querySelectorAll('[data-tab]')]
+const names=Object.fromEntries(tabs.map(t=>[t.dataset.tab,t.textContent.trim()]))
+const esc=s=>String(s??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]))
+const el=(t,s,cl='')=>{const v=document.createElement(t);v.textContent=s;v.className=cl;return v}
+const button=(s,fn,cl='')=>{const v=el('button',s,cl);v.onclick=fn;return v}
+const pct=x=>x==null?'样本不足':(x*100).toFixed(1)+'%'
+const out=(u,t)=>safeLink(u)?'<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(safeLink(u))+'">'+esc(t)+'</a>':esc(t)
+const mm=matchMedia('(prefers-reduced-motion: reduce)')
+const reduced=()=>mm.matches||document.documentElement.classList.contains('quiet')
+let page='dashboard',mode='查验',busy=null,trace=[],replaying=false,replayTimer,toastTimer
+let current=null,versions=[],draftMeta=null,selected=[true,true,true],local=true,runKey=crypto.randomUUID(),dirty=false
+let evidence=[],sourceDraft={url:'',date:'',kind:'时间不明'},excerptDraft='',searchText='',hits=[],activeScope='wiki',lookupBusy=null,lookupLog=[],semantic=false
+const modes=[['查验','核查原句及依据'],['核对','比较日期、数字和措辞'],['追溯','整理原址与时间线']]
+function notify(t){clearTimeout(toastTimer);$('toast').hidden=false;$('toast').textContent=t;toastTimer=setTimeout(()=>$('toast').hidden=true,3800)}
+function dialog(title,content,choices){
+ $('modalTitle').textContent=title
+ $('modalBody').textContent=content
+ $('modalActions').replaceChildren(button('返回',()=>$('modal').close()),...choices.map(([name,fn,c])=>button(name,()=>{$('modal').close();fn()},c)))
+ $('modal').showModal()
+}
+function showB(value){$('second').hidden=!value;$('deskAdd').setAttribute('aria-expanded',String(value));$('deskAdd').textContent=value?'收起对照'+(b.value.trim()?' · 已填':''):'＋ 对照材料'+(b.value.trim()?' · 已填':'')}
+function update(){
+ $('modes').replaceChildren(...modes.map(([m,s],i)=>{
+  const v=button('',()=>{if(busy||mode===m)return;mode=m;if(m==='核对')showB(true);invalidate(false);update()})
+  v.disabled=!!busy;v.setAttribute('aria-pressed',String(m===mode))
+  v.innerHTML='<span class="glyph">'+['◎','⇄','⑂'][i]+'</span><span><b>'+m+'</b><small>'+s+'</small></span>'
+  return v
+ }))
+ $('run').textContent='开始'+mode
+ $('privacy').textContent=local?'本机处理 · 不上传正文':'已选择服务端 · 将发送 A、B 及全部来源'
+ $('replay').disabled=!trace.length||!!busy||reduced()
+}
+function invalidate(material=true){
+ stopReplay();current=null;dirty=true;result.replaceChildren()
+ if(material){draftMeta=null;trace=[];selected=[true,true,true];$('deskNotice').textContent='';$('traceInfo').textContent='添加原文或链接后开始解析。'}
+ else trace=trace.slice(0,3)
+ paint(trace.length-1);if(trace.length)showTrace(trace.length-1)
+ update()
+}
+function listSources(){
+ const holder=$('attached')
+ holder.replaceChildren()
+ holder.hidden=!evidence.length
+ if(!evidence.length)return
+ holder.append(el('h3','附加来源 · '+evidence.filter(o=>o.include).length+' / '+evidence.length+' 已选'))
+ evidence.forEach((o,i)=>{
+  const div=el('div','','row source'),label=el('label',''),box=el('input','')
+  box.type='checkbox';box.checked=o.include;box.disabled=!!busy
+  box.onchange=()=>{o.include=box.checked;invalidate();listSources()}
+  label.append(box,el('span','S'+(i+1)+' · '+new URL(o.url).hostname+'　'+o.kind+' '+o.date))
+  const remove=button('移除',()=>dialog('移除此来源？','已有版本的报告会保留这条材料。',[['确认移除',()=>{evidence.splice(i,1);invalidate();listSources()}]]))
+  div.append(label,el('div','','spacer'),remove,el('small',o.text.slice(0,110)))
+  holder.append(div)
+ })
+}
+function retrySource(i,checked){
+ if(busy)return
+ evidence[i].include=checked
+ invalidate();listSources()
+ if(page==='compare'){history.pushState(null,'','#dashboard');route()}
+ runCheck(true)
+}
+function selectSource(i,checked){if(busy)return;selected[i]=checked;invalidate(false);if(page==='compare'){history.pushState(null,'','#dashboard');route()}runCheck(true)}
+function setBusy(c){
+ busy=c
+ for(const v of [a,b,...document.querySelectorAll('.desk-compose button,#attached input,#modes button,#run,#newTask,[data-evidence],[data-extra]')])v.disabled=!!c
+ $('stop').hidden=!c;update()
+}
+function cancel(){if(busy){busy.abort();paint(trace.length,'halt');$('traceInfo').textContent='已中断，先前完成的节点仍可查看。';setBusy(null);$('deskNotice').textContent='已中断。材料与之前的报告版本已保留。'}if(replaying)stopReplay()}
+function delay(signal,ms){return new Promise((ok,fail)=>{const id=setTimeout(ok,ms);signal.addEventListener('abort',()=>{clearTimeout(id);fail(Error('已取消'))},{once:true})})}
+async function stage(i,work,signal){
+ signal.throwIfAborted()
+ paint(i,'working')
+ const [info]=await Promise.all([work(),delay(signal,reduced()?0:530)])
+ signal.throwIfAborted()
+ trace[i]=info;showTrace(i);paint(i)
+}
+async function post(path,payload,signal){
+ const res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.any([signal,AbortSignal.timeout(16500)])})
+ if(!res.headers.get('content-type')?.includes('application/json'))throw Error('此地址没有服务端接口，请使用在线工作台或 npm start。')
+ const o=await res.json();if(!res.ok)throw Error(o.error||'服务暂不可用')
+ return o
+}
+function metaSummary(meta){
+ const fmt=x=>[x.chunks.length+' 句',x.dates.length+' 个时间片段',x.numbers.length+' 个数值',x.links.length+' 个链接'].join(' · ')
+ return 'A　'+fmt(meta.A)+(b.value.trim()||evidence.some(o=>o.include)?'　 /　B 与摘录　'+fmt(meta.B):'')
+}
+async function runCheck(full){
+ if(busy)return
+ if(!a.value.trim()){a.focus();$('deskNotice').textContent='请先提供材料 A，或使用预置案例。';return}
+ if(full&&mode==='核对'&&!b.value.trim()&&!evidence.some(o=>o.include)){showB(true);b.focus();$('deskNotice').textContent='核对需要对照材料 B。';return}
+ if(versions.length>=40&&full)return notify('已达 40 个版本，请先导出再新建任务。')
+ stopReplay();pathLimit=full?5:3
+ if(page==='dashboard'&&($('chain').getBoundingClientRect().bottom>innerHeight-24||$('chain').getBoundingClientRect().top<68))$('chain').scrollIntoView({block:'center',behavior:reduced()?'instant':'smooth'})
+ const ctl=new AbortController(),s=ctl.signal
+ const input={a:a.value.trim(),b:b.value.trim(),mode,include:[...selected],evidence:structuredClone(evidence)}
+ const captured=Date.now()
+ setBusy(ctl);trace=[];$('deskNotice').textContent=''
+ try{
+  let parsed,resp,vector=null,joined,extra
+  await stage(0,async()=>{
+   extra=collect(input);joined=[input.b,...extra.refs.map(o=>o.text)].filter(Boolean).join('\n')
+   if(input.a.length+input.b.length+extra.total>20000)throw Error('两份材料合计不得超过 2 万字符')
+   return '接收 '+((input.b?2:1)+extra.refs.length)+' 份材料，合计 '+(input.a.length+input.b.length+extra.refs.reduce((n,o)=>n+o.text.length,0))+' 个字符。记录接收时间，与发布时间分开。'
+  },s)
+  await stage(1,async()=>{parsed={A:parseText(input.a),B:parseText(joined)};return metaSummary(parsed)},s)
+  await stage(2,async()=>{
+   const urls=new Set([...parsed.A.links,...parsed.B.links,...extra.refs.map(o=>o.url)])
+   if(full&&semantic&&!local&&joined)vector=await post('embed',{texts:[input.a,joined]},s)
+   return (!evidence.length&&input.a===demo[0]&&input.b===demo[1]?selected.filter(Boolean).length+' 份机构公告 · 预置材料':urls.size+' 个唯一链接 · '+(joined?'已关联对照文本':'尚无对照材料'))+'。'+(vector?'已完成语义向量计算。':'未自动请求外站。')
+  },s)
+  draftMeta=parsed;$('deskNotice').textContent=metaSummary(parsed)
+  if(!full){current=null;result.replaceChildren();$('traceInfo').textContent=trace[2]+' 请选择核验目标。';return}
+  await stage(3,async()=>{
+   resp=local?inspect(input):await post('inspect',input,s)
+   if(!Array.isArray(resp.rows)||resp.mode!==input.mode)throw Error('返回与当前操作不一致')
+   return mode+' · '+resp.rows.length+' 项记录，'+resp.rows.filter(r=>r.state==='证据不足').length+' 项证据不足。'
+  },s)
+  let record
+  await stage(4,async()=>{
+   record={caseId:runKey,version:(versions.at(-1)?.version||0)+1,captured:new Date(captured).toISOString(),input,result:resp,vector,processing:local?'本机规则':'服务端',scope:structuredClone(lookupLog),method:'DV-5.1',digest:await digestText(JSON.stringify(input))}
+   return '已生成 V'+record.version+' · 原文与证据可回查，等待人工复核。'
+  },s)
+  current=record;current.trace=[...trace];versions.push(record);dirty=false;renderRows(result,current)
+  if(page==='dashboard'){if($('chain').getBoundingClientRect().bottom>0)result.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'})}
+  else route()
+ }catch(e){
+  if(!s.aborted){paint(trace.length,'failed');$('traceInfo').textContent=e.message+'。已保留材料，可重试。';$('deskNotice').textContent=e.message+'。可修改输入后重试。';notify(e.message)}
+ }finally{if(busy===ctl)setBusy(null)}
+}
+function evidenceHTML(rec){
+ const r=rec.result
+ if(rec.input.evidence?.length)return '<div class="sheet"><h3>选用来源 · 改动后重新计算</h3>'+rec.input.evidence.map((o,i)=>'<div class="source"><label><input type="checkbox" data-extra="'+i+'" '+(o.include?'checked':'')+'>S'+(i+1)+' · '+esc(o.kind)+' '+esc(o.date)+'</label>　'+out(o.url,new URL(o.url).hostname)+'<p>'+esc(o.text)+'</p></div>').join('')+'</div>'
+ return r.isDemo?'<div class="sheet"><h3>机构公告 · 中文概述</h3><p>取消勾选可重算。三份记录来自同一合作任务，不能当作三次独立验证。</p>'+sources.map(([name,date,url,desc],i)=>'<div class="source"><label><input type="checkbox" data-evidence="'+i+'" '+(rec.input.include[i]?'checked':'')+'>'+esc(name)+'</label>　'+out(url,date+' · 原文')+'<p>'+esc(desc)+'</p></div>').join('')+'</div>':''
+}
+function rowsHTML(rec){
+ const r=rec.result
+ return r.rows.map((o,i)=>'<details class="finding" '+(i===0?'open':'')+'><summary><span class="state '+(['支持','时间一致','原句命中'].includes(o.state)?'ok':'warn')+'">'+esc(o.state)+'</span> '+esc(o.title)+'</summary><p>'+esc(o.reason)+'</p><small>'+out(o.source,o.source)+'</small></details>').join('')
+}
+function renderRows(target,rec){
+ const r=rec.result
+ target.innerHTML='<div class="sheet"><div class="row"><h2>'+esc(r.mode)+'结果 · V'+esc(rec.version)+'</h2><div class="spacer"></div><a class="link" href="#compare">查看图谱</a><a href="#report" class="link">完整报告</a></div>'+rowsHTML(rec)+'</div>'+evidenceHTML(rec)
+ bindEvidence(target)
+}
+function bindEvidence(container){container.querySelectorAll('[data-extra]').forEach(v=>v.onchange=()=>retrySource(+v.dataset.extra,v.checked));container.querySelectorAll('[data-evidence]').forEach(v=>v.onchange=()=>selectSource(+v.dataset.evidence,v.checked))}
+function loadCase(o){
+ cancel();runKey=o.caseId;current=o;mode=o.input.mode;selected=[...o.input.include];trace=[...o.trace];dirty=false
+ evidence=structuredClone(o.input.evidence||[]);listSources();a.value=o.input.a;b.value=o.input.b;showB(!!b.value);draftMeta=o.result
+ paint(4);showTrace(4);update();renderRows(result,o);$('deskNotice').textContent=metaSummary(draftMeta)
+}
+function startOver(){
+ cancel();endQuery();evidence=[];listSources();sourceDraft={url:'',date:'',kind:'时间不明'};excerptDraft='';lookupLog=[];searchText='';hits=[];runKey=crypto.randomUUID();versions=[];a.value=b.value='';mode='查验';showB(false);local=true;semantic=false;invalidate();dirty=false;go('dashboard');a.focus()
+}
+function leaveTask(){
+ if(!a.value&&!b.value&&!versions.length&&!hits.length&&!evidence.length&&!sourceDraft.url&&!excerptDraft&&!lookupBusy&&!searchText){startOver();return}
+ dialog('结束当前任务？','清空本次材料、查询与未导出的版本。手动保存的本机记录和已下载文件会保留。',[['清空本轮',startOver],...(versions.length?[['导出后确认结束',async()=>{await exportRecord(versions,true)},'primary']]:[])])
+}
+function demoInput(){
+ const fill=()=>{startOver();[a.value,b.value]=demo;showB(true);invalidate();runCheck(true)}
+ if(a.value||b.value||versions.length||evidence.length||sourceDraft.url||excerptDraft||lookupBusy)dialog('打开韦布案例？','将替换当前任务。需保留的报告请先导出。',[['打开案例',fill,'primary']]);else fill()
+}
+const engines={wiki:'百科条目',archive:'网页快照',papers:'学术论文',news:'新闻报道'}
+const platforms=['x.com','facebook.com','instagram.com','t.me','douyin.com','xiaohongshu.com','weibo.com','mp.weixin.qq.com','taobao.com','sohu.com','thepaper.cn']
+function endQuery(){if(lookupBusy)lookupBusy.abort();lookupBusy=null}
+function showSearch(){
+ const arch=activeScope==='archive'
+ const defaultTerm=arch?(parseText(a.value+'\n'+b.value).links[0]||''):''
+ panel.innerHTML='<div class="sheet"><h2>搜索公开来源</h2><p>只发送下方查询词或网址。结果为检索线索，不会直接参与判定。</p><div class="row" id="engines"></div><form id="queryForm" class="row"><input required id="query" aria-label="检索词或公开网址" maxlength="'+(arch?500:160)+'" placeholder="'+(arch?'输入公开网页 URL':'输入关键词、标题或专名')+'"><button class="primary" '+(lookupBusy?'disabled':'')+'>联网检索</button></form><div id="hits" aria-live="polite"></div></div><div class="sheet"><h3>站内公开线索</h3><p>填写关键词后，选择站点打开外部搜索。平台未授权的内容请自行提供有权使用的原文。</p><div id="webLinks" class="row"></div></div><div class="sheet"><h3>补录证据</h3><p>可直接追加到 B，或填写原址后单独保存为一条可排除的来源。日期按页面标记填写。</p><div class="row"><input id="srcUrl" aria-label="来源网址" maxlength="500" placeholder="https://…"><select id="dateKind" aria-label="时间类型"><option>时间不明</option><option>页面发布</option><option>上传</option><option>网页快照</option></select><input type="date" id="srcDate" aria-label="记录日期"></div><textarea id="excerpt" rows="4" placeholder="填写原文摘录" aria-label="补录证据"></textarea><div class="row"><button id="attach" class="primary">添加独立来源</button><button id="append">仅追加正文到 B</button></div></div>'
+ const address=$('srcUrl'),kind=$('dateKind'),date=$('srcDate')
+ address.value=sourceDraft.url;kind.value=sourceDraft.kind;date.value=sourceDraft.date;date.disabled=kind.value==='时间不明'
+ address.oninput=()=>sourceDraft.url=address.value
+ date.oninput=()=>sourceDraft.date=date.value
+ kind.onchange=()=>{sourceDraft.kind=kind.value;date.disabled=kind.value==='时间不明';if(date.disabled)sourceDraft.date=date.value=''}
+ $('attach').onclick=()=>{
+  if(busy)return notify('请先等待处理结束')
+  const o={url:safeLink(address.value),text:$('excerpt').value.trim(),date:date.value,kind:kind.value,include:true}
+  try{
+   const {total}=collect({evidence:[...evidence,o]})
+   if(total+a.value.length+b.value.length>20000)throw Error('材料和摘录合计不能超过 2 万字符')
+   if(evidence.some(t=>t.text===o.text&&t.url===o.url&&t.date===o.date&&t.kind===o.kind))throw Error('相同来源已经添加')
+   evidence.push(o);sourceDraft={url:'',date:'',kind:'时间不明'};excerptDraft='';invalidate();listSources();go('dashboard');notify('已添加来源 S'+evidence.length)
+  }catch(e){notify(e.message)}
+ }
+ $('excerpt').value=excerptDraft
+ $('excerpt').oninput=e=>excerptDraft=e.target.value
+ $('query').value=searchText||defaultTerm;$('query').disabled=!!lookupBusy
+ for(const [k,v] of Object.entries(engines))$('engines').append(button(v,()=>{if(lookupBusy)return;activeScope=k;hits=[];searchText='';showSearch()},activeScope===k?'chosen':''))
+ $('query').oninput=e=>{searchText=e.target.value;hits=[];$('hits').replaceChildren();renderHits()}
+ for(const host of platforms)$('webLinks').append(button(host,()=>{const val=$('query').value.trim();if(!val)return notify('先输入公开关键词');window.open('https://www.bing.com/search?q='+encodeURIComponent('site:'+host+' '+val),'_blank','noopener,noreferrer')}))
+ $('append').onclick=()=>appendEvidence($('excerpt').value)
+ $('queryForm').onsubmit=e=>{e.preventDefault();const raw=$('query').value.trim()
+ const q=arch?safeLink(raw):raw
+ if(!q)return notify('请检查输入')
+ const vendor={archive:'Internet Archive',wiki:'Wikipedia',papers:'Crossref',news:'GDELT'}[activeScope]
+ dialog('确认外发范围','向 '+vendor+' 提交以下内容。请先移除私人信息和敏感参数。\n\n'+q,[['发送查询',()=>doLookup(q),'primary']])
+ }
+ renderHits()
+}
+function appendEvidence(text){
+ if(busy||!text.trim())return notify('请等待当前操作完成并填写材料。')
+ if(b.value.length+text.length+a.value.length>19999)return notify('材料过长，请先缩短摘录。')
+ if(page==='search')excerptDraft='';b.value=(b.value+'\n'+text.trim()).trim();showB(true);invalidate();go('dashboard');notify('已追加至 B，请重新解析或核验。')
+}
+async function doLookup(q,direct=false){
+ if(lookupBusy)return
+ const ctl=lookupBusy=new AbortController(),kind=activeScope;searchText=q;hits=[];showSearch()
+ const log={kind,q,time:new Date().toISOString(),via:direct?'浏览器直查':'本站接口',status:'请求中'}
+ try{
+  const matches=direct?await lookup(kind,q,(url,opts)=>fetch(url,{...opts,credentials:'omit',referrerPolicy:'no-referrer'}),AbortSignal.any([ctl.signal,AbortSignal.timeout(12000)])):(await post('lookup',{q,kind},ctl.signal)).matches
+  if(ctl.signal.aborted)return
+  hits=matches;log.status=matches.length?'取得 '+matches.length+' 条索引':'未命中';log.results=hits
+ }catch(e){log.status=ctl.signal.aborted?'已取消':'请求失败，命中数未知'}
+ finally{
+  if(lookupBusy===ctl){lookupBusy=null;lookupLog.push(log);lookupLog=lookupLog.slice(-20);if(page==='search')showSearch()}
+ }
+}
+function renderHits(){
+ const v=$('hits')
+ if(lookupBusy){v.textContent='正在检索… ';v.append(button('取消请求',()=>lookupBusy?.abort()));return}
+ const log=lookupLog.at(-1)
+ if(log&&log.kind===activeScope&&log.q===$('query').value){
+  v.append(el('p',log.via+' · '+log.status))
+  if(log.status.includes('失败')){
+   const term=encodeURIComponent(log.q)
+   const links={papers:'https://search.crossref.org/?q='+term,wiki:'https://'+(/[\u3400-\u9fff]/.test(log.q)?'zh':'en')+'.wikipedia.org/wiki/Special:Search?search='+term,news:'https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=html&query='+term,archive:'https://web.archive.org/web/*/'+log.q}
+   const box=el('div','','row')
+   if(log.via==='本站接口')box.append(button('改用浏览器直查',()=>dialog('由浏览器直接查询？','浏览器将向 '+new URL(links[log.kind]).hostname+' 对应的检索服务提交下方内容。服务可能获得你的网络地址，跨站限制也可能阻止读取。\n\n'+log.q,[['确认直查',()=>doLookup(log.q,true),'primary']])))
+   const link=el('a','打开原站检索 ↗','link')
+   link.href=links[log.kind];link.target='_blank';link.rel='noopener noreferrer';box.append(link);v.append(box)
+   v.append(el('small','可从原站复制原文到下方补录。打开原站会传递上一次查询内容。'))
+  }
+ }
+ for(const hit of hits){
+  const div=el('div','','source')
+  div.innerHTML=out(hit.url,hit.name)+'<p>'+esc(hit.description)+'</p>'
+  div.append(button('选作补录来源',()=>{sourceDraft.url=$('srcUrl').value=hit.url;$('excerpt').focus()}))
+  v.append(div)
+ }
+ 
+ if(activeScope==='archive')v.append(button('打开 Wayback 日历',()=>{const url=safeLink($('query').value);if(url)window.open('https://web.archive.org/web/*/'+url,'_blank','noopener,noreferrer');else notify('需要有效的网页地址')}))
+}
+function graph(rec){
+ const r=rec.result
+ const edges=r.isDemo?[[0,0],[0,1],[1,0],[1,1],[1,2]]:[]
+ const left=r.isDemo?['首幅图公开','整批资料发布']:(r.A.chunks.length?r.A.chunks:['待核链接']).slice(0,6)
+ const right=r.isDemo?sources.map(x=>x[0]):r.refs.length?[...r.refs.map(o=>o.text),...(rec.input.b?[rec.input.b]:[])]:[...r.B.chunks,...r.urls].slice(0,8)
+ const titles=!r.isDemo&&r.refs.length?[...r.refs.map(o=>o.name),...(rec.input.b?['对照材料 B']:[])]:right
+ if(!r.isDemo)left.forEach((x,i)=>right.forEach((y,j)=>{const pair=similarity(x,y,2);if(pair&&pair.similarity>=.08)edges.push([i,j])}))
+ const height=62*Math.max(left.length,right.length,2)+20
+ const ypos=(i,n)=>Math.round((height-20)*(i+.5)/n+10)
+ let chart='<svg viewBox="0 0 840 '+height+'" aria-label="原句及候选材料关联图">'
+ for(const [i,j] of edges){
+  if(r.isDemo&&!rec.input.include[j])continue
+  const y=ypos(i,left.length),z=ypos(j,right.length)
+  chart+='<path class="relation '+(!r.isDemo||i===1&&j!==2?'weak':'')+'" d="M284 '+y+' C410 '+y+' 430 '+z+' 556 '+z+'"/>'
+ }
+ for(const [col,arr] of [left,titles].entries())arr.forEach((label,i)=>{
+  const x=col?556:6,y=ypos(i,arr.length)
+  chart+='<g role="button" tabindex="0" data-side="'+col+'" data-n="'+i+'" class="'+(col&&r.isDemo&&!rec.input.include[i]?'off':'')+'"><rect x="'+x+'" y="'+(y-22)+'" width="278" height="44" rx="7"/><text x="'+(x+14)+'" y="'+(y+5)+'">'+esc(label.slice(0,15)+(label.length>15?'…':''))+'</text></g>'
+ })
+ panel.innerHTML='<div class="sheet"><h2>材料与证据的连接</h2><p>'+(r.isDemo?'实线为案例中的直接记录，虚线只代表预告。':'展示前 6 个原句、已选来源或前 8 个片段。虚线表示二字片段 Jaccard ≥ 0.08，仅用于引导阅读。')+' 点击节点回查正文。</p><div class="rail chart">'+chart+'</svg></div><div id="peek" role="status"></div></div>'+evidenceHTML(rec)+summary(rec)
+ panel.querySelectorAll('[data-side]').forEach(g=>{
+  g.onclick=()=>{const i=+g.dataset.n;$('peek').textContent=+g.dataset.side?(r.isDemo?sources[i][3]:r.refs[i]?r.refs[i].url+"　"+right[i]:right[i]):left[i]}
+  g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}}
+ })
+ bindEvidence(panel)
+}
+function summary(rec){
+ const r=rec.result
+ return '<div class="sheet"><h3>可复查的指标</h3><div class="metrics"><div>五字片段相似度<b>'+pct(r.pair?.similarity)+'</b></div><div>A 在对照材料中的包含率<b>'+pct(r.pair?.containment)+'</b></div><div>首发概率<b>暂不估计</b></div></div><p>对照材料包含 B 和勾选的独立摘录。片段重叠仅衡量文本相似性。未完成独立标定，不能推断首创者。'+(rec.vector?'向量余弦相似度 '+Number(rec.vector.score).toFixed(3)+' · '+esc(rec.vector.model):'未使用嵌入模型。')+'</p></div>'
+}
+function saveFile(data,name,type='application/json'){
+ const link=el('a','');link.href=URL.createObjectURL(new Blob([data],{type}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+async function exportRecord(items,exit=false){
+ try{
+  const bundle=await seal({versions:items,issued:false})
+  saveFile(JSON.stringify(bundle),'DV-'+items.at(-1).caseId.slice(0,8)+'-V'+items.at(-1).version+'.json')
+  const fp=await digestText(JSON.stringify(bundle.publicKey))
+  dialog('核对下载与指纹','请确认文件已下载，另行保留本次公钥指纹。自签名仅用于校验完整性。未提交的草稿不在文件内。\n\n'+fp,exit?[['已下载，清空本轮',startOver,'primary']]:[])
+  return true
+ }catch{notify('签名不可用，记录已保留。');return false}
+}
+function csv(rec){
+ const quote=s=>'"'+String(s||'').replace(/^(\s*[=+@-])/,"'$1").replaceAll('"','""')+'"'
+ saveFile('\uFEFF'+[['核验项','状态','依据','来源'],...rec.result.rows.map(x=>[x.title,x.state,x.reason,x.source])].map(row=>row.map(quote).join(',')).join('\r\n'),'DeepVerify.csv','text/csv')
+}
+function report(rec){
+ const r=rec.result
+ panel.innerHTML='<div class="row noPrint" id="reportButtons"></div><article><div class="sheet"><small>DV-'+esc(rec.caseId.slice(0,8))+'　/　V'+esc(rec.version)+'　/　'+esc(rec.captured)+'</small><h2>信息'+esc(r.mode)+'记录</h2><p>'+esc(rec.processing)+' · '+esc(rec.method)+' · '+(r.isDemo?'预置案例，基于机构公告的中文概述':'用户提供的材料')+' · 未经独立签发</p>'+rowsHTML(rec)+'</div>'+summary(rec)+'<div class="sheet"><h3>材料与来源</h3><h4>材料 A</h4><pre>'+esc(rec.input.a)+'</pre><h4>材料 B</h4><pre>'+esc(rec.input.b||'未提供')+'</pre>'+r.refs.map(o=>'<p>'+out(o.url,o.name)+'　'+esc(o.kind)+' '+esc(o.date)+'　'+esc(o.text)+'</p>').join('')+(rec.input.evidence?.some(v=>!v.include)?'<h3>本版已排除</h3>'+rec.input.evidence.map((v,i)=>v.include?'':'<p>S'+(i+1)+' · '+out(v.url,v.url)+' · 未参加计算</p>').join(''):'')+'<h3>检索范围与缺口</h3>'+(rec.scope.map(l=>'<p>'+esc(engines[l.kind])+' · '+esc(l.via||'本站接口')+' · '+esc(l.time)+' · '+esc(l.q)+' · '+esc(l.status)+'</p>').join('')||'<p>本次未执行外部检索。</p>')+'<p>仅纳入以上材料。未覆盖私域、未索引网页和缺失版本。检索索引不作正文证据。时间戳来自本机，报告无第三方认证效力。</p><small>输入摘要 SHA-256　'+esc(rec.digest)+'</small></div></article>'
+ $('reportButtons').append(button('打印 / PDF',()=>{panel.querySelectorAll('details').forEach(x=>x.open=true);window.print()},'primary'),button('签名导出 JSON',()=>exportRecord([rec])),button('导出 CSV',()=>csv(rec)),button('保存到本机',()=>saveLocal(rec)),button('修订材料',()=>go('dashboard')))
+}
+const cacheKey='deepverify:desk:v5'
+function records(){try{const r=JSON.parse(localStorage.getItem(cacheKey)||'[]');return Array.isArray(r)?r:[]}catch{return []}}
+function saveLocal(rec){
+ dialog('保存至当前浏览器？','将保存原文与检索记录。同一浏览器的其他使用者也可能查看。可从任务历史删除。',[['保存',()=>{
+  try{const all=records().filter(x=>x.caseId!==rec.caseId||x.version!==rec.version);all.unshift(rec);localStorage.setItem(cacheKey,JSON.stringify(all));notify('已保存至任务历史')}catch{notify('本地容量不足，请改用文件导出。')}
+ },'primary']])
+}
+function historyView(){
+ panel.innerHTML='<div class="sheet"><div class="row"><input id="deskQuery" placeholder="搜索材料或任务编号" aria-label="搜索任务"><button id="allVersions">导出本轮全部版本</button></div><p>本轮版本在退出后清空。仅手动保存的记录会留在本机。</p><div id="recent"></div></div>'
+ $('allVersions').disabled=!versions.length;$('allVersions').onclick=()=>exportRecord(versions)
+ function show(){
+  const list=$('recent');list.replaceChildren()
+  for(const [label,arr] of [['当前任务',[...versions].reverse()],['本机记录',records()]]){
+   list.append(el('h3',label))
+   const q=$('deskQuery').value.trim().toLowerCase()
+   const matches=arr.filter(x=>x?.input?.a&&[x.input.a,x.input.b,x.caseId].join(' ').toLowerCase().includes(q))
+   if(!matches.length)list.append(el('p','暂无匹配记录'))
+   for(const rec of matches){
+    const div=el('div','','source row')
+    const open=()=>{if(label==='本机记录'){startOver();versions=[rec];lookupLog=[...rec.scope]}loadCase(rec);go('report')}
+    div.append(el('small',rec.input.mode+' / V'+esc(rec.version)+' · '+rec.captured.slice(0,10)),button(rec.input.a.slice(0,50),()=>{if(dirty||label==='本机记录'&&versions.length)dialog('切换到历史材料？','未提交的编辑将清除。切换本机任务会替换当前会话。',[['切换',open]]);else open()}))
+    if(label==='本机记录')div.append(button('删除',()=>dialog('删除此条本机记录？','已下载的报告不受影响。',[['删除记录',()=>{localStorage.setItem(cacheKey,JSON.stringify(records().filter(x=>x.caseId!==rec.caseId||x.version!==rec.version)));show()}]])))
+    list.append(div)
+   }
+  }
+ }
+ $('deskQuery').oninput=show;show()
+}
+
+function verifyPage(){
+ panel.innerHTML='<div class="sheet"><h2>校验已下载的报告</h2><p>选择工作台签名导出的 JSON。仅在本机校验。将下方指纹与独立保存的指纹比对，防止内容和密钥被一并替换。自签名不能认证身份或内容真实性。</p><label>导出文件 <input id="proof" type="file" accept=".json"></label><p id="verifyResult" role="status"></p></div>'
+ $('proof').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return
+  const target=$('verifyResult')
+  try{
+   if(f.size>25000000)throw Error()
+   const obj=JSON.parse(await f.text())
+   if(!await checkSeal(obj))throw Error()
+   const records=JSON.parse(obj.content).versions
+   if(!Array.isArray(records)||!records.length||records.length>40)throw Error()
+   for(const rec of records)if(await digestText(JSON.stringify(rec.input))!==rec.digest)throw Error()
+   target.textContent='文件签名与所附公钥匹配，输入摘要一致。共 '+records.length+' 个版本。公钥指纹 '+await digestText(JSON.stringify(obj.publicKey))
+  }catch{target.textContent='无法通过校验。请检查文件是否受损、过大或格式不匹配。'}
+ }
+}
+function research(){
+ const list=[...window.dvPapers.map(p=>[p.title,p.year.slice(0,4),'https://aclanthology.org/'+p.id+'/',...p.zh]),...reading].sort((x,y)=>y[1]-x[1])
+ panel.innerHTML='<div class="sheet"><h2>核验依据与适用范围</h2><p>旧版访谈覆盖 15 位潜在用户，30 余人试用原型。复核时频繁切换来源、难以重找原文，是工作台保留材料与引用的原因。当前版本不根据相似度判断真假。</p><p>文本按句拆分，优先保留链接、日期、金额和否定词。下方收录 '+list.length+' 项研究，部分为备选方法。</p><input id="filter" aria-label="搜索文献" placeholder="按名称、年份或方法查找"><div id="papers"></div></div>'
+ const draw=()=>{$('papers').innerHTML=list.filter(x=>x.join(' ').toLowerCase().includes($('filter').value.toLowerCase())).map(([t,y,u,role,note])=>'<div class="source"><small>'+esc(y)+'</small>　'+out(u,t)+'<p>'+esc(role)+' '+esc(note)+'</p></div>').join('')||'<p>没有匹配结果</p>'}
+ $('filter').oninput=draw;draw()
+}
+function settings(){
+ panel.innerHTML='<div class="sheet"><h2>计算与隐私</h2><p>当前任务默认仅用本机。切换服务端会发送材料 A、B、附加来源（包括未选条目）和证据选择，应用不在服务器建档。外部来源需另行确认查询。请去除身份信息、机密和私人链接。</p><label><input id="server" type="checkbox"> 允许本次任务发送正文到本站接口</label><p id="serviceState" role="status">正在检查本站接口…</p><label hidden id="embOpt"><input id="embedding" type="checkbox"> 允许将 A、B 与选中摘录发给已配置的嵌入服务计算语义相似度</label></div><div class="sheet"><h2>动效与键盘</h2><p>动效沿用原工作台网格。路径高亮由处理事件驱动。重放不重新发送请求，系统减少动态效果时自动关闭。</p><p>⌘ / Ctrl + Enter 执行核验。⌘ / Ctrl + K 搜索历史。Esc 收起侧栏。点击报告中的“修订材料”可保留前一版本。</p></div>'
+ const toggle=$('server'),emb=$('embedding'),scope=$('embOpt'),status=$('serviceState')
+ toggle.checked=!local;toggle.disabled=!!busy;emb.checked=semantic;emb.disabled=local||!!busy
+ toggle.onchange=()=>{local=!toggle.checked;emb.disabled=local;if(local)semantic=emb.checked=false;update()}
+ emb.onchange=()=>semantic=emb.checked
+ fetch('/api/features',{signal:AbortSignal.timeout(5000)}).then(r=>r.json()).then(d=>{scope.hidden=!d.embedding;status.textContent='本站接口可用。'+(d.embedding?'语义模型可选。':'未配置语义模型。使用可复查的文本规则。')}).catch(()=>{status.textContent='本站接口不可用，本机模式仍可用。'})
+}
+function go(id){if(location.hash==='#'+id)route();else location.hash=id}
+function route(){
+ const key=location.hash.slice(1)||({ai:'dashboard',crawler:'search',profile:'history'}[new URLSearchParams(location.search).get('tab')]||new URLSearchParams(location.search).get('tab'))
+ page=Object.hasOwn(names,key)?key:'dashboard'
+ $('sidebar').classList.remove('open');$('sidebarToggle').setAttribute('aria-expanded','false')
+ for(const t of tabs){t.classList.toggle('active',t.dataset.tab===page);if(t.dataset.tab===page)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
+ $('deskPath').textContent=names[page]
+ document.querySelector('h1').textContent=names[page]
+ document.title=names[page]+' · DeepVerify'
+ for(const n of document.querySelectorAll('.desk-compose,#chain,#intent,#result'))n.hidden=page!=='dashboard'
+ for(const n of [$('newTask'),$('exitTask')])n.hidden=page==='review'
+ const finance=$('finance')
+ finance.hidden=page!=='review'
+ panel.replaceChildren()
+ if(page==='search')showSearch()
+ if(page==='compare'||page==='report'){
+  if(!current){panel.innerHTML='<div class="sheet"><h2>先完成本轮核验</h2><p>在工作台补充材料并执行核验，或从历史记录打开已有版本。</p><a class="link" href="#dashboard">返回工作台</a>　<a href="#history">查看历史</a></div>'}
+  else if(page==='compare')graph(current);else report(current)
+ }
+ if(page==='history')historyView()
+ if(page==='research')research()
+ if(page==='api')settings()
+ if(page==='verify')verifyPage()
+ if(page==='review'&&!finance.srcdoc)finance.srcdoc=JSON.parse($('financeData').textContent)
+ window.scrollTo(0,0)
+}
+function motionState(){
+ $('motion').textContent=mm.matches?'已减少动效':reduced()?'开启动效':'暂停动效'
+ $('motion').setAttribute('aria-pressed',String(!reduced()))
+ $('motion').disabled=mm.matches;window.dispatchEvent(new Event('dv-motion'));update()
+}
+$('motion').onclick=()=>{document.documentElement.classList.toggle('quiet');stopReplay();motionState()}
+mm.addEventListener('change',motionState)
+$('deskExample').onclick=demoInput;$('deskAdd').onclick=()=>{showB($('second').hidden);if(!$('second').hidden)b.focus()}
+$('deskLookup').onclick=()=>go('search')
+$('deskRun').onclick=()=>runCheck(false);$('run').onclick=()=>runCheck(true)
+$('stop').onclick=cancel;$('replay').onclick=replay
+$('exitTask').onclick=$('newTask').onclick=leaveTask
+$('deskFind').onclick=()=>{go('history');setTimeout(()=>$('deskQuery')?.focus(),30)}
+$('sidebarToggle').onclick=()=>{$('sidebarToggle').setAttribute('aria-expanded',String($('sidebar').classList.toggle('open')))}
+$('deskClose').onclick=()=>{$('sidebar').classList.remove('open');$('sidebarToggle').setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{if(!e.target.closest('#sidebarToggle')&&(!e.target.closest('#sidebar')||e.target.closest('[data-tab]')))$('deskClose').click()})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')$('deskClose').click()
+ if($('modal').open)return
+ if((e.metaKey||e.ctrlKey)&&!e.isComposing){
+  if(e.key.toLowerCase()==='k'){e.preventDefault();$('deskFind').click()}
+  if(e.key==='Enter'&&[a,b].includes(e.target)){e.preventDefault();runCheck(true)}
+ }
+})
+a.oninput=b.oninput=()=>invalidate()
+$('upload').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
- const file=e.target.files[0];e.target.value=''
- if(!file)return
- if(file.size>80000||!/\.(txt|csv|tsv|md)$/i.test(file.name))return note('请选择不超过 80 KB 的纯文本文件。')
- const seq=++fileSeq
- try{const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
- if(seq===fileSeq){if(text.length>20000||!text.trim())note('文件为空或超过 2 万字符。');else fill(text)}}
- catch{note('请将文件另存为 UTF-8 文本。')}
+ const f=e.target.files[0];e.target.value='';if(!f)return
+ try{
+  if(f.size>80000||!/\.(txt|csv|md|tsv)$/i.test(f.name))throw Error()
+  const t=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+  if(!t.trim()||t.length>20000)throw Error()
+  const fill=()=>{a.value=t;invalidate()}
+  dialog('导入 '+f.name,'选择输入位置。导入 A 将替换当前待核材料。',[['追加到 B',()=>appendEvidence(t)],['填入 A',fill,'primary']])
+ }catch{notify('请导入 2 万字符内的 UTF-8 纯文本文件。')}
 }
-draft.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();send()}}
-window.onbeforeunload=e=>{if(historyLog.length||draft.value.trim()){e.preventDefault();e.returnValue=true}}
-draw();mode()
-</script></html>
+window.addEventListener('hashchange',route)
+window.addEventListener('beforeunload',e=>{if(a.value.trim()||b.value.trim()||versions.length||evidence.length||sourceDraft.url||excerptDraft){e.preventDefault();e.returnValue=true}})
+drawNetwork();paint(-1);motionState();document.addEventListener('DOMContentLoaded',route)
+$('traceInfo').textContent='从原文开始。处理时连线会依次亮起，点击节点可以回查每一步。'
+
+;
+// Perspective height field. Paint opaque strips from far to near for hidden lines.
+(() => {
+    const canvas = document.querySelector('.flow-grid');
+    const ctx = canvas?.getContext('2d');
+    if (!ctx) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    let w, h, frame, visible = true, last = 0, phase = 0;
+
+    function render() {
+        ctx.clearRect(0, 0, w, h);
+        const focal = Math.max(h * .94, w * .52);
+        const cameraX = .32 * Math.sin(phase * .45);
+        const horizon = h * .105;
+        const step = w < 640 ? .245 : .36;
+        const far = 24;
+        const near = 1.35;
+        const cols = Math.ceil((far * w / (2 * focal) + 1) / step);
+        const center = cols * 2;
+        const count = center * 2 + 1;
+        let back = new Float64Array(count);
+        let front = new Float64Array(count);
+        let backScale;
+        ctx.lineJoin = 'round';
+        ctx.fillStyle = '#fff';
+        for (let row=0; ; row++) {
+            const z = far - row * step / 2;
+            if (z < near) break;
+            const scale = focal / z;
+            const span = Math.min(center, Math.ceil((w / (2 * scale) + .4) * 2 / step) + 3);
+            const left = center - span, right = center + span;
+            const origin = w / 2 - cameraX * scale;
+            for (let i=left; i<=right; i++) {
+                const x = (i - center) * step / 2;
+                const y = .83 * Math.sin(.73*x + .89*z - 1.45*phase)
+                        + .58 * Math.cos(1.12*x - .62*z + phase)
+                        + .25 * Math.sin(.45*x + 1.56*z - .73*phase);
+                front[i] = horizon + (3.35 - y) * scale;
+            }
+            if (row) {
+                const oldOrigin = w / 2 - cameraX * backScale;
+                const dx = step * scale / 2, oldDx = step * backScale / 2;
+                ctx.beginPath();
+                for (let i=left; i<=right; i++)
+                    ctx.lineTo(origin + (i-center)*dx, front[i]);
+                for (let i=right; i>=left; i--)
+                    ctx.lineTo(oldOrigin + (i-center)*oldDx, back[i]);
+                ctx.closePath();
+                ctx.fill();
+
+                const depth = Math.min(1, (far-z)/14);
+                ctx.strokeStyle = 'rgba(28,35,40,' + (.045 + .47*depth*depth) + ')';
+                ctx.lineWidth = Math.min(1.15, .48 + 2.1/z);
+                ctx.beginPath();
+                if (row % 2 === 0) {
+                    for (let i=left; i<=right; i++)
+                        ctx.lineTo(origin + (i-center)*dx, front[i]);
+                }
+                for (let i=left + left%2; i<=right; i+=2) {
+                    ctx.moveTo(oldOrigin + (i-center)*oldDx, back[i]);
+                    ctx.lineTo(origin + (i-center)*dx, front[i]);
+                }
+                ctx.stroke();
+            }
+            [front, back] = [back, front];
+            backScale = scale;
+        }
+    }
+    function animate(now) {
+        if (now - last >= 1000 / 30 - 1) {
+            phase += Math.min(65, now - last) * .00042;
+            last = now;
+            render();
+        }
+        frame = requestAnimationFrame(animate);
+    }
+    function refresh() {
+        cancelAnimationFrame(frame);
+        if (!visible || document.hidden) return;
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        if (!w || !h) return;
+        const scale = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * scale);
+        canvas.height = Math.round(h * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        render();
+        last = performance.now();
+        if (!document.documentElement.classList.contains('quiet') && !motion.matches) frame = requestAnimationFrame(animate);
+    }
+    new ResizeObserver(refresh).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        refresh();
+    }).observe(canvas);
+    motion.addEventListener('change', refresh);
+    window.addEventListener('dv-motion', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    refresh();
+})();
+</script><script type="application/json" id="financeData">"\u003c!doctype html>\u003chtml lang=\"zh-CN\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003ctitle>DeepVerify · 研报复核\u003c/title>\u003cmeta name=\"description\" content=\"发稿前，研究员常要在正文、附表与公告之间来回翻页。贴入待核数据，逐项复算，沿着每处差异找到原文。\">\u003cstyle>header,footer,#story,#hero{display:none!important}body{background:white}main{width:98%;max-width:100%}:root{--ink:#08684f;--soft:#e2f2e9}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:#f9faf7;color:#18231f;font:15px/1.68 -apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft Yahei\",sans-serif}nav,main{max-width:1050px;width:90%;margin:auto}a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--ink);background:var(--soft)}nav,.row,#privacy,#samples,.entry,footer,#actions,#versions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:76px;gap:30px;font-size:14px}#brand{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:21px;font-weight:680;letter-spacing:-.7px}#other{border-left:1px solid #ced7cf;padding-left:23px;color:var(--ink)}header{border-bottom:1px solid #dfe4dd}main{max-width:970px}#hero{display:grid;grid-template-columns:1.43fr 1fr;align-items:center;gap:22px;padding:55px 0 31px}h1{font-size:clamp(38px,4.35vw,59px);line-height:1.18;letter-spacing:-2.5px;margin:19px 0}em{font-style:normal;color:var(--ink)}p{color:#52615d;font-size:16px;margin:0 0 10px;max-width:780px}#hero p{max-width:510px}#figure svg{display:block;width:100%;color:var(--ink)}.eyebrow{color:var(--ink);font-size:13px;letter-spacing:1px;font-weight:650}i{display:inline-block;width:8px;height:8px;background:var(--ink);border-radius:50%;margin-right:8px;box-shadow:0 0 0 4px var(--soft)}#box,dialog{background:white;border:1px solid #cbd5cf;box-shadow:0 8px 32px #1527180b,0 2px 6px #15271806;padding:17px 20px;border-radius:20px}#box:focus-within{border-color:var(--ink)}#label{font-size:14px;font-weight:600;color:var(--ink)}textarea{font:16px/1.6 inherit;font-family:inherit;font-size:16px;line-height:1.65;display:block;width:100%;padding:8px 0;resize:vertical;min-height:82px;max-height:360px;border:none;outline:none;background:white;color:inherit;margin-bottom:10px}button{color:inherit;font:inherit;font-size:14px;border:none;border-radius:10px;background:#f1f4f0;padding:8px 14px;cursor:pointer}button span{font-size:18px;line-height:1}button.primary,.active,.primary:hover{background:var(--ink);color:white;padding:10px 20px;font-weight:600}.primary:hover{filter:brightness(1.16)}.spacer{flex:1}#privacy,#samples,.muted,small,footer{font-size:13px;color:#63706c}#privacy,footer{justify-content:space-between}input{accent-color:var(--ink);vertical-align:-2px}#privacy{padding:7px}#samples{margin:16px 0 60px}#samples button,#versions button:not(.active){border:1px solid #dbe2dc;background:white;border-radius:24px}#samples button:hover{border-color:var(--ink);color:var(--ink)}#status:not(:empty){color:#984930;padding:10px}#story,#guide,footer{padding:45px 0;border-top:1px solid #dce2db}h2{font-size:32px;margin:9px 0 14px}h3{margin:23px 0 6px}#stats{display:flex;gap:9%;margin:30px 0;border-left:3px solid var(--ink);padding-left:25px}#stats strong{display:block;font-size:29px;color:var(--ink)}details{border-bottom:1px solid #dde3de;padding:12px 0}summary{cursor:pointer}pre,blockquote{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;background:#f0f3ef;padding:14px;border-radius:10px;font-size:14px}#session{padding:32px 0 20px}#versions{margin:18px 0;gap:6px}#versions button{font-size:13px;padding:5px 15px}.entry{gap:14px}.entry b{min-width:148px}.tag{font-size:12px;border-radius:6px;padding:3px 10px;color:var(--ink);background:var(--soft)}.warn{background:#fbecde;color:#984018}.entry:after{content:'⌄';color:#75817b;margin-left:auto}details[open] .entry:after{content:'⌃'}details[open] .entry{margin-bottom:14px}#output{overflow-wrap:anywhere}#output h2{font-size:23px}#output p{font-size:15px}.next{border-radius:12px;background:var(--soft);color:var(--ink);padding:14px 18px;margin-top:17px}#rules{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:12px}dialog{color:inherit;width:min(92vw,530px);padding:25px}dialog h3{margin-top:0}dialog::backdrop{background:#0c241f60;backdrop-filter:blur(3px)}#actions{margin-top:22px}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}\n@media(max-width:760px){nav{gap:14px;height:65px;font-size:13px}#brand{font-size:17px;gap:6px}#other{display:none}nav #guideBtn{display:none}#hero{display:block;padding:35px 0 17px}#figure{display:none}h1{font-size:clamp(32px,8.8vw,44px);letter-spacing:-1px;margin:12px 0}#hero p,p{font-size:15px}#box{padding:13px}button,button.primary{font-size:13px;padding:8px 10px}.row,#samples{gap:6px}#samples>span{width:100%}#samples{margin-bottom:33px}#privacy{font-size:12px;gap:4px;padding:6px 0}#stats{gap:6%;padding-left:12px}#stats strong{font-size:22px}#stats div{font-size:12px}h2{font-size:26px}.entry{gap:7px}.entry b{min-width:auto}.entry .value{width:100%;order:3}#session{padding-top:18px}#ref{font-size:11px}#output h2{font-size:20px}#story,#guide{padding:30px 0}#send{margin-left:auto}#help{padding:8px 5px}}\n@media(max-width:370px){nav a[href=\"#story\"]{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}\n\u003c/style>\n\u003cheader>\u003cnav>\u003ca id=\"brand\" href=\"#\" aria-label=\"首页\">\u003csvg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\">\u003crect width=\"32\" height=\"32\" rx=\"10\" fill=\"var(--ink)\"/>\u003cpath d=\"M7 12 16 7 25 12 16 17Z M7 17 16 22 25 17 M7 22 16 27 25 22\" stroke=\"white\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\u003c/svg>DeepVerify\u003c/a>\n\u003ca href=\"#story\">需求与验证\u003c/a>\u003ca href=\"#guide\" id=\"guideBtn\">使用范围\u003c/a>\u003ca href=\"https://github.com/goodmore/deepverify\" target=\"_blank\" rel=\"noopener\">GitHub ↗\u003c/a>\u003ca id=\"other\" href=\"https://wu-tianhao-ai-lab.awu55955.chatgpt.site/crm-lead-agent\">商机助手 ↗\u003c/a>\u003c/nav>\u003c/header>\n\u003cmain>\n\u003csection id=\"hero\">\u003cdiv>\u003cdiv class=\"eyebrow\">\u003ci>\u003c/i> 研报复核　/　规则驱动 Agent\u003c/div>\u003ch1>报告里写的数字，\u003cbr>\u003cem>能算得回来吗？\u003c/em>\u003c/h1>\u003cp>发稿前，研究员常要在正文、附表与公告之间来回翻页。贴入待核数据，逐项复算，沿着每处差异找到原文。\u003c/p>\u003c/div>\u003cdiv id=\"figure\" aria-label=\"示例数据\">\u003c/div>\u003c/section>\n\u003csection id=\"session\" hidden>\u003cdiv class=\"row\">\u003cb>研报复核\u003c/b>\u003cspan class=\"muted\" id=\"ref\">\u003c/span>\u003cdiv class=\"spacer\">\u003c/div>\u003cbutton id=\"export\">导出\u003c/button>\u003cbutton id=\"leave\">结束任务\u003c/button>\u003c/div>\u003cdiv id=\"versions\">\u003c/div>\u003cdiv id=\"output\">\u003c/div>\u003c/section>\n\u003csection id=\"box\">\u003clabel for=\"draft\" id=\"label\">提交材料\u003c/label>\u003ctextarea id=\"draft\" maxlength=\"20000\" rows=\"3\" placeholder=\"粘贴表格行，或写一条待核引文…\">\u003c/textarea>\u003cdiv class=\"row\">\n\u003cinput id=\"file\" type=\"file\" accept=\".txt,.md,.csv,.tsv\" hidden>\u003cbutton id=\"attach\" title=\"导入 UTF-8 文本\">\u003cspan>＋\u003c/span> 导入文本\u003c/button>\u003cbutton id=\"help\">格式说明\u003c/button>\u003cdiv class=\"spacer\">\u003c/div>\u003cbutton id=\"reset\" hidden>取消编辑\u003c/button>\u003cbutton id=\"clear\" hidden>清空\u003c/button>\u003cbutton id=\"send\" class=\"primary\">开始复核 ↑\u003c/button>\u003c/div>\u003c/section>\n\u003cdiv id=\"status\" role=\"status\">\u003c/div>\n\u003cdiv id=\"privacy\">\u003cspan>仅使用你提供的材料，请先脱敏\u003c/span>\u003clabel>\u003cinput type=\"checkbox\" id=\"local\" checked> 仅在本机处理\u003c/label>\u003c/div>\n\u003cdiv id=\"samples\">\u003cspan>试试示例\u003c/span>\u003c/div>\n\u003csection id=\"story\">\u003cdiv class=\"eyebrow\">01　/　需求与验证\u003c/div>\u003ch2>为什么做这个工具？\u003c/h2>\u003cp>复核人既要发现差异，也要能告诉作者该回到哪一页。访谈中反复出现的问题是切换来源和找回判断依据。已有公式的单张表格可以直接用电子表格，跨页、跨版本的复核才值得多做一步。\u003c/p>\u003cdiv id=\"stats\">\u003c/div>\u003ch3>处理路径\u003c/h3>\u003cp>每条计算保留页码、报告值、输入和代入式。先把能复算的条目与资料不全的条目分开，再对照原文修订。旧版判断仍可回查。\u003c/p>\u003ch3>这些数字还不能回答什么？\u003c/h3>\u003cp>访谈与试用人群可能重合，继续使用意愿也无法代替真实留存。下一轮让同一批人交叉使用原流程和工具，比较相同难度材料的复核用时、漏检数和次周主动复用人数。如果时间没有缩短或漏检增加，就先收窄到高频公式。\u003c/p>\u003c/section>\n\u003csection id=\"guide\">\u003cdiv class=\"eyebrow\">02　/　使用范围\u003c/div>\u003ch2>可以交给它什么？\u003c/h2>\u003cp>支持研报、财报、公告和新闻摘录中的结构化数字与原话。每次只核对一条引文，采用最后提交的引文与各来源的最新摘录。引文只比对连续字串，原句命中仍要查看上下文。不会抓取链接、核实来源真伪或提供投资建议。\u003c/p>\u003ch3>输入约定\u003c/h3>\u003cp>每行依次填来源、项目、规则、报告值、计算输入，用逗号或制表符分列，多项输入用 | 分隔。百分比要带 %。补交相同来源和项目可替换旧行。计算与报告值均四舍五入至两位后比较。引文按「引文：原话」和「来源：页码｜摘录」分行填写。\u003c/p>\u003cp>支持导入 UTF-8 的 TXT、MD、CSV、TSV 纯文本，单文件最多 80 KB。每个任务最多 20 轮、40 个版本、200 行、2 万字符，单行最多 2000 字符。\u003c/p>\n\u003cdetails>\u003csummary>查看规则与示例\u003c/summary>\u003cdiv id=\"rules\">\u003c/div>\u003cpre id=\"example\">\u003c/pre>\u003c/details>\n\u003ch3>数据与退出\u003c/h3>\u003cp>默认在本机计算。取消勾选后，每次会将当前任务的全部文本发往本站接口重新计算，应用不建档。不要上传个人信息、未公开报告或商业机密。可随时停止请求，已经发送的材料无法撤回。结束任务会清空当前页面的记录，已导出的文件仍由你保管。刷新或离开页面后无法恢复进度。\u003c/p>\u003c/section>\n\u003cfooter>\u003ca href=\"https://wu-tianhao-ai-lab.awu55955.chatgpt.site/crm-lead-agent\">商机助手 ↗\u003c/a>DeepVerify　 /　 研报复核\u003ca href=\"#\">回到顶部 ↑\u003c/a>\u003c/footer>\n\u003c/main>\u003cdialog>\u003ch3 id=\"dt\">\u003c/h3>\u003cp id=\"desc\">\u003c/p>\u003cdiv id=\"actions\">\u003c/div>\u003c/dialog>\n\u003cscript>'use strict';const project=\"deepverify\";\nconst deep = {\n id:'deepverify', name:'DeepVerify', label:'研报复核', color:'#08684f', soft:'#e2f2e9',\n question:'报告里写的数字，', emphasis:'能算得回来吗？',\n intro:'发稿前，研究员常要在正文、附表与公告之间来回翻页。贴入待核数据，逐项复算，沿着每处差异找到原文。',\n prompt:'粘贴表格行，或写一条待核引文…', submit:'开始复核', later:'补充复核',\n samples:[\n ['复核一份研报','来源,项目,规则,报告值,计算输入\\nP3,2025 营收增长,同比增速,23.5%,125.6|100\\nP6,2025 收入,分部合计,125.6,71.2|52\\nP8,2025 毛利水平,毛利率,40%,100|60\\nP9,2025 估值,市盈率,18,270|0\\nP10,同业估值,平均PE,30,24|30|36'],\n ['核对公告引文','引文：计划于第三季度投产\\n来源：公告第 3 页｜项目计划于第三季度投产，具体进度视验收而定。\\n来源：修订稿｜项目预计年底试产。'],\n ['检查缺失值','表2,主营占比,收入占比,42%,21|\\n表3,每股收益,每股收益,1.20,120|100']\n ],\n how:'每行依次填来源、项目、规则、报告值、计算输入，用逗号或制表符分列，多项输入用 | 分隔。百分比要带 %。补交相同来源和项目可替换旧行。计算与报告值均四舍五入至两位后比较。引文按「引文：原话」和「来源：页码｜摘录」分行填写。',\n scope:'支持研报、财报、公告和新闻摘录中的结构化数字与原话。每次只核对一条引文，采用最后提交的引文与各来源的最新摘录。引文只比对连续字串，原句命中仍要查看上下文。不会抓取链接、核实来源真伪或提供投资建议。',\n why:'复核人既要发现差异，也要能告诉作者该回到哪一页。访谈中反复出现的问题是切换来源和找回判断依据。已有公式的单张表格可以直接用电子表格，跨页、跨版本的复核才值得多做一步。',\n method:'每条计算保留页码、报告值、输入和代入式。先把能复算的条目与资料不全的条目分开，再对照原文修订。旧版判断仍可回查。',\n stats:[['15 人','潜在用户访谈'],['30 余人','原型试用'],['2 人','表达继续使用意愿']],\n limit:'访谈与试用人群可能重合，继续使用意愿也无法代替真实留存。下一轮让同一批人交叉使用原流程和工具，比较相同难度材料的复核用时、漏检数和次周主动复用人数。如果时间没有缩短或漏检增加，就先收窄到高频公式。',\n figure:['报告值','23.50%','复算值','25.60%','+2.10 pp','P3  /  营收增长'],\n rules:{'同比增速':'(a ÷ b − 1) × 100','毛利率':'(a − b) ÷ a × 100','净利率':'a ÷ b × 100','收入占比':'a ÷ b × 100','每股收益':'a ÷ b','市盈率':'a ÷ b','市值':'a × b','隐含市值':'a × b','分部合计':'各项求和','平均PE':'各项均值'}\n}\nfunction compute(cols,ref,raw){\n const [src,key,rule,shown,input]=cols\n const item={title:src+' · '+key,ref,raw,detail:rule+' · 报告值 '+shown}\n const hold=msg=>({...item,state:'待核',value:msg,fix:raw})\n if(!Object.hasOwn(deep.rules,rule))return hold('请改用支持的规则名称')\n const pct=['同比增速','毛利率','净利率','收入占比'].includes(rule)\n const terms=input.split('|').map(x=>x.trim())\n const num=/^[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)$/\n if(!num.test(shown.replace(/%$/,''))||pct!==shown.endsWith('%'))return hold(pct?'报告值需带 %':'请填写数值，不带单位')\n const aggregate=['分部合计','平均PE'].includes(rule)\n if(terms.length\u003c2||(!aggregate&&terms.length!==2)||terms.some(x=>!num.test(x)))return hold('请补全数值并检查输入项数')\n const values=terms.map(Number), [a,b]=values, report=Number(shown.replace('%',''))\n if([report,...values].some(x=>!Number.isFinite(x)||Math.abs(x)>1e12))return hold('请先统一并缩小计量单位')\n const mul=['市值','隐含市值'].includes(rule)\n if(!aggregate&&!mul&&(rule==='毛利率'?a:b)\u003c=0)return hold('分母非正，请核对口径')\n const sum=values.reduce((x,y)=>x+y,0)\n const actual=aggregate?(rule==='平均PE'?sum/values.length:sum):mul?a*b:rule==='毛利率'?(a-b)/a*100:rule==='同比增速'?(a/b-1)*100:a/b*(pct?100:1)\n if(!Number.isFinite(actual)||Math.abs(actual)>1e12)return hold('计算超出范围')\n const round=x=>Math.sign(x)*Math.round((Math.abs(x)+Number.EPSILON*Math.abs(x))*100)\n const delta=(round(actual)-round(report))/100\n const result=(round(actual)/100).toFixed(2)+(pct?'%':'')\n const formula=aggregate?'('+terms.join(' + ')+')'+(rule==='平均PE'?' ÷ '+values.length:''):deep.rules[rule].replace('a',terms[0]).replace('b',terms[1])\n return {...item,state:delta?'差异':'一致',value:result+(delta?'  ·  '+(delta>0?'+':'')+delta.toFixed(2)+(pct?' 个百分点':''):''),detail:item.detail+' ｜ '+formula+' = '+result,fix:raw}\n}\nfunction review(turns){\n const rows=new Map(), quotes=new Map()\n let claim='',origin='',unknown=0\n for(const [i,turn] of turns.entries()){\n  for(const [j,line] of turn.split('\\n').entries()){\n   const raw=line.trim(),ref='第 '+(i+1)+' 轮 · L'+(j+1)\n   if(!raw||/^来源[,，\\t]项目[,，\\t]规则/.test(raw))continue\n   if(/^引文[:：].+/.test(raw)){claim=raw.slice(3).trim();origin=ref;continue}\n   if(/^来源[:：].+[|｜].+/.test(raw)){\n    const [src,...parts]=raw.slice(3).split(/[|｜]/)\n    if(src.trim()&&parts.join('|').trim()){quotes.set(src.trim(),{ref,raw,body:parts.join('|')});continue}\n   }\n   const cols=raw.replaceAll('％','%').split(raw.includes('\\t')?'\\t':/[,，]/).map(x=>x.trim())\n   if(cols.length!==5||!cols[0]||!cols[1]){\n    rows.set(ref,{title:'未识别行',raw,ref,state:'待核',value:'请按五列格式整理，或标明引文与来源',detail:deep.how,fix:raw});unknown++;continue\n   }\n   rows.set(JSON.stringify(cols.slice(0,2)),compute(cols,ref,raw))\n  }\n }\n const items=Array.from(rows.values())\n if(claim&&quotes.size){\n  for(const [src,q] of quotes){\n   const hit=q.body.includes(claim)\n   items.push({title:src,ref:q.ref,raw:q.raw,detail:origin+' 引文「'+claim+'」 · 请检查上下文和否定词',state:hit?'命中':'待核',value:hit?'摘录含此字串':'未找到完全相同的表述',fix:q.raw})\n  }\n }else if(claim||quotes.size)items.push({title:'引文核对',ref:origin||quotes.values().next().value.ref,raw:claim||quotes.values().next().value.raw,state:'待核',value:claim?'请追加来源摘录':'请补充引文',detail:deep.how,fix:claim?'来源：页码｜':'引文：'})\n if(!items.length)throw Error('请在表头下面添加数据行')\n const n=s=>items.filter(x=>x.state===s).length\n return {items,headline:items.length+' 项核对，'+n('差异')+' 项差异，'+n('待核')+' 项待核',\n next:unknown?'有行无法识别，请返回该轮编辑后重算。':n('待核')||n('差异')?'展开标记项查看依据。核实原始材料后，可补交同名行，或直接修改该轮输入。':'已完成比对。请人工核对单位、期间和原文语境后导出。'}\n}\n\n\nconst apps = {deepverify:[deep,review]}\nfunction run(data){\n const {project,task,turns}=data||{}\n if(!Object.hasOwn(apps,project)||typeof task!=='string'||!/^[\\w-]{1,64}$/.test(task))throw Error('项目或任务标识无效')\n if(!Array.isArray(turns)||!turns.length||turns.length>20||turns.some(x=>typeof x!=='string'||!x.trim()))throw Error('每次任务请提交 1 至 20 轮非空文本')\n const all=turns.join('\\n')\n if(all.length>20000||all.split('\\n').length>200||all.split('\\n').some(x=>x.length>2000))throw Error('任务上限为 2 万字符、200 行，单行最多 2000 字符')\n return {task,project,revision:turns.length,...apps[project][1](turns)}\n}\nfunction api(path,method,body){\n if(path==='/api/health')return [200,{version:1,projects:Object.keys(apps)}]\n if(path==='/api/capabilities')return [200,Object.values(apps).map(([a])=>a)]\n if(path!=='/api/review')return [404,{error:'接口不存在'}]\n if(method!=='POST')return [405,{error:'请用 POST 提交任务'}]\n if(body.length>100000)return [413,{error:'请求体过大'}]\n try{return [200,run(JSON.parse(body))]}catch(e){return [422,{error:e instanceof SyntaxError?'JSON 格式无效':e.message}]}\n}\n\nconst $=id=>document.getElementById(id)\nconst el=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n}\nconst btn=(label,fn,cls)=>{const b=el('button',label,cls);b.onclick=fn;return b}\nconst cfg=apps[project][0],draft=$('draft')\nlet historyLog=[],view=-1,editing=-1,busy=null,task=crypto.randomUUID(),fileSeq=0\nconst modal=document.querySelector('dialog')\nfunction ask(title,body,buttons){\n $('dt').textContent=title;$('desc').textContent=body\n $('actions').replaceChildren(...buttons.map(([t,fn,c])=>btn(t,()=>{modal.close();fn()},c)),btn('返回',()=>modal.close()))\n modal.showModal()\n}\nconst note=t=>$('status').textContent=t\nfunction draw(){\n const [a,b,c,d,e,f]=cfg.figure\n $('figure').innerHTML='\u003csvg viewBox=\"0 0 390 270\" role=\"img\" aria-label=\"示例 '+f+'\">\u003cdefs>\u003cpattern id=\"grid\" width=\"13\" height=\"13\" patternUnits=\"userSpaceOnUse\">\u003ccircle cx=\"2\" cy=\"2\" r=\".9\" fill=\"currentColor\" opacity=\".17\"/>\u003c/pattern>\u003c/defs>\u003crect width=\"390\" height=\"270\" fill=\"url(#grid)\"/>\u003ccircle cx=\"201\" cy=\"137\" r=\"119\" fill=\"var(--soft)\" opacity=\".7\"/>\u003cg transform=\"rotate(-6 188 130)\">\u003crect x=\"55\" y=\"32\" width=\"201\" height=\"190\" rx=\"10\" stroke=\"currentColor\" fill=\"white\"/>\u003cpath d=\"M74 59h14m-7 -7v14M74 81h161M74 163h161M74 182h110M74 197h86\" stroke=\"currentColor\" opacity=\".42\"/>\u003ctext x=\"101\" y=\"64\" font-size=\"12\" fill=\"currentColor\">'+f+'\u003c/text>\u003ctext x=\"74\" y=\"107\" font-size=\"13\">'+a+'\u003c/text>\u003ctext x=\"74\" y=\"144\" font-size=\"31\" font-weight=\"600\">'+b+'\u003c/text>\u003c/g>\u003cpath d=\"M178 132 Q217 132 217 162\" fill=\"none\" stroke=\"currentColor\" stroke-dasharray=\"3 3\"/>\u003crect x=\"195\" y=\"115\" width=\"166\" height=\"119\" rx=\"13\" fill=\"currentColor\"/>\u003cg fill=\"white\">\u003ctext x=\"212\" y=\"140\" font-size=\"13\">'+c+'\u003c/text>\u003ctext x=\"212\" y=\"177\" font-size=\"32\" font-weight=\"600\">'+d+'\u003c/text>\u003ctext x=\"212\" y=\"214\" font-size=\"15\">'+e+'\u003c/text>\u003cpath d=\"M331 138l4 4 9-10\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/>\u003c/g>\u003ctext x=\"304\" y=\"58\" fill=\"currentColor\" font-size=\"12\">示例\u003c/text>\u003c/svg>'\n cfg.stats.forEach(([n,t])=>{const v=el('div',t);v.prepend(el('strong',n));$('stats').append(v)})\n Object.entries(cfg.rules).forEach(([k,v])=>$('rules').append(el('b',k),el('span',v)))\n $('example').textContent=cfg.samples[0][1]\n cfg.samples.forEach(([t,v])=>$('samples').append(btn(t+' ↗',()=>fill(v))))\n}\nfunction fill(s){\n if(busy)return\n const put=()=>{draft.value=s;draft.oninput();draft.focus();note('')}\n if(draft.value.trim()&&draft.value!==s)ask('替换当前输入？','尚未提交的文本将被替换。',[['替换',put,'primary']]);else put()\n}\ndraft.oninput=()=>{$('clear').hidden=!draft.value;draft.style.height='auto';draft.style.height=Math.min(330,draft.scrollHeight+3)+'px'}\nfunction mode(){\n $('reset').hidden=editing\u003c0\n $('label').textContent=editing>=0?'修订第 '+(editing+1)+' 轮的原始输入':historyLog.length?'继续补充 · 基于最新版本 V'+historyLog.length:'提交材料'\n $('send').textContent=busy?'停止':editing>=0?'重算 ↑':(historyLog.length?cfg.later:cfg.submit)+' ↑'\n for(const k of ['attach','reset','clear','local','help'])$(k).disabled=!!busy\n draft.disabled=!!busy\n}\nfunction render(){\n const exists=historyLog.length>0\n $('hero').hidden=$('samples').hidden=exists\n $('session').hidden=!exists\n mode()\n $('output').replaceChildren();$('versions').replaceChildren()\n if(!exists)return\n $('ref').textContent='#'+task.slice(0,6)\n historyLog.forEach((h,i)=>$('versions').append(btn('V'+(i+1),()=>{view=i;render()},i===view?'active':'')))\n const h=historyLog[view],out=$('output')\n out.append(el('small',h.where+' · '+(view===historyLog.length-1?'当前版本':'历史版本 · 新补充将接在最新版后')))\n h.turns.forEach((t,i)=>{\n  const block=el('details');block.append(el('summary','第 '+(i+1)+' 轮　'+t.slice(0,45)+(t.length>45?'…':'')),el('pre',t))\n  if(view===historyLog.length-1)block.append(btn('修订这轮输入',()=>{if(busy)return;const go=()=>{editing=i;draft.value='';fill(t);mode()};if(draft.value)ask('开始修订？','将替换尚未提交的输入。',[['继续',go]]);else go()}))\n  out.append(block)\n })\n out.append(el('h2',h.result.headline))\n for(const row of h.result.items){\n  const block=el('details'),title=el('summary','','entry')\n  title.append(el('span',row.state,'tag'+(['待核','差异','冲突'].includes(row.state)?' warn':'')),el('b',row.title),el('span',row.value,'value'))\n  block.append(title,el('p',row.detail))\n  if(row.raw)block.append(el('blockquote',row.ref+'\\n'+row.raw))\n  if(row.fix&&view===historyLog.length-1)block.append(btn('补充到输入框',()=>{if(editing>=0)note('请先完成或取消修订');else fill(row.fix)}))\n  out.append(block)\n }\n out.append(el('p',h.result.next,'next'))\n draft.placeholder='追加材料，或展开上方条目查看原文并修订…'\n}\nfunction stop(){\n if(busy){busy.abort();busy=null;mode();note('已停止，本轮未保存。')}\n}\nasync function send(){\n if(busy){stop();return}\n if(historyLog.length>=40){note(\"已到 40 个版本上限，请先导出并结束任务。\");return}\n if(!draft.value.trim()){note('请先输入材料，或选择一条示例。');draft.focus();return}\n const turns=[...(historyLog.at(-1)?.turns||[])]\n if(editing>=0)turns[editing]=draft.value;else turns.push(draft.value)\n const payload={project,task,turns}\n const controller=busy=new AbortController()\n mode();note('正在核对材料…')\n const timer=setTimeout(()=>controller.abort(),12000)\n try{\n  const local=$('local').checked\n  let result\n  if(local)result=run(payload)\n  else{\n   const r=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal})\n   result=await r.json()\n   if(!r.ok)throw Error(result.error||'接口暂不可用')\n   if(result.task!==task||result.project!==project||result.revision!==turns.length||!Array.isArray(result.items))throw Error('响应与当前任务不一致，请重试')\n  }\n  if(busy!==controller)return\n  historyLog.push({version:historyLog.length+1,turns,result,where:local?'本机计算':'接口计算'})\n  view=historyLog.length-1;editing=-1;draft.value='';draft.oninput();note('');render()\n  $('session').scrollIntoView()\n }catch(e){if(busy===controller)note(controller.signal.aborted?'请求超时，输入已保留。可重试或改用本机处理。':e instanceof TypeError||e instanceof SyntaxError?'服务不可用。请重试或勾选本机处理。':e.message)}\n finally{clearTimeout(timer);if(controller===busy){busy=null;mode()}}\n}\nfunction download(csv=false){\n const h=historyLog[view]\n if(!h)return\n const quote=x=>{let v=String(x??'');if(/^\\s*[=+@-]/.test(v))v=\"'\"+v;return '\"'+v.replaceAll('\"','\"\"')+'\"'}\n const data=csv?'\\uFEFF'+[['项目','状态','结果','说明','位置','材料'],...h.result.items.map(x=>[x.title,x.state,x.value,x.detail,x.ref,x.raw])].map(line=>line.map(quote).join(',')).join('\\r\\n'):JSON.stringify({task,project,history:historyLog},null,2)\n const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:csv?'text/csv':'application/json'}));a.download=project+'-'+task.slice(0,6)+(csv?'-v'+(view+1)+'.csv':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)\n}\nfunction end(){\n stop();fileSeq++;task=crypto.randomUUID();historyLog=[];editing=view=-1;draft.value='';draft.placeholder=cfg.prompt;draft.oninput();$('local').checked=true;$('ref').textContent='';render();note('已清空本次任务。');window.scrollTo(0,0)\n}\n$('send').onclick=send\n$('clear').onclick=()=>{draft.value='';draft.oninput();note('')}\n$('reset').onclick=()=>{editing=-1;$('clear').click();mode()}\n$('leave').onclick=()=>{stop();ask('结束并清空任务？','当前页面的所有版本和未提交内容将被清除。导出仅包含已提交的材料。',[['导出全部并退出',()=>{download();end()},'primary'],['直接清空',end]])}\n$('export').onclick=()=>ask('导出核对记录','文件包含原文，请妥善保管。',[['当前版本 CSV',()=>download(true)],['全部版本 JSON',()=>download()]])\n$('local').onchange=()=>note($('local').checked?'仅在本机计算。':'提交后会将所有轮次的原文发往本站接口。请先脱敏。')\n$('help').onclick=()=>ask('输入格式',cfg.how,[['查看全部规则',()=>$('guide').scrollIntoView()]])\n$('attach').onclick=()=>$('file').click()\n$('file').onchange=async e=>{\n const file=e.target.files[0];e.target.value=''\n if(!file)return\n if(file.size>80000||!/\\.(txt|csv|tsv|md)$/i.test(file.name))return note('请选择不超过 80 KB 的纯文本文件。')\n const seq=++fileSeq\n try{const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())\n if(seq===fileSeq){if(text.length>20000||!text.trim())note('文件为空或超过 2 万字符。');else fill(text)}}\n catch{note('请将文件另存为 UTF-8 文本。')}\n}\ndraft.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();send()}}\nwindow.onbeforeunload=e=>{if(historyLog.length||draft.value.trim()){e.preventDefault();e.returnValue=true}}\ndraw();mode()\n\u003c/script>\u003c/html>\n"</script></body></html>

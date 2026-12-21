@@ -12,13 +12,16 @@ export async function service(path,body,env,request){
   try{validateQuery(input.kind,input.q)}catch(e){return json({error:'无效查询或检索词过长'},422)}
   try{
    const ctl=new AbortController()
-   const clock=setTimeout(()=>ctl.abort(),11500)
+   const clock=setTimeout(()=>ctl.abort(),14000)
    let matches
    try{
-    matches=await lookup(input.kind,input.q,(url,opts)=>fetch(url,{...opts,headers:{...opts.headers,'User-Agent':'DeepVerify/5.1 (https://github.com/goodmore/deepverify)'}}),ctl.signal)
+    matches=await lookup(input.kind,input.q,(url,opts)=>fetch(url,{...opts,headers:{...opts.headers,'User-Agent':'DeepVerify/5.2 (https://github.com/goodmore/deepverify)'}}),ctl.signal)
    }finally{clearTimeout(clock)}
    return json({matches,kind:input.kind})
-  }catch(e){return json({error:['AbortError','TimeoutError'].includes(e.name)?'检索超时':'来源暂不可用，无法确定命中数'},502)}
+  }catch(e){
+   const timeout=['AbortError','TimeoutError'].includes(e.name)
+   return json({error:timeout?'检索超时':e?.name==='LookupError'?e.message:'来源暂不可用，无法确定命中数',kind:input.kind},502)
+  }
  }
  if(path==='/api/embed'){
   if(!env?.DV_EMBED_URL||!env?.DV_EMBED_MODEL)return json({error:'此部署尚未配置嵌入模型'},503)

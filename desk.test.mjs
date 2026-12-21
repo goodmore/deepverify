@@ -73,6 +73,13 @@ test('search adapters limit output to safe public links',async()=>{
  assert.equal((await lookup('wiki','中文',fake({query:{search:[{title:'词',pageid:5}]}})))[0].url,'https://zh.wikipedia.org/?curid=5')
  assert.equal((await lookup('news','Webb',fake({articles:Array(9).fill({url:'https://example.org/a'})}))).length,5)
 })
+test('free sources: rate limit text, network mapping and language fallback',async()=>{
+ await assert.rejects(lookup('news','Webb',async()=>new Response('Please limit requests to one every 5 seconds',{status:200})),/限流/)
+ await assert.rejects(lookup('wiki','Webb',async()=>{throw new TypeError('fetch failed')}),/无法连接/)
+ const seen=[]
+ const rows=await lookup('wiki','中文',async uri=>{seen.push(uri);return Response.json(uri.includes('zh.wikipedia')?{query:{search:[]}}:{query:{search:[{title:'T',pageid:9}]}})})
+ assert.equal(seen.length,2);assert.equal(rows.length,1);assert.match(rows[0].url,/en\.wikipedia\.org/)
+})
 test('signature binds the exact snapshot',async()=>{
  const snapshot=await seal({versions:[mine]})
  assert.ok(await checkSeal(snapshot))

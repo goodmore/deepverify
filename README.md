@@ -16,7 +16,7 @@
 <p align="center">
   <img alt="Node ≥ 22" src="https://img.shields.io/badge/node-%E2%89%A522-2f6f5e?style=flat-square">
   <img alt="0 dependencies" src="https://img.shields.io/badge/dependencies-0-2f6f5e?style=flat-square">
-  <img alt="32 tests passed" src="https://img.shields.io/badge/tests-32%20passed-2f6f5e?style=flat-square">
+  <img alt="33 tests passed" src="https://img.shields.io/badge/tests-33%20passed-2f6f5e?style=flat-square">
   <a href="LICENSE"><img alt="License: MITNC-1.0 (No Claude)" src="https://img.shields.io/badge/license-MITNC--1.0%20(NO%20CLAUDE)-8b1e1e?style=flat-square"></a>
 </p>
 
@@ -155,7 +155,7 @@ flowchart LR
 
 ### 查询边界
 
-- 确认查询后，接口可向 Internet Archive、Wikipedia、Crossref 或 GDELT 提交选定的检索词或公开地址。上游不可达与未命中分开记录。首次确认可选浏览器直查或本站转查。公开部署中 Crossref 和 Wikipedia 直查已各取回 5 条测试索引，本站转查曾返回 502，**建议优先使用直查**。若两者都失败，可通过原站检索入口补录。浏览器直查受跨域权限、服务端策略与网络环境限制。Wayback 返回最近可用快照，不能证明首次上传。
+- 确认查询后，会向 Internet Archive、Wikipedia、Crossref 或 GDELT 提交选定的检索词或公开地址——四个免费公开接口，无需密钥。默认先走浏览器直查（不经过本站）；被跨站策略或网络阻止时自动改由本站转查，两条通道都有超时上限（约 6.5–9 秒），都失败时页面会分别列出两条通道的原因。上游不可达与未命中分开记录；GDELT 限流（每 IP 每 5 秒一次）会明确提示重试。Wikipedia 在中文查询无结果时自动回退到英文站点。Wayback 返回最近可用快照，不能证明首次上传。若两条通道都失败，可通过原站检索入口补录。
 - 另有 11 个站点的外部搜索入口。点击会把检索词与站点限制提交给 Bing。公开索引需要人工打开和摘录。没有登录抓取、私域访问或全网覆盖。
 - 默认本机核验。启用服务端后会发送本轮 A、B、全部附加来源及选择状态。嵌入计算还需单独启用，向配置的模型发送 A 和 B 加已选摘录。**不要提交私密数据**；原始正文和导出文件可能包含敏感链接。
 - 单次任务最多 40 版，材料与摘录共 2 万字符。任务结束清空内存和查询，手动保存的浏览器记录需在历史页另行删除。研报模块独立管理轮次和退出。
@@ -168,7 +168,7 @@ flowchart LR
 ```sh
 git clone https://github.com/goodmore/deepverify.git
 cd deepverify
-npm test        # 32 项测试全部通过
+npm test        # 33 项测试全部通过
 npm start       # 构建并启动
 # 打开 http://127.0.0.1:3000/
 ```
@@ -269,7 +269,7 @@ deepverify/
 ├── workspace-v5.css         工作台样式（含信息流与图谱动效）
 ├── build.mjs                构建 index.html 与 dist/
 ├── server.mjs               Node 服务
-├── test.mjs / desk.test.mjs 测试（32 项）
+├── test.mjs / desk.test.mjs 测试（33 项）
 ├── skills/deepverify-motion/SKILL.md  动效规范
 ├── assets/                  flow.gif · graph.gif 动效预览
 └── LICENSE                  MITNC-1.0（MIT + NO CLAUDE）

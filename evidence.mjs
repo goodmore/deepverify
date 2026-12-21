@@ -119,20 +119,54 @@ export function validateQuery(kind,q){
  if(kind==='archive'&&!safeLink(q))throw Error('请填写有效的公开 URL')
  if(kind!=='archive'&&q.length>160)throw Error('检索词最多 160 字')
 }
+class LookupError extends Error{constructor(message,code='UPSTREAM'){super(message);this.name='LookupError';this.code=code}}
+function lookupSignal(signal,ms){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),ms)
+ if(timer.unref)timer.unref()
+ const relay=()=>ctl.abort()
+ if(signal){if(signal.aborted)relay();else signal.addEventListener('abort',relay,{once:true})}
+ return{signal:ctl.signal,release(){clearTimeout(timer);signal?.removeEventListener('abort',relay)}}
+}
+// 四个免费公开接口：Wikipedia、Crossref、Internet Archive、GDELT。逐个尝试语言与多通道，错误分类后再抛出。
 export async function lookup(kind,q,transport=fetch,signal){
  validateQuery(kind,q)
  const v=encodeURIComponent(kind==='archive'?safeLink(q):q.trim())
- const uri={archive:'https://archive.org/wayback/available?url='+v,papers:'https://api.crossref.org/works?rows=5&query.bibliographic='+v,wiki:'https://'+(/[\u3400-\u9fff]/.test(q)?'zh':'en')+'.wikipedia.org/w/api.php?action=query&list=search&srlimit=5&format=json&origin=*&srsearch='+v,news:'https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=5&query='+v}[kind]
- const res=await transport(uri,{signal,redirect:'error',headers:{Accept:'application/json'}})
- if(!res.ok)throw Error('检索服务返回 '+res.status)
- const data=await res.json()
- let records=[]
- if(kind==='archive'){
-  if(!data.archived_snapshots)throw Error('存档服务响应异常')
-  const m=data.archived_snapshots.closest
-  if(m?.available&&m.status=='200'&&/^https?:\/\/web\.archive\.org\//.test(m.url))records.push(['Wayback · '+m.timestamp+' UTC',m.url.replace(/^http:/,'https:'),'最近可用快照，非首次发布时间'])
- }else if(kind==='papers')records=data.message.items.map(i=>[i.title?.[0],i.URL,i.publisher])
- else if(kind==='wiki')records=data.query.search.map(i=>[i.title,uri.split('/w/')[0]+'/?curid='+i.pageid,'百科条目'])
- else records=data.articles.map(i=>[i.title,i.url,i.seendate])
- return records.slice(0,5).map(([name,url,description])=>({name:String(name||'未命名').slice(0,220),url:safeLink(url),description:String(description||'').slice(0,100)})).filter(x=>x.url)
+ const langs=/[\u3400-\u9fff]/.test(q)?['zh','en']:['en','zh']
+ const urls=kind==='archive'?['https://archive.org/wayback/available?url='+v]
+  :kind==='papers'?['https://api.crossref.org/works?rows=5&select=title,URL,publisher&query.bibliographic='+v]
+  :kind==='wiki'?langs.map(l=>'https://'+l+'.wikipedia.org/w/api.php?action=query&list=search&srlimit=5&format=json&origin=*&srsearch='+v)
+  :['https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=5&query='+v]
+ let last=null
+ for(let i=0;i<urls.length;i++){
+  const uri=urls[i],host=new URL(uri).host,one=lookupSignal(signal,urls.length>1?6500:9000)
+  try{
+   const res=await transport(uri,{signal:one.signal,redirect:'error',headers:{Accept:'application/json'}})
+   if(!res.ok)throw new LookupError(kind==='news'&&res.status===429?'GDELT 限流，请 5 秒后再试':'检索服务返回 '+res.status,'HTTP')
+   const text=await res.text()
+   let data
+   try{data=JSON.parse(text)}catch{
+    // GDELT 在限流时会用 200 返回一段纯文本说明
+    if(/limit requests|one every 5 seconds|too many requests/i.test(text))throw new LookupError('GDELT 限流，请 5 秒后再试','RATE')
+    throw new LookupError('检索服务返回了无法解析的响应','FORMAT')
+   }
+   let records=[]
+   if(kind==='archive'){
+    if(!data?.archived_snapshots)throw new LookupError('存档服务响应异常','FORMAT')
+    const m=data.archived_snapshots.closest
+    if(m?.available&&m.status=='200'&&/^https?:\/\/web\.archive\.org\//.test(m.url))records.push(['Wayback · '+m.timestamp+' UTC',m.url.replace(/^http:/,'https:'),'最近可用快照，非首次发布时间'])
+   }else if(kind==='papers')records=(data?.message?.items||[]).map(i=>[i.title?.[0],i.URL,i.publisher])
+   else if(kind==='wiki')records=(data?.query?.search||[]).map(i=>[i.title,uri.split('/w/')[0]+'/?curid='+i.pageid,'百科条目'])
+   else records=(data?.articles||[]).map(i=>[i.title,i.url,i.seendate])
+   const out=records.slice(0,5).map(([name,url,description])=>({name:String(name||'未命名').slice(0,220),url:safeLink(url),description:String(description||'').slice(0,100)})).filter(x=>x.url)
+   if(out.length||i===urls.length-1)return out
+  }catch(e){
+   if(signal?.aborted)throw e
+   const unreachable=e?.name==='AbortError'||e?.name==='TimeoutError'||e?.name==='TypeError'
+   if(e?.name==='AbortError'||e?.name==='TimeoutError')last=new LookupError('检索超时，可重试或改用另一通道','TIMEOUT')
+   else if(e?.name==='TypeError')last=new LookupError('无法连接 '+host+'（网络或跨站策略阻止）','NETWORK')
+   else last=e instanceof LookupError?e:new LookupError('来源暂不可用，无法确定命中数','UPSTREAM')
+   if(unreachable||i===urls.length-1)throw last
+  }finally{one.release()}
+ }
+ throw last||new LookupError('来源暂不可用，无法确定命中数')
 }

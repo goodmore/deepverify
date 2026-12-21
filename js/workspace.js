@@ -190,7 +190,7 @@ function endQuery(){if(lookupBusy)lookupBusy.abort();lookupBusy=null}
 function showSearch(){
  const arch=activeScope==='archive'
  const defaultTerm=arch?(parseText(a.value+'\n'+b.value).links[0]||''):''
- panel.innerHTML='<div class="sheet"><h2>搜索公开来源</h2><p>确认后只发送下方查询词或网址。推荐浏览器直查。检索结果需打开原文并补录后才参与核验。</p><div class="row" id="engines"></div><form id="queryForm" class="row"><input required id="query" aria-label="检索词或公开网址" maxlength="'+(arch?500:160)+'" placeholder="'+(arch?'输入公开网页 URL':'输入关键词、标题或专名')+'"><button class="primary" '+(lookupBusy?'disabled':'')+'>联网检索</button></form><div id="hits" aria-live="polite"></div></div><div class="sheet"><h3>站内公开线索</h3><p>填写关键词后，选择站点打开外部搜索。平台未授权的内容请自行提供有权使用的原文。</p><div id="webLinks" class="row"></div></div><div class="sheet"><h3>补录证据</h3><p>可直接追加到 B，或填写原址后单独保存为一条可排除的来源。日期按页面标记填写。</p><div class="row"><input id="srcUrl" aria-label="来源网址" maxlength="500" placeholder="https://…"><select id="dateKind" aria-label="时间类型"><option>时间不明</option><option>页面发布</option><option>上传</option><option>网页快照</option></select><input type="date" id="srcDate" aria-label="记录日期"></div><textarea id="excerpt" rows="4" placeholder="填写原文摘录" aria-label="补录证据"></textarea><div class="row"><button id="attach" class="primary">添加独立来源</button><button id="append">仅追加正文到 B</button></div></div>'
+ panel.innerHTML='<div class="sheet"><h2>搜索公开来源</h2><p>免费公开接口：Wikipedia、Crossref、Internet Archive、GDELT，无需密钥。确认后只发送下方查询词或网址；先试浏览器直查，被跨站策略或网络阻止时自动改由本站转查。索引需打开原文并补录后才参与核验。</p><div class="row" id="engines"></div><form id="queryForm" class="row"><input required id="query" aria-label="检索词或公开网址" maxlength="'+(arch?500:160)+'" placeholder="'+(arch?'输入公开网页 URL':'输入关键词、标题或专名')+'"><button class="primary" '+(lookupBusy?'disabled':'')+'>联网检索</button></form><div id="hits" aria-live="polite"></div></div><div class="sheet"><h3>站内公开线索</h3><p>填写关键词后，选择站点打开外部搜索。平台未授权的内容请自行提供有权使用的原文。</p><div id="webLinks" class="row"></div></div><div class="sheet"><h3>补录证据</h3><p>可直接追加到 B，或填写原址后单独保存为一条可排除的来源。日期按页面标记填写。</p><div class="row"><input id="srcUrl" aria-label="来源网址" maxlength="500" placeholder="https://…"><select id="dateKind" aria-label="时间类型"><option>时间不明</option><option>页面发布</option><option>上传</option><option>网页快照</option></select><input type="date" id="srcDate" aria-label="记录日期"></div><textarea id="excerpt" rows="4" placeholder="填写原文摘录" aria-label="补录证据"></textarea><div class="row"><button id="attach" class="primary">添加独立来源</button><button id="append">仅追加正文到 B</button></div></div>'
  const address=$('srcUrl'),kind=$('dateKind'),date=$('srcDate')
  address.value=sourceDraft.url;kind.value=sourceDraft.kind;date.value=sourceDraft.date;date.disabled=kind.value==='时间不明'
  address.oninput=()=>sourceDraft.url=address.value
@@ -217,7 +217,7 @@ function showSearch(){
  const q=arch?safeLink(raw):raw
  if(!q)return notify('请检查输入')
  const vendor={archive:'Internet Archive',wiki:'Wikipedia',papers:'Crossref',news:'GDELT'}[activeScope]
- dialog('确认外发范围','向 '+vendor+'（'+providerHost[activeScope]+'）提交以下内容。请先移除私人信息和敏感参数。\n\n'+q+'\n\n浏览器直查会向来源暴露网络地址。本站转查会将查询发送到本服务，再由服务请求来源。两种方式均受网络和来源策略限制。',[['本站转查',()=>doLookup(q)],['浏览器直查',()=>doLookup(q,true),'primary']])
+ dialog('确认外发范围','向 '+vendor+'（'+providerHost[activeScope]+'）提交以下内容。请先移除私人信息和敏感参数。\n\n'+q+'\n\n将先尝试浏览器直查，不经过本站；若被跨站策略或网络阻止，自动改由本站转查。浏览器直查会向来源暴露网络地址。',[['开始检索',()=>doLookup(q),'primary']])
  }
  renderHits()
 }
@@ -226,22 +226,49 @@ function appendEvidence(text){
  if(b.value.length+text.length+a.value.length>19999)return notify('材料过长，请先缩短摘录。')
  if(page==='search')excerptDraft='';b.value=(b.value+'\n'+text.trim()).trim();showB(true);invalidate();go('dashboard');notify('已追加至 B，请重新解析或核验。')
 }
-async function doLookup(q,direct=false){
+async function doLookup(q,mode){
  if(lookupBusy)return
  const ctl=lookupBusy=new AbortController(),kind=activeScope;searchText=q;hits=[];showSearch()
- const log={kind,q,time:new Date().toISOString(),via:direct?'浏览器直查':'本站接口',status:'请求中'}
+ const steps=mode==='direct'?['direct']:mode==='proxy'?['proxy']:['direct','proxy']
+ const log={kind,q,time:new Date().toISOString(),via:'',status:'请求中',errors:[]}
+ const repaint=()=>{if(page==='search'){const v=$('hits');if(v){v.replaceChildren();renderHits()}}}
  try{
-  const matches=direct?await lookup(kind,q,(url,opts)=>fetch(url,{...opts,credentials:'omit',referrerPolicy:'no-referrer'}),AbortSignal.any([ctl.signal,AbortSignal.timeout(12000)])):(await post('lookup',{q,kind},ctl.signal)).matches
+  let matches=null
+  for(const step of steps){
+   if(ctl.signal.aborted)break
+   log.via=step==='direct'?'浏览器直查':'本站转查'
+   ctl.note=step==='direct'?'正在浏览器直查…':(log.errors.length?'浏览器直查未通，正在由本站转查…':'正在由本站转查…')
+   repaint()
+   try{
+    matches=step==='direct'
+     ?await lookup(kind,q,(url,opts)=>fetch(url,{...opts,credentials:'omit',referrerPolicy:'no-referrer'}),AbortSignal.any([ctl.signal,AbortSignal.timeout(9000)]))
+     :(await post('lookup',{q,kind},ctl.signal)).matches
+    if(Array.isArray(matches))break
+    matches=null;log.errors.push({step,msg:'返回结构无效'})
+   }catch(e){
+    if(ctl.signal.aborted)throw e
+    matches=null;log.errors.push({step,msg:e?.name==='AbortError'||e?.name==='TimeoutError'?'检索超时，9 秒内没有响应':e?.message||'请求失败'})
+   }
+  }
   if(ctl.signal.aborted)return
-  hits=matches;log.status=matches.length?'取得 '+matches.length+' 条索引':'未命中';log.results=hits
- }catch(e){log.status=ctl.signal.aborted?'已取消':'请求失败，命中数未知'}
+  if(Array.isArray(matches)){
+   hits=matches
+   log.status=matches.length?'取得 '+matches.length+' 条索引':'未命中'
+   if(log.errors.length)log.via+='（另一通道未通）'
+   log.results=hits
+  }else{
+   log.status='请求失败'
+   log.via=steps.map(step=>step==='direct'?'浏览器直查':'本站转查').join(' → ')+' 均失败'
+   log.error=log.errors.map(o=>(o.step==='direct'?'浏览器直查：':'本站转查：')+o.msg).join('　')
+  }
+ }catch(e){log.status=ctl.signal.aborted?'已取消':'请求失败，命中数未知';log.error=e?.message||''}
  finally{
   if(lookupBusy===ctl){lookupBusy=null;lookupLog.push(log);lookupLog=lookupLog.slice(-20);if(page==='search')showSearch()}
  }
 }
 function renderHits(){
  const v=$('hits')
- if(lookupBusy){v.textContent='正在检索… ';v.append(button('取消请求',()=>lookupBusy?.abort()));return}
+ if(lookupBusy){v.textContent=(lookupBusy.note||'正在检索…')+' ';v.append(button('取消请求',()=>lookupBusy?.abort()));return}
  const log=lookupLog.at(-1)
  if(log&&log.kind===activeScope&&log.q===$('query').value){
   v.append(el('p',log.via+' · '+log.status))
@@ -249,11 +276,11 @@ function renderHits(){
    const term=encodeURIComponent(log.q)
    const links={papers:'https://search.crossref.org/?q='+term,wiki:'https://'+(/[\u3400-\u9fff]/.test(log.q)?'zh':'en')+'.wikipedia.org/wiki/Special:Search?search='+term,news:'https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=html&query='+term,archive:'https://web.archive.org/web/*/'+log.q}
    const box=el('div','','row')
-   if(log.via==='浏览器直查')box.append(button('改用本站转查',()=>dialog('由本站转发查询？','本站将向 '+providerHost[log.kind]+' 请求下方公开内容。\n\n'+log.q,[['确认转查',()=>doLookup(log.q),'primary']])))
-   if(log.via==='本站接口')box.append(button('改用浏览器直查',()=>dialog('由浏览器直接查询？','浏览器将向 '+providerHost[log.kind]+' 对应的检索服务提交下方内容。服务可能获得你的网络地址，跨站限制也可能阻止读取。\n\n'+log.q,[['确认直查',()=>doLookup(log.q,true),'primary']])))
+   box.append(button('重试检索',()=>doLookup(log.q)))
    const link=el('a','打开原站检索 ↗','link')
    link.href=links[log.kind];link.target='_blank';link.rel='noopener noreferrer';box.append(link);v.append(box)
-   v.append(el('small','可从原站复制原文到下方补录。打开原站会传递上一次查询内容。'))
+   if(log.error)v.append(el('small',log.error))
+   v.append(el('small','两个通道都不可用时，可直接打开原站检索并复制原文到下方补录。打开原站会传递上一次查询内容。'))
   }
  }
  for(const hit of hits){

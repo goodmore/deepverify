@@ -61,10 +61,18 @@ function update(){
  $('privacy').textContent=local?'本机处理 · 不上传正文':'已选择服务端 · 将发送 A、B 及全部来源'
  $('replay').disabled=!trace.length||!!busy||reduced()
 }
+function hideGuide(){
+ $('sourceGuide').hidden=true;$('sourceGuide').replaceChildren()
+}
+function guide(text,label='检索来源'){
+ const v=$('sourceGuide');v.hidden=false
+ v.replaceChildren(el('span',text),button(label,()=>go('search')))
+}
 function invalidate(material=true){
+ clearSim();hideGuide()
  stopReplay();current=null;dirty=true;result.replaceChildren()
  if(material){draftMeta=null;trace=[];selected=[true,true,true];clearSim();$('deskNotice').textContent='';$('traceInfo').textContent='选择任一节点查看处理内容。'}
- else trace=trace.slice(0,3)
+ else trace=trace.slice(0,2)
  paint(trace.length-1);if(trace.length)showTrace(trace.length-1)
  update()
 }
@@ -97,12 +105,15 @@ function setBusy(c){
  for(const v of [a,b,...document.querySelectorAll('.desk-compose button,.sampleBox button,#attached input,#modes button,#run,#newTask,[data-evidence],[data-extra]')])v.disabled=!!c
  $('stop').hidden=!c;update();recentView()
 }
-function cancel(){if(busy){busy.abort();paint(trace.length,'halt');$('traceInfo').textContent='已中断，先前完成的节点仍可查看。';setBusy(null);$('deskNotice').textContent='已中断。材料与之前的报告版本已保留。'}if(replaying)stopReplay()}
+function cancel(){if(busy){busy.abort();clearSim();paint(trace.length,'halt');$('traceInfo').textContent='已中断，先前完成的节点仍可查看。';setBusy(null);$('deskNotice').textContent='已中断。材料与之前的报告版本已保留。'}if(replaying)stopReplay()}
 function delay(signal,ms){return new Promise((ok,fail)=>{const id=setTimeout(ok,ms);signal.addEventListener('abort',()=>{clearTimeout(id);fail(Error('已取消'))},{once:true})})}
 async function stage(i,work,signal){
  signal.throwIfAborted()
  paint(i,'working')
- const [info]=await Promise.all([work(),delay(signal,reduced()?0:530)])
+ const info=await work()
+ signal.throwIfAborted()
+ // Yield for the final frame of local steps. Network steps remain active until they settle.
+ if(!reduced()&&i!==3)await delay(signal,180)
  signal.throwIfAborted()
  trace[i]=info;showTrace(i);paint(i)
 }
@@ -118,17 +129,19 @@ function metaSummary(meta){
 }
 async function runCheck(full){
  if(busy)return
+ if(lookupBusy){guide('来源还在检索中，等待返回后再选取原文。','查看检索');return}
  if(!a.value.trim()){a.focus();$('deskNotice').textContent='请先提供材料 A，或使用预置案例。';return}
  if(full&&mode==='核对'&&!b.value.trim()&&!evidence.some(o=>o.include)){showB(true);b.focus();$('deskNotice').textContent='核对需要对照材料 B。';return}
  if(versions.length>=40&&full)return notify('已达 40 个版本，请先导出再新建任务。')
- stopReplay();pathLimit=full?6:3
+ clearSim();hideGuide();stopReplay();pathLimit=full?6:3
+ current=null;result.replaceChildren()
  if(page==='dashboard'&&($('chain').getBoundingClientRect().bottom>innerHeight-24||$('chain').getBoundingClientRect().top<68))$('chain').scrollIntoView({block:'center',behavior:reduced()?'instant':'smooth'})
  const ctl=new AbortController(),s=ctl.signal
  const input={a:a.value.trim(),b:b.value.trim(),mode,include:[...selected],evidence:structuredClone(evidence)}
  const captured=Date.now()
  setBusy(ctl);trace=[];clearSim();$('deskNotice').textContent=''
  try{
-  let parsed,resp,vector=null,joined,extra
+  let parsed,resp,vector=null,joined,extra,pending=null,parts
   await stage(0,async()=>{
    extra=collect(input);joined=[input.b,...extra.refs.map(o=>o.text)].filter(Boolean).join('\n')
    if(input.a.length+input.b.length+extra.total>20000)throw Error('两份材料合计不得超过 2 万字符')
@@ -136,34 +149,36 @@ async function runCheck(full){
   },s)
   await stage(1,async()=>{parsed={A:parseText(input.a),B:parseText(joined)};return metaSummary(parsed)},s)
   await stage(2,async()=>{
+   parts=alignmentInputs(input,lookupLog)
    const urls=new Set([...parsed.A.links,...parsed.B.links,...extra.refs.map(o=>o.url)])
-   if(full&&semantic&&!local&&joined)vector=await post('embed',{texts:[input.a,joined]},s)
+   if(full&&semantic&&!local&&joined&&parts.left.length&&parts.right.length)vector=await post('embed',{texts:[input.a,joined]},s)
    return (!evidence.length&&input.a===demo[0]&&input.b===demo[1]?selected.filter(Boolean).length+' 份机构公告 · 预置材料':urls.size+' 个唯一链接 · '+(joined?'已关联对照文本':'尚无对照材料'))+'。'+(vector?'已完成语义向量计算。':'未自动请求外站。')
   },s)
   draftMeta=parsed;$('deskNotice').textContent=metaSummary(parsed)
   if(!full){current=null;result.replaceChildren();$('traceInfo').textContent=trace[2]+' 请选择核验目标。';return}
-  await stage(3,async()=>{
-   // 相似度分析：A 的句子 × 对照片段，二元片段 Jaccard，作为图谱连接的权重
-   const demoCase=!evidence.length&&input.a===demo[0]&&input.b===demo[1]
-   const left=parsed.A.chunks.slice(0,4).map((t,i)=>({tag:'A'+(i+1),text:t}))
-   const right=parsed.B.chunks.slice(0,6).map((t,i)=>({tag:'B'+(i+1),text:t}))
-   if(demoCase)sources.forEach((o,i)=>{if(input.include?.[i])right.push({tag:'S'+(i+1),name:o[0],text:o[3]})})
-   right.length=Math.min(right.length,6)
-   const edges=[];let checked=0
-   for(let i=0;i<left.length;i++)for(let j=0;j<right.length;j++){
-    const pair=similarity(left[i].text,right[j].text,2);if(!pair)continue
-    checked++
-    if(pair.similarity>=.08)edges.push({i,j,sim:pair.similarity,containment:pair.containment})
+  if(!parts.left.length||!parts.right.length){
+   const missing=!parts.left.length?'材料 A 只有地址或缺少可分析的原文。':'没有选中的对照原文。可以检索来源，或添加对照材料 B。'
+   if(!parts.left.length||(!input.b&&!input.evidence.length&&!(mode==='追溯'&&parsed.A.links.length))){
+    pathLimit=3;paint(2)
+    $('signal').textContent='等待补充原文'
+    $('traceInfo').textContent=missing
+    $('deskNotice').textContent=missing
+    guide(missing)
+    return
    }
-   edges.sort((a,b)=>b.sim-a.sim);const top=edges.slice(0,9)
-   for(const e of top)e.shared=sharedPhrases(left[e.i].text,right[e.j].text,2)
-   const compare=joined
-   const pair5=compare.trim()?similarity(input.a,compare,5):null
-   setSimData({left,right,edges:top,threshold:.08,hits:edges.length,checked,pair:pair5})
-   if(!left.length||!right.length)return '只有单侧材料：没有可对照的片段，未计算跨材料相似度。'
-   if(!edges.length)return '对照 '+checked+' 对片段，没有达到 0.08 的二元片段。五字片段相似度 '+pct(pair5?.similarity)+'。'
-   return '对照 '+checked+' 对片段，'+edges.length+' 对达到 0.08，最强 '+top[0].sim.toFixed(2)+'（'+left[top[0].i].tag+' ↔ '+right[top[0].j].tag+'），共同片段 '+(top[0].shared.slice(0,3).join(' / ')||'—')+'。'
-  },s)
+   trace[3]='没有双侧正文，已跳过相似度计算。'
+   showTrace(3)
+  }else{
+   await stage(3,async()=>{
+    const data=await alignPieces(parts,s,matchProgress,()=>delay(s,reduced()?0:65))
+    const top=data.edges
+    for(const e of top)e.shared=sharedPhrases(data.left[e.i].text,data.right[e.j].text,2)
+    if(!top.length)return data.checked?'比对 '+data.checked+' 对片段，均未达到 0.08。':'片段过短，无法比较。'
+    pending={...data,pair:similarity(input.a,joined,5)}
+    return '比对 '+data.checked+' 对片段，'+data.hits+' 对达到 0.08。等待本轮核验完成。'
+   },s)
+   $('compareProgress').hidden=true
+  }
   await stage(4,async()=>{
    resp=local?inspect(input):await post('inspect',input,s)
    if(!Array.isArray(resp.rows)||resp.mode!==input.mode)throw Error('返回与当前操作不一致')
@@ -171,14 +186,25 @@ async function runCheck(full){
   },s)
   let record
   await stage(5,async()=>{
-   record={caseId:runKey,version:(versions.at(-1)?.version||0)+1,captured:new Date(captured).toISOString(),input,result:resp,vector,processing:local?'本机规则':'服务端',scope:structuredClone(lookupLog),method:'DV-5.4',digest:await digestText(JSON.stringify(input))}
+   record={caseId:runKey,version:(versions.at(-1)?.version||0)+1,captured:new Date(captured).toISOString(),input,result:resp,vector,processing:local?'本机规则':'服务端',scope:structuredClone(lookupLog),method:'DV-5.5',digest:await digestText(JSON.stringify(input))}
    return '已生成 V'+record.version+' · 原文与证据可回查，等待人工复核。'
   },s)
+  s.throwIfAborted()
+  if(busy!==ctl)return
+  if(pending){
+   trace[3]='比对 '+pending.checked+' 对片段，'+pending.hits+' 对达到 0.08。点此节点查看本轮匹配。'
+   setSimData(pending)
+  }else{
+   guide(trace[3]+' 本轮没有可显示的连线。','补充来源')
+  }
   current=record;current.sim=structuredClone(simState);current.trace=[...trace];versions.push(record);dirty=false;renderRows(result,current)
-  if(page==='dashboard'){if($('chain').getBoundingClientRect().bottom>0)result.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'})}
+  if(page==='dashboard'){
+   const focus=simOpen?$('simChoice'):simState?$('simChoice'):$('sourceGuide')
+   if($('chain').getBoundingClientRect().bottom>0)focus.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'})
+  }
   else route()
  }catch(e){
-  if(!s.aborted){paint(trace.length,'failed');$('traceInfo').textContent=e.message+'。已保留材料，可重试。';$('deskNotice').textContent=e.message+'。可修改输入后重试。';notify(e.message)}
+  if(!s.aborted){clearSim();paint(trace.length,'failed');$('traceInfo').textContent=e.message+'。已保留材料，可重试。';$('deskNotice').textContent=e.message+'。可修改输入后重试。';notify(e.message)}
  }finally{if(busy===ctl)setBusy(null)}
 }
 function evidenceHTML(rec){
@@ -207,9 +233,9 @@ function renderRows(target,rec){
 }
 function bindEvidence(container){container.querySelectorAll('[data-extra]').forEach(v=>v.onchange=()=>retrySource(+v.dataset.extra,v.checked));container.querySelectorAll('[data-evidence]').forEach(v=>v.onchange=()=>selectSource(+v.dataset.evidence,v.checked))}
 function loadCase(o){
- cancel();runKey=o.caseId;current=o;mode=o.input.mode;selected=[...o.input.include];trace=[...o.trace];if(trace.length===5)trace.splice(3,0,'旧版本记录：未保存相似度分析。');dirty=false
+ cancel();endQuery();hideGuide();runKey=o.caseId;current=o;mode=o.input.mode;selected=[...o.input.include];trace=[...o.trace];if(trace.length===5)trace.splice(3,0,'旧版本记录：未保存相似度分析。');dirty=false
  evidence=structuredClone(o.input.evidence||[]);listSources();a.value=o.input.a;b.value=o.input.b;showB(!!b.value);draftMeta=o.result
- pathLimit=6;clearSim();if(o.sim)setSimData(o.sim);paint(5);showTrace(5);update();renderRows(result,o);$('deskNotice').textContent=metaSummary(draftMeta)
+ pathLimit=6;clearSim();if(o.sim)setSimData(o.sim,true);paint(5);showTrace(5);update();renderRows(result,o);$('deskNotice').textContent=metaSummary(draftMeta)
 }
 function startOver(){
  cancel();endQuery();evidence=[];listSources();sourceDraft={url:'',date:'',kind:'时间不明'};excerptDraft='';lookupLog=[];searchText='';hits=[];runKey=crypto.randomUUID();versions=[];a.value=b.value='';mode='查验';showB(false);local=true;semantic=false;invalidate();recentView();dirty=false;go('dashboard');a.focus()
@@ -237,18 +263,34 @@ const providerHost={archive:'archive.org',papers:'api.crossref.org',news:'api.gd
 const engines={wiki:'百科条目',archive:'网页快照',papers:'学术论文',news:'新闻报道'}
 const platforms=['x.com','facebook.com','instagram.com','t.me','douyin.com','xiaohongshu.com','weibo.com','mp.weixin.qq.com','taobao.com','sohu.com','thepaper.cn']
 function endQuery(){if(lookupBusy)lookupBusy.abort();lookupBusy=null}
+function searchPulse(host,stage,description){
+ const tracker=el('div','','lookupTrack')
+ const labels=['发送查询','返回索引','选择来源','补录原文']
+ for(const [i,label] of labels.entries()){
+  const node=el('span',label,i<stage?'past':i===stage?'active':'')
+  if(i===stage)node.setAttribute('aria-current','step')
+  tracker.append(node)
+ }
+ host.append(tracker,el('div',description,'lookupState'))
+}
+function waitForSearch(){
+ const v=$('sourceGuide')
+ v.hidden=false
+ v.replaceChildren(el('span',lookupBusy.note||'正在检索来源…','isSearching'),button('查看检索',()=>go('search')))
+}
+
 function showSearch(){
  const arch=activeScope==='archive'
  const defaultTerm=arch?(parseText(a.value+'\n'+b.value).links[0]||''):''
  panel.innerHTML='<div class="sheet"><h2>搜索公开来源</h2><p>免费公开接口：Wikipedia、Crossref、Internet Archive、GDELT，无需密钥。确认后只发送下方查询词或网址；先试浏览器直查，被跨站策略或网络阻止时自动改由本站转查。索引需打开原文并补录后才参与核验。</p><div class="row" id="engines"></div><form id="queryForm" class="row"><input required id="query" aria-label="检索词或公开网址" maxlength="'+(arch?500:160)+'" placeholder="'+(arch?'输入公开网页 URL':'输入关键词、标题或专名')+'"><button class="primary" '+(lookupBusy?'disabled':'')+'>联网检索</button></form><div id="hits" aria-live="polite"></div></div><div class="sheet"><h3>站内公开线索</h3><p>填写关键词后，选择站点打开外部搜索。平台未授权的内容请自行提供有权使用的原文。</p><div id="webLinks" class="row"></div></div><div class="sheet"><h3>补录证据</h3><p>可直接追加到 B，或填写原址后单独保存为一条可排除的来源。日期按页面标记填写。</p><div class="row"><input id="srcUrl" aria-label="来源网址" maxlength="500" placeholder="https://…"><select id="dateKind" aria-label="时间类型"><option>时间不明</option><option>页面发布</option><option>上传</option><option>网页快照</option></select><input type="date" id="srcDate" aria-label="记录日期"></div><textarea id="excerpt" rows="4" placeholder="填写原文摘录" aria-label="补录证据"></textarea><div class="row"><button id="attach" class="primary">添加独立来源</button><button id="append">仅追加正文到 B</button></div></div>'
  const address=$('srcUrl'),kind=$('dateKind'),date=$('srcDate')
  address.value=sourceDraft.url;kind.value=sourceDraft.kind;date.value=sourceDraft.date;date.disabled=kind.value==='时间不明'
- address.oninput=()=>sourceDraft.url=address.value
+ address.oninput=()=>{sourceDraft.url=address.value;delete sourceDraft.lookupId}
  date.oninput=()=>sourceDraft.date=date.value
  kind.onchange=()=>{sourceDraft.kind=kind.value;date.disabled=kind.value==='时间不明';if(date.disabled)sourceDraft.date=date.value=''}
  $('attach').onclick=()=>{
-  if(busy)return notify('请先等待处理结束')
-  const o={url:safeLink(address.value),text:$('excerpt').value.trim(),date:date.value,kind:kind.value,include:true}
+  if(busy||lookupBusy)return notify('请先等待处理结束')
+  const o={lookupId:sourceDraft.lookupId,url:safeLink(address.value),text:$('excerpt').value.trim(),date:date.value,kind:kind.value,include:true}
   try{
    const {total}=collect({evidence:[...evidence,o]})
    if(total+a.value.length+b.value.length>20000)throw Error('材料和摘录合计不能超过 2 万字符')
@@ -272,15 +314,17 @@ function showSearch(){
  renderHits()
 }
 function appendEvidence(text){
- if(busy||!text.trim())return notify('请等待当前操作完成并填写材料。')
+ if(busy||lookupBusy||!text.trim())return notify('请等待当前操作完成并填写材料。')
  if(b.value.length+text.length+a.value.length>19999)return notify('材料过长，请先缩短摘录。')
  if(page==='search')excerptDraft='';b.value=(b.value+'\n'+text.trim()).trim();showB(true);invalidate();go('dashboard');notify('已追加至 B，请重新解析或核验。')
 }
 async function doLookup(q,mode){
  if(lookupBusy)return
+ if(busy)return notify('请先停止或完成当前核验。')
+ clearSim();stopReplay();hideGuide()
  const ctl=lookupBusy=new AbortController(),kind=activeScope;searchText=q;hits=[];showSearch()
  const steps=mode==='direct'?['direct']:mode==='proxy'?['proxy']:['direct','proxy']
- const log={kind,q,time:new Date().toISOString(),via:'',status:'请求中',errors:[]}
+ const log={id:crypto.randomUUID(),kind,q,time:new Date().toISOString(),via:'',status:'请求中',errors:[]}
  const repaint=()=>{if(page==='search'){const v=$('hits');if(v){v.replaceChildren();renderHits()}}}
  try{
   let matches=null
@@ -288,7 +332,7 @@ async function doLookup(q,mode){
    if(ctl.signal.aborted)break
    log.via=step==='direct'?'浏览器直查':'本站转查'
    ctl.note=step==='direct'?'正在浏览器直查…':(log.errors.length?'浏览器直查未通，正在由本站转查…':'正在由本站转查…')
-   repaint()
+   waitForSearch();repaint()
    try{
     matches=step==='direct'
      ?await lookup(kind,q,(url,opts)=>fetch(url,{...opts,credentials:'omit',referrerPolicy:'no-referrer'}),AbortSignal.any([ctl.signal,AbortSignal.timeout(9000)]))
@@ -300,7 +344,7 @@ async function doLookup(q,mode){
     matches=null;log.errors.push({step,msg:e?.name==='AbortError'||e?.name==='TimeoutError'?'检索超时，9 秒内没有响应':e?.message||'请求失败'})
    }
   }
-  if(ctl.signal.aborted)return
+  if(ctl.signal.aborted){log.status='已取消';return}
   if(Array.isArray(matches)){
    hits=matches
    log.status=matches.length?'取得 '+matches.length+' 条索引':'未命中'
@@ -313,15 +357,25 @@ async function doLookup(q,mode){
   }
  }catch(e){log.status=ctl.signal.aborted?'已取消':'请求失败，命中数未知';log.error=e?.message||''}
  finally{
-  if(lookupBusy===ctl){lookupBusy=null;lookupLog.push(log);lookupLog=lookupLog.slice(-20);if(page==='search')showSearch()}
+  if(lookupBusy===ctl){
+   lookupBusy=null;lookupLog.push(log);lookupLog=lookupLog.slice(-20)
+   if(hits.length)guide('已返回 '+hits.length+' 条索引。选用来源并补录原文后再核验。','选取来源')
+   else guide(log.status+'。未加入任何新证据。','返回检索')
+   if(page==='search')showSearch()
+  }
  }
 }
 function renderHits(){
  const v=$('hits')
- if(lookupBusy){v.textContent=(lookupBusy.note||'正在检索…')+' ';v.append(button('取消请求',()=>lookupBusy?.abort()));return}
+ if(lookupBusy){
+  searchPulse(v,0,lookupBusy.note||'正在检索…')
+  v.append(button('取消请求',()=>lookupBusy?.abort()))
+  return
+ }
  const log=lookupLog.at(-1)
  if(log&&log.kind===activeScope&&log.q===$('query').value){
-  v.append(el('p',log.via+' · '+log.status))
+  if(hits.length)searchPulse(v,sourceDraft.lookupId===log.id?3:2,log.via+' · '+log.status+'。索引不能代替原文。')
+  else v.append(el('p',log.via+' · '+log.status))
   if(log.status.includes('失败')){
    const term=encodeURIComponent(log.q)
    const links={papers:'https://search.crossref.org/?q='+term,wiki:'https://'+(/[\u3400-\u9fff]/.test(log.q)?'zh':'en')+'.wikipedia.org/wiki/Special:Search?search='+term,news:'https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=html&query='+term,archive:'https://web.archive.org/web/*/'+log.q}
@@ -336,7 +390,21 @@ function renderHits(){
  for(const hit of hits){
   const div=el('div','','source')
   div.innerHTML=out(hit.url,hit.name)+'<p>'+esc(hit.description)+'</p>'
-  div.append(button('选作补录来源',()=>{sourceDraft.url=$('srcUrl').value=hit.url;$('excerpt').focus()}))
+  const chosen=log?.id&&sourceDraft.lookupId===log.id&&sourceDraft.url===hit.url
+  const use=()=>{
+   sourceDraft.lookupId=log.id;sourceDraft.url=$('srcUrl').value=hit.url
+   excerptDraft=$('excerpt').value=''
+   sourceDraft.kind=$('dateKind').value='时间不明'
+   sourceDraft.date=$('srcDate').value='';$('srcDate').disabled=true
+   v.replaceChildren();renderHits()
+   $('excerpt').focus({preventScroll:true})
+   $('excerpt').scrollIntoView({block:'center',behavior:reduced()?'instant':'smooth'})
+  }
+  div.append(button(chosen?'已选中 · 补录原文':'选作补录来源',()=>{
+   if(chosen){$('excerpt').focus();return}
+   if(excerptDraft||sourceDraft.date)dialog('切换补录来源？','切换将清空尚未加入的摘录和日期。',[['切换来源',use]])
+   else use()
+  },chosen?'chosen':''))
   v.append(div)
  }
  
@@ -348,7 +416,7 @@ function graph(rec){
  const left=r.isDemo?['首幅图公开','整批资料发布']:(r.A.chunks.length?r.A.chunks:['待核链接']).slice(0,6)
  const right=r.isDemo?sources.map(x=>x[0]):r.refs.length?[...r.refs.map(o=>o.text),...(rec.input.b?[rec.input.b]:[])]:[...r.B.chunks,...r.urls].slice(0,8)
  const titles=!r.isDemo&&r.refs.length?[...r.refs.map(o=>o.name),...(rec.input.b?['对照材料 B']:[])]:right
- if(!r.isDemo)left.forEach((x,i)=>right.forEach((y,j)=>{const pair=similarity(x,y,2);if(pair&&pair.similarity>=.08)edges.push([i,j])}))
+ if(!r.isDemo)left.forEach((x,i)=>right.forEach((y,j)=>{if(safeLink(y))return;const pair=similarity(x,y,2);if(pair&&pair.similarity>=.08)edges.push([i,j])}))
  const height=62*Math.max(left.length,right.length,2)+20
  const ypos=(i,n)=>Math.round((height-20)*(i+.5)/n+10)
  let chart='<svg viewBox="0 0 840 '+height+'" aria-label="原句及候选材料关联图">'
@@ -469,7 +537,8 @@ function route(){
  panel.replaceChildren()
  if(page==='search')showSearch()
  if(page==='compare'||page==='report'){
-  if(!current){panel.innerHTML='<div class="sheet"><h2>先完成本轮核验</h2><p>在工作台补充材料并执行核验，或从历史记录打开已有版本。</p><a class="link" href="#dashboard">返回工作台</a>　<a href="#history">查看历史</a></div>'}
+  if(!current&&busy){panel.innerHTML='<div class="sheet"><h2>核验仍在进行</h2><a class="link" href="#dashboard">返回查看进度</a></div>'}
+  else if(!current){panel.innerHTML='<div class="sheet"><h2>先完成本轮核验</h2><p>在工作台补充材料并执行核验，或从历史记录打开已有版本。</p><a class="link" href="#dashboard">返回工作台</a>　<a href="#history">查看历史</a></div>'}
   else if(page==='compare')graph(current);else report(current)
  }
  if(page==='history')historyView()
@@ -484,7 +553,8 @@ function motionState(){
  $('motion').setAttribute('aria-pressed',String(!reduced()))
  $('motion').disabled=mm.matches;window.dispatchEvent(new Event('dv-motion'));update()
 }
-$('motion').onclick=()=>{document.documentElement.classList.toggle('quiet');stopReplay();motionState()}
+$('simToggle').onclick=()=>revealSim(!simOpen)
+$('motion').onclick=()=>{document.documentElement.classList.toggle('quiet');if(replaying)stopReplay();motionState()}
 mm.addEventListener('change',motionState)
 $('deskExample').onclick=()=>demoInput();$('numeric').onclick=()=>demoInput('numbers');$('dates').onclick=()=>demoInput('time');$('deskAdd').onclick=()=>{showB($('second').hidden);if(!$('second').hidden)b.focus()}
 $('deskLookup').onclick=()=>go('search')

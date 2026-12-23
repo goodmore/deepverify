@@ -285,3 +285,53 @@ body .layout .main{background:var(--paper);min-height:100vh}
 }
 @media(max-width:370px){#actionbar .private{flex-basis:100%;justify-content:flex-start}#miniSteps button{font-size:11px}}
 @media print{body,body .layout .main{background:white;margin:0}.layout .sidebar,.main .header,#board,#panel-dashboard .desk-heading{display:none!important}#panel-dashboard .sheet{border:none;box-shadow:none}}
+
+/* Display motion is downstream of the request and comparison state. */
+#simChoice,#sourceGuide,.dv-progress,.lookupState,#edgeList{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#simChoice,#sourceGuide{justify-content:space-between;scroll-margin-top:82px;font-size:13px}
+#simChoice{padding:11px 20px;border-top:1px solid #ffffff1e;background:#19433f;color:#dbf7f1}
+#panel-dashboard #simChoice button{border:1px solid #80c8b4;color:#e0fff3;background:transparent;padding:6px 12px;font-size:13px}
+#panel-dashboard #simChoice button:hover{color:#082b26;background:#bdf9df}
+#sourceGuide{margin:0 0 16px;padding:14px 17px;background:#edf8f3;border:1px solid #c3e1d8;border-radius:12px;color:#28594e}
+#sourceGuide>span{flex:1;min-width:155px}
+#panel-dashboard #sourceGuide button{background:#006b59;color:white;border:none}
+.dv-progress{padding:4px 20px 10px;font:12px system-ui;color:#ccffed}
+.dv-progress progress{flex:1;min-width:92px;height:6px;accent-color:#5be6b9}
+.lookupTrack{display:flex;margin:12px 0 8px;align-items:center;gap:0}
+.lookupTrack span{display:flex;align-items:center;gap:6px;color:#6c7f80;font-size:13px;flex:1;white-space:nowrap}
+.lookupTrack span:last-child{flex:none}
+.lookupTrack span:before,.isSearching:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#bfcfcf}
+.lookupTrack span:not(:last-child):after{content:"";height:2px;flex:1;background:#deebe6;margin:0 7px}
+.lookupTrack span.past:after,.lookupTrack span.past:before,.lookupTrack span.active:before,.isSearching:before{background:#058874}
+.lookupTrack span.active,.lookupTrack span.past{color:#006858;font-weight:600}
+.lookupTrack span.active:first-child:before,.isSearching:before{animation:searchWave 1.35s ease-out infinite}
+.isSearching:before{margin-right:9px}
+@keyframes searchWave{0%{box-shadow:0 0 0 0 #05887451}100%{box-shadow:0 0 0 7px #05887400}}
+.lookupState{font-size:13px;color:#30695e;margin:12px 0}
+#hits .source{animation:hitIn .24s ease-out both}
+@keyframes hitIn{from{transform:translateY(5px);opacity:.4}to{transform:none;opacity:1}}
+#kg .kg-edge{cursor:pointer;pointer-events:stroke}
+#kg .kg-node.inPair rect{fill:#e6f9f3;stroke:#007963;stroke-width:2}
+#kg .dim{opacity:.09!important;animation:none}
+#kg .kg-val,#kg .kg-pulse{pointer-events:none}
+#edgeList{gap:6px;padding:8px 0}
+#panel-dashboard #edgeList button{border-radius:6px;font:12px ui-monospace,monospace;min-height:33px;padding:6px 9px;background:white;color:#195750}
+#panel-dashboard #edgeList button[aria-pressed=true]{background:#006b59;color:#fff}
+#edgePeek{padding:12px 14px;background:#eff8f4;max-height:260px;overflow:auto;font-size:13px;border-radius:9px;overflow-wrap:anywhere}
+#edgePeek p{margin:7px 0 0;font-size:14px}
+#chain .kg-holder{position:relative}
+#simWrap{animation:hitIn .26s ease-out}
+#miniSteps button.working{box-shadow:inset 0 0 0 1px #7be6c6}
+#miniSteps button.working:before{animation:stepPulse .72s ease-in-out infinite alternate}
+@keyframes stepPulse{to{transform:scale(1.22);color:white}}
+@media(min-width:1011px) and (min-height:735px){#sideTools{position:sticky;top:76px}}
+@media(max-width:640px){
+ #simChoice,.dv-progress{padding-inline:13px}
+ #simChoice>span{flex:1}
+ #panel-dashboard #simChoice button{padding-inline:8px}
+ .lookupTrack span{font-size:11px;gap:3px}
+ .lookupTrack span:not(:last-child):after{margin-inline:3px}
+ #panel-dashboard #edgeList button{min-height:40px}
+ #panel-dashboard .kg-holder{overscroll-behavior-inline:contain}
+}
+

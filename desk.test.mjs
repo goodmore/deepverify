@@ -94,3 +94,43 @@ test('generated entrypoints contain the working desk and original review',async(
   new Function(html.match(/<script>([\s\S]+?)<\/script>/)[1])
  }
 })
+import {alignmentInputs,alignPieces,graphVisibility} from './js/sim.mjs'
+const scope=[{id:'hit',results:[{url:evidence[0].url}]}]
+const matched={...mine,evidence:[{...evidence[0],lookupId:'hit'}]}
+const comparePieces=(o,logs=[],controller=new AbortController(),tick=()=>{})=>alignPieces(alignmentInputs(o,logs),controller.signal,tick,()=>Promise.resolve())
+test('no graph for a claim, URL, index alone, excluded or disjoint material',async()=>{
+ for(const item of [{...mine,b:'',evidence:[]},{...mine,b:'https://example.org',evidence:[]},{...matched,evidence:[{...matched.evidence[0],include:false}]},{...matched,a:'完全无关的句子'}]){
+  const data=await comparePieces(item,scope)
+  assert.equal(graphVisibility(data,'complete',true),'hidden')
+ }
+})
+test('no graph while a match is pending or cancelled',async()=>{
+ const data=await comparePieces(matched,scope)
+ for(const state of ['waiting','lookup','running','cancelled','failed'])assert.equal(graphVisibility(data,state,true),'hidden')
+ assert.equal(graphVisibility(data,'complete'),'visible')
+})
+test('manual text and presets require explicit opening',async()=>{
+ for(const item of [basic,mine,{...mine,b:mine.a,evidence:[]}]){
+  const data=await comparePieces(item,scope)
+  assert.equal(graphVisibility(data,'complete'),'manual')
+  assert.equal(graphVisibility(data,'complete',true),'visible')
+ }
+})
+test('unrelated, failed, stale or mismatched search cannot unlock a graph',async()=>{
+ for(const logs of [[],[...scope,{id:'failed'}],[{id:'other',results:scope[0].results}],[{id:'hit',results:[{url:evidence[1].url}]}]]){
+  assert.equal(graphVisibility(await comparePieces(matched,logs),'complete'),'manual')
+ }
+})
+test('a matching local sentence cannot substitute for a search hit with no matching text',async()=>{
+ const o={...matched,b:mine.a,evidence:[{...matched.evidence[0],text:'完全不同的内容'}]}
+ assert.equal(graphVisibility(await comparePieces(o,scope),'complete'),'manual')
+})
+test('progress counts processed pairs and abort prevents finalization',async()=>{
+ const input={...matched,a:'今年增长 3%。今年增长 5%。'}
+ const ctl=new AbortController(), frames=[]
+ await assert.rejects(comparePieces(input,scope,ctl,p=>{frames.push(p);ctl.abort()}),{name:'AbortError'})
+ assert.deepEqual(frames,[{processed:1,total:2,matches:1}])
+ await comparePieces(input,scope,new AbortController(),p=>frames.push(p))
+ assert.equal(frames.at(-1).processed,2)
+})
+

@@ -11,7 +11,7 @@ for(const [id,[a]] of Object.entries(apps)){
 }
 
 const core=pure('evidence.mjs')
-const scripts=[core,pure('attest.mjs'),get('js/papers.js'),get('js/path.js'),get('js/reading.js'),get('js/workspace.js'),get('js/flow-grid.js')].join(';\n')
+const scripts=[core,pure('js/sim.mjs'),pure('attest.mjs'),get('js/papers.js'),get('js/path.js'),get('js/reading.js'),get('js/workspace.js'),get('js/flow-grid.js')].join(';\n')
 const css=get('desk.css')+'\n'+get('workspace-v5.css')
 const finance=pages['/deepverify'].replace('<style>','<style>header,footer,#story,#hero{display:none!important}body{background:white}main{width:98%;max-width:100%}')
 const home=get('desk-shell.html').replace('/*DESKCSS*/',()=>css).replace('/*DESKJS*/',()=>scripts).replace('FINANCE_PAYLOAD',()=>JSON.stringify(finance).replaceAll('<','\\u003c'))

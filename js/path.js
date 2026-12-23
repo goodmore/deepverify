@@ -94,12 +94,11 @@ function paint(pos, status = 'done') {
   svg.querySelectorAll('g.stream').forEach((sg, k) => {
     sg.classList.toggle('on', status === 'working' && k === pos - 1 && k < pathLimit - 1)
   })
-  // 相似度图谱：完整核验走到第 4 步才展开，解析模式不出现
-  const wrap = $('simWrap')
-  if (simState && pathLimit > 3 && pos >= 3) {
-    wrap.hidden = false
-    if (status === 'working' && pos === 3 && !reduced()) renderSimGraph()
-  } else wrap.hidden = true
+  // The path renderer cannot publish a result. Only a completed run can.
+  if(replaying) {
+    $('simChoice').hidden=true
+    $('simWrap').hidden=true
+  }
   if(pos<0||status==='working'){
     document.querySelectorAll('#miniSteps .picked,#neural .picked').forEach(n=>n.classList.remove('picked'))
   }
@@ -113,7 +112,7 @@ function showTrace(i, replayAnim) {
   $('neural').querySelectorAll('[data-step]').forEach((g,j)=>g.classList.toggle('picked',i===j))
   $('miniSteps').querySelectorAll('button').forEach((g,j)=>g.classList.toggle('picked',i===j))
   $('traceInfo').textContent = stages[i] + '　' + (trace[i] || traceHints[i])
-  if (replayAnim && i === 3 && simState && !reduced()) renderSimGraph()
+  if (replayAnim && i===3 && !busy && !replaying && simState?.edges.length) revealSim(true)
 }
 
 function replay() {
@@ -135,6 +134,7 @@ function replay() {
 function stopReplay() {
   clearTimeout(replayTimer); replaying = false; paint(trace.length - 1)
   if (trace.length) showTrace(trace.length - 1)
+  if (simState && !busy && !lookupBusy) syncSim()
 }
 
 // ---- 相似度分析：二元片段共同的片段区间 ----
@@ -158,17 +158,56 @@ function sharedPhrases(x, y, n = 2) {
   return [...new Set(out)].sort((a, b) => b.length - a.length).slice(0, 4)
 }
 
-function setSimData(data) {
-  simState = data
-  if (!data) { clearSim(); return }
-  $('simWrap').hidden = false
-  renderSimGraph()
+let simOpen=false,simHistory=false,simOnline=false
+function setSimData(data,historyView=false) {
+  clearSim()
+  const state=graphVisibility(data,'complete')
+  if(state==='hidden')return
+  simState=data
+  simHistory=historyView
+  simOnline=state==='visible'
+  simOpen=simOnline&&!simHistory
+  syncSim()
 }
-
+function syncSim(){
+  if(!simState||replaying||lookupBusy)return
+  $('simChoice').hidden=false
+  $('simOrigin').textContent=(simHistory?'历史快照':simOnline?'已选检索摘录':simState.example?'预置案例 · 未联网':'自备材料 · 本地比对')+' · '+simState.hits+' 对匹配'
+  $('simToggle').textContent=simOpen?'收起图谱':simHistory?'查看已存图谱':simOnline?'查看匹配图谱':'查看本地比对'
+  $('simToggle').setAttribute('aria-expanded',String(simOpen))
+  $('simWrap').hidden=!simOpen
+  if(simOpen)renderSimGraph()
+  else $('kg').replaceChildren()
+}
+function revealSim(open){
+  if(busy||lookupBusy||replaying||!simState)return
+  simOpen=open
+  syncSim()
+}
 function clearSim() {
-  simState = null
-  $('simWrap').hidden = true
-  $('kg').replaceChildren()
+  simState=null;simOpen=false;simHistory=false;simOnline=false
+  for(const id of ['simChoice','simWrap','compareProgress','edgePeek'])$(id).hidden=true
+  for(const id of ['kg','edgeList','edgePeek','simMeta','simNote','simOrigin'])$(id).replaceChildren()
+  $('simToggle').setAttribute('aria-expanded','false')
+}
+function matchProgress({processed,total,matches}){
+  $('compareProgress').hidden=false
+  $('compareBar').max=total
+  $('compareBar').value=processed
+  $('compareCount').textContent='已比对 '+processed+' / '+total+' 对 · 匹配 '+matches+' 对'
+}
+function focusMatch(k) {
+  const d=simState,e=d?.edges[k]
+  if(!e)return
+  const l=d.left[e.i],r=d.right[e.j]
+  const host=$('kg')
+  host.querySelectorAll('.kg-node').forEach((v,i)=>v.classList.toggle('inPair',i===e.i||i===d.left.length+e.j))
+  host.querySelectorAll('.kg-edge').forEach((v,i)=>v.classList.toggle('dim',i!==k))
+  host.querySelectorAll('.kg-val').forEach((v,i)=>v.classList.toggle('dim',i!==k))
+  host.querySelectorAll('.kg-pulse').forEach(v=>v.classList.toggle('dim',Number(v.dataset.conn)!==k))
+  $('edgeList').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))
+  const peek=$('edgePeek');peek.hidden=false
+  peek.replaceChildren(el('b','共同片段 · '+(e.shared?.slice(0,4).join(' / ')||'未提取')),el('p',l.tag+'　'+l.text),el('p',r.tag+'　'+(r.name?r.name+' · ':'')+r.text))
 }
 
 function bezPoint(p0, p1, p2, p3, t) {
@@ -209,16 +248,28 @@ function renderSimGraph() {
   d.edges.forEach((e, k) => {
     const yL = yOf(e.i, nL), yR = yOf(e.j, nR)
     const p0 = [266, yL], p1 = [400, yL], p2 = [540, yR], p3 = [674, yR]
-    const strong = k < 3
+    const strong = e.sim >= .20
     const sw = (1 + Math.min(e.sim, .6) * 9).toFixed(2)
     const op = (.3 + Math.min(e.sim, .6) * .95).toFixed(2)
     const delay = (.3 + k * .07).toFixed(2)
     s += '<path class="kg-edge' + (strong ? ' strong' : ' weak') + '" id="kge' + k + '" pathLength="1" style="--d:' + delay + 's;stroke-width:' + sw + ';opacity:' + op + '" d="M266 ' + yL + ' C400 ' + yL + ' 540 ' + yR + ' 674 ' + yR + '"/>'
     const pt = bezPoint(p0, p1, p2, p3, [.38, .5, .62, .3, .68, .34, .66, .28, .72][k] ?? .5)
     s += '<text class="kg-val" x="' + pt[0].toFixed(1) + '" y="' + (pt[1] - 5).toFixed(1) + '" style="--d:' + (.55 + k * .07).toFixed(2) + 's">' + e.sim.toFixed(2) + '</text>'
-    if (strong) s += '<circle class="kg-pulse" r="3.2"><animateMotion dur="' + (2.2 + k * .45).toFixed(2) + 's" begin="-' + (k * .8).toFixed(2) + 's" repeatCount="indefinite"><mpath href="#kge' + k + '"/></animateMotion></circle>'
+    if (strong && k<3) s += '<circle data-conn="'+k+'" class="kg-pulse" r="3.2"><animateMotion dur="' + (2.2 + k * .45).toFixed(2) + 's" begin="-' + (k * .8).toFixed(2) + 's" repeatCount="indefinite"><mpath href="#kge' + k + '"/></animateMotion></circle>'
   })
   svg.innerHTML = s
+  $('edgePeek').hidden=true
+  $('edgeList').replaceChildren(...d.edges.map((e,k)=>{
+    const item=button(d.left[e.i].tag+' ↔ '+d.right[e.j].tag+' · '+e.sim.toFixed(2),()=>focusMatch(k))
+    item.setAttribute('aria-pressed','false')
+    const line=$('kge'+k)
+    line.onclick=()=>focusMatch(k)
+    return item
+  }))
+  svg.querySelectorAll('.kg-node').forEach((node,i)=>{
+    const k=d.edges.findIndex(e=>i<d.left.length?e.i===i:e.j===i-d.left.length)
+    if(k>=0){node.style.cursor='pointer';node.onclick=()=>focusMatch(k)}
+  })
 
   const meta = []
   meta.push('A 的 ' + nL + ' 句 × 对照 ' + nR + ' 段，' + d.hits + ' 对达到 ' + d.threshold)
@@ -227,7 +278,7 @@ function renderSimGraph() {
   const topEdge = d.edges[0]
   $('simNote').textContent = (nR === 0 || nL === 0
     ? '需要两侧材料才能计算跨材料相似度。'
-    : '连线越粗，二字片段的重叠程度越高。相似度低于 0.20 的连接用虚线表示。'
+    : '点选匹配对查看原文。连线越粗，二字片段重叠越多。相似度低于 0.20 的连接用虚线表示。'
       + (topEdge ? '最强连接 ' + d.left[topEdge.i].tag + ' ↔ ' + d.right[topEdge.j].tag + '，共同片段：' + (topEdge.shared.slice(0, 3).join(' / ') || '—') + '。' : '没有片段达到 0.08。')
       + '只说明字面重叠，不表示真假或首发概率。')
   svg.setAttribute('aria-label', '相似度图谱：' + (d.edges.length ? d.edges.slice(0, 3).map(e => d.left[e.i].tag + ' 与 ' + d.right[e.j].tag + ' 相似度 ' + e.sim.toFixed(2)).join('，') : '没有达到阈值的连接'))

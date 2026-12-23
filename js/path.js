@@ -35,7 +35,7 @@ function drawNetwork() {
       const begin = -((i * 0.23 + k * dur / 4) % dur).toFixed(2)
       packets += '<g class="carrier c' + i + '">' + carriers[i] +
         '<animateMotion dur="' + dur.toFixed(2) + 's" begin="' + begin + 's" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1"><mpath href="#flow' + i + '"/></animateMotion>' +
-        '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.74;0.9" dur="' + dur.toFixed(2) + 's" begin="' + begin + 's" repeatCount="indefinite"/></g>'
+        '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.74;1" dur="' + dur.toFixed(2) + 's" begin="' + begin + 's" repeatCount="indefinite"/></g>'
     }
     edges += '<g class="stream s' + i + '">' + packets + '</g>'
   }
@@ -53,7 +53,18 @@ function drawNetwork() {
       '</g>'
   }
 
-  svg.innerHTML = edges + nodes
+  let bands=''
+  for(let j=0;j<19;j++){
+    let path='M-10 '+(cy+Math.sin(j*.18)*22-11)
+    path+=' Q35 '+(cy+(j-9)*2)+' 78 '+cy
+    for(let i=0;i<5;i++){
+     const h=(j-9)*(i%2?-3:3.6)
+     path+=' C'+(xs[i]+50)+' '+(cy+h)+' '+(xs[i]+102)+' '+(cy-h*.66)+' '+xs[i+1]+' '+cy
+    }
+    bands+='<path d="'+path+' Q888 '+(cy+(j-9)*3)+' 950 '+(cy-(j-9)*1.3)+'"/>'
+  }
+  svg.innerHTML = '<g class="bands" fill="none" stroke="#51dbb2" stroke-width=".85" opacity=".38">'+bands+'</g>'+edges+nodes
+  $('miniSteps').replaceChildren(...stages.map((name,i)=>button(name,()=>showTrace(i,true))))
   for (const g of svg.querySelectorAll('g[data-step]')) {
     g.onclick = () => showTrace(+g.dataset.step, true)
     g.onkeydown = e => { if (['Enter', ' '].includes(e.key)) { e.preventDefault(); g.onclick() } }
@@ -66,6 +77,9 @@ function paint(pos, status = 'done') {
     let c = i === pos ? status : (i < pos ? 'done' : 'idle')
     if (i >= pathLimit) c = 'idle'
     g.setAttribute('class', c)
+    const step=$('miniSteps').children[i]
+    step.className=c
+    step.dataset.index=i+1
   })
   svg.querySelectorAll('path.edge.track').forEach((p, e) => p.classList.toggle('lit', e < pos && e < pathLimit - 1))
   svg.querySelectorAll('path.edge[id]').forEach(p => {
@@ -86,6 +100,9 @@ function paint(pos, status = 'done') {
     wrap.hidden = false
     if (status === 'working' && pos === 3 && !reduced()) renderSimGraph()
   } else wrap.hidden = true
+  if(pos<0||status==='working'){
+    document.querySelectorAll('#miniSteps .picked,#neural .picked').forEach(n=>n.classList.remove('picked'))
+  }
   if (status === 'working' && !replaying) {
     $('traceInfo').textContent = stages[pos] + '　' + stageHints[pos] + (pos + 1 < pathLimit ? '　→　下一步 · ' + stages[pos + 1] : '')
   }
@@ -93,6 +110,8 @@ function paint(pos, status = 'done') {
 }
 
 function showTrace(i, replayAnim) {
+  $('neural').querySelectorAll('[data-step]').forEach((g,j)=>g.classList.toggle('picked',i===j))
+  $('miniSteps').querySelectorAll('button').forEach((g,j)=>g.classList.toggle('picked',i===j))
   $('traceInfo').textContent = stages[i] + '　' + (trace[i] || traceHints[i])
   if (replayAnim && i === 3 && simState && !reduced()) renderSimGraph()
 }
@@ -208,7 +227,7 @@ function renderSimGraph() {
   const topEdge = d.edges[0]
   $('simNote').textContent = (nR === 0 || nL === 0
     ? '需要两侧材料才能计算跨材料相似度。'
-    : '线宽 = 二元片段 Jaccard（交集 ÷ 并集）；虚线 < 0.20 为弱连接。'
+    : '连线越粗，二字片段的重叠程度越高。相似度低于 0.20 的连接用虚线表示。'
       + (topEdge ? '最强连接 ' + d.left[topEdge.i].tag + ' ↔ ' + d.right[topEdge.j].tag + '，共同片段：' + (topEdge.shared.slice(0, 3).join(' / ') || '—') + '。' : '没有片段达到 0.08。')
       + '只说明字面重叠，不表示真假或首发概率。')
   svg.setAttribute('aria-label', '相似度图谱：' + (d.edges.length ? d.edges.slice(0, 3).map(e => d.left[e.i].tag + ' 与 ' + d.right[e.j].tag + ' 相似度 ' + e.sim.toFixed(2)).join('，') : '没有达到阈值的连接'))

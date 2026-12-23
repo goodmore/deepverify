@@ -259,12 +259,205 @@ body:has(#panel-dashboard){--brand:#111;--edge:#dededc;--deep:#121212;--dim:#626
 html.quiet #neural .stream,html.quiet #neural .spin,html.quiet .kg-pulse{display:none}
 @media (prefers-reduced-motion: reduce){#neural .stream,#neural .spin,.kg-pulse{display:none}#neural path.edge[id].flowing,#neural path.edge[id].next{animation:none}}
 @media (max-width:620px){#simWrap{padding:10px 12px}}
+
+/* 5.4 / Verification desk */
+body{--paper:#f5f7f8;--line:#e0e6e7;--green:#006b59;--ink:#192a2b;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",system-ui,sans-serif;background:var(--paper);font-size:15px;-webkit-font-smoothing:antialiased}
+body .layout .main{background:var(--paper);min-height:100vh}
+.layout .sidebar,.main .header{background:#fff;border-color:var(--line)}
+.layout .sidebar{padding:0;width:211px}
+.layout .main{margin-left:211px}
+.sidebar .sidebar-header,.main .header{height:64px}
+.sidebar .sidebar-header{display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--line)}
+.sidebar .sidebar-brand{display:flex;align-items:center;gap:7px;font:750 21px/1.2 system-ui;letter-spacing:-.85px;color:#112d2b}
+.layout .sidebar-nav{padding:23px 13px 0}
+.sidebar-nav .nav-section{margin:0 0 26px}
+.sidebar .nav-label{display:block;padding:0 13px 8px;color:#758484;font-size:12px;letter-spacing:.05em}
+.sidebar .nav-item{padding:0 13px;min-height:41px;gap:12px;margin:2px 0;border-radius:8px;color:#445357;font-size:14px;font-weight:500}
+.sidebar .nav-item.active,.sidebar .nav-item.active:hover{background:#e2f4ec;color:#006451;font-weight:650}
+.sidebar .nav-item.active svg{color:#006451}
+.sidebar .nav-item:hover{background:#f2f6f5}
+.sidebar .sidebar-footer{padding:15px 18px}
+.sidebar-footer .muted{font-size:12px}
+.main .header{padding:0 32px;font-size:13px}
+.main .header-actions{gap:14px}
+.main .header-actions a,.main .header-actions #deskFind,.main .header-actions #motion{font-size:13px;display:inline-flex;align-items:center;gap:7px;min-height:33px;line-height:1.4;color:#445357}
+.main .header-actions #deskFind{background:#f7f9f9;border-color:var(--line);border-radius:8px;min-width:164px;padding:0 9px}
+#deskFind kbd{margin-left:auto;border-radius:4px;font:12px/1.5 system-ui}
+.desk-path .slash{margin:0 10px;color:#97a5a5}
+#motion{border:0;padding:5px}
+#motion:before{content:"";width:8px;height:10px;border-inline:2px solid currentColor;box-sizing:border-box}
+#motion[aria-pressed=false]:before{border:5px solid transparent;border-left:8px solid currentColor;width:0}
+.main .content-area{max-width:1440px;padding:0 32px 52px}
+#panel-dashboard .desk-heading{min-height:89px;display:flex;justify-content:space-between;align-items:center;gap:8px;border:none;margin:0;padding:0}
+#panel-dashboard .desk-heading h1{font:700 27px/1.3 system-ui;letter-spacing:-.8px;color:#142b2b}
+.desk-heading canvas{opacity:.5;mask-image:linear-gradient(90deg,transparent 10%,black 50%,transparent 88%)}
+#panel-dashboard button{border-radius:8px;font-size:14px;border-color:#dae2e2;line-height:1.45;font-weight:500}
+#panel-dashboard button:enabled{transition:background-color .16s,border-color .16s,box-shadow .16s}
+#panel-dashboard button:enabled:hover{color:var(--green);background-color:#edf7f4}
+#panel-dashboard .primary,#panel-dashboard .chosen,#panel-dashboard .primary:enabled:hover{background:#006b59;color:white;border-color:#006b59}
+#panel-dashboard .primary:enabled:hover{background:#005444}
+#newTask,.desk-tools button,#run,.private,#modes button,.nextSearch,#deskRecent a,.shot>span{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#newTask{box-shadow:0 1px 2px #07231b08}
+.dv-icon{flex:none;vertical-align:middle}
+#board{display:grid;grid-template-columns:minmax(0,1fr) clamp(268px,23vw,330px);gap:22px;align-items:start}
+.desk-core,#sideTools{min-width:0}
+#panel-dashboard .desk-compose,#panel-dashboard .sheet,.sampleBox,#deskRecent,#chain{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 8px #0b322703,0 1px 2px #0b322705;margin-bottom:18px}
+#panel-dashboard .desk-compose{padding:0;overflow:hidden}
+#panel-dashboard .desk-compose:focus-within{border-color:#73ad9e;box-shadow:0 0 0 3px #077a570a}
+#panel-dashboard #modes{display:flex;gap:24px;padding:0 21px;margin:0;border-bottom:1px solid var(--line);background:#fdfefe}
+#panel-dashboard #modes button{border:none;border-bottom:2px solid transparent;border-radius:0;background:none;height:55px;color:#627173;padding:0 7px;gap:8px;box-shadow:none}
+#panel-dashboard #modes button[aria-pressed=true]{border-color:#008068;color:#006956}
+#panel-dashboard #modes b{font-size:15px;font-weight:600}
+#panel-dashboard .desk-line{display:flex;align-items:center;justify-content:space-between;margin:0;padding:17px 22px 0;line-height:1.45}
+#panel-dashboard .desk-line h2,#second label{display:block;font:600 14px/1.5 system-ui;letter-spacing:0}
+#tally{font:12px/1.6 ui-monospace,monospace;color:#738183}
+#tally.over{color:#a23921}
+#panel-dashboard .desk-compose #deskClaim{display:block;resize:vertical;box-sizing:border-box;width:calc(100% - 44px);border:none;padding:0;min-height:80px;margin:10px 22px 6px;outline:none;box-shadow:none;font:16px/1.65 system-ui;background:transparent;color:var(--ink)}
+#panel-dashboard textarea::placeholder{color:#829092}
+#second,#attached,#deskNotice:not(:empty){margin:0 22px 12px}
+#second #deskUrls{margin:7px 0 0;min-height:80px;display:block}
+#panel-dashboard .desk-tools{border:0;margin:0;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:0 20px 14px}
+#panel-dashboard .desk-tools button{margin:0;padding:5px 8px;min-height:32px;color:#42595a;font-size:13px;background:#f5f8f8;border:1px solid #e7eeee}
+#panel-dashboard .desk-tools button:hover{color:#006b59;border-color:#90c5b7}
+#panel-dashboard #deskAdd:after{display:none}
+#actionbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;border-top:1px solid var(--line);padding:14px 20px}
+.private{margin-right:auto;font-size:12px;color:#617574}
+#privacy{max-width:none}
+#panel-dashboard #deskRun{margin:0;background:transparent;color:#405453;border:0;font-size:13px;padding:7px 10px}
+#panel-dashboard #run{gap:11px;font-weight:600;padding:10px 18px;min-width:122px}
+#sideTools h2,#chain h2{display:flex;align-items:center;gap:8px;font:650 16px/1.4 system-ui}
+#sideTools h2 svg{color:#49736a}
+.sampleBox,#deskRecent{padding:19px 18px 10px}
+#panel-dashboard #deskExample{display:block;text-align:left;margin:17px 0 6px;isolation:isolate;position:relative;overflow:hidden;background:#0b1a30;color:#fff;border:0;padding:0;width:100%;border-radius:10px}
+.sky{position:absolute;width:100%;height:100%;inset:0;z-index:-1;transition:transform .5s}
+#deskExample:hover .sky{transform:scale(1.06)}
+.shot{display:block;padding:14px 14px 13px}
+.shot small{font-size:12px;color:#c1d6e8}
+.shot b{display:block;font-size:15px;line-height:1.48;letter-spacing:-.2px;margin:6px 0 12px;color:white}
+.shot>span{font-size:12px;font-weight:550;gap:6px;color:#fff}
+#panel-dashboard .caseLine{width:100%;display:flex;align-items:center;gap:11px;border:0;border-radius:0;padding:15px 0;text-align:left}
+#panel-dashboard .caseLine+.caseLine{border-top:1px solid #e9eded}
+.caseLine small{font-size:12px;color:#758383;margin-top:4px}
+.caseLine b{font-weight:600}
+.caseLine>.dv-icon,#deskRecent a svg{color:#879996;margin-left:auto}
+.tile{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;flex:none}
+.tile.green{background:#e1f4ed;color:#13866f}
+.tile.violet{background:#efedfc;color:#7865c0}
+#deskRecent{padding-bottom:18px}
+#deskRecent .row{justify-content:space-between}
+#deskRecent a{font-size:13px;gap:3px;color:#337569}
+#miniHistory p{font-size:13px;color:#768485;margin:16px 0 4px}
+#miniHistory .recentItem{display:flex;gap:7px;align-items:center;justify-content:space-between;width:100%;padding:8px 0;border:0;text-align:left}
+#miniHistory .recentItem b,#miniHistory small{font-size:12px;white-space:nowrap;color:#326b60}
+#miniHistory .recentItem span{flex:1;font-size:13px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#miniHistory{margin-top:8px}
+
+#chain{background:radial-gradient(ellipse at 40% 45%,#143f3e,transparent 72%),#0c2529;color:#effbf8;border:none;scroll-margin-top:80px}
+#chain .railhead{padding:14px 20px 6px}
+#chain .railhead h2 svg{color:#62e5be}
+#signal{color:#b2d7ce;font:500 12px system-ui}
+#chain #replay,#chain #stop{background:#ffffff09;border:1px solid #ffffff29;color:#f3fffa;padding:5px 9px;min-height:30px;font-size:12px}
+#chain #stop{background:#654432}
+#chain #replay:enabled:hover{background:#194b48}
+#chain .rail{background:radial-gradient(#90e9dc28 .7px,transparent .95px) center / 13px 13px;padding:0 7px 16px;overflow:hidden}
+#chain #neural{display:block;min-width:0;width:100%}
+#neural path.edge.track,#neural path.edge[id]{stroke:#4d9186}
+#neural path.edge[id].lit{stroke:#6ce5c1}
+#neural path.edge[id].flowing{stroke:#bdffe6}
+#neural path.edge[id].next{stroke:#77d6bc}
+#neural .stream.on .carrier{fill:#c6ffde}
+#neural g .ring{fill:#153836;stroke:#68aa9c;stroke-width:1.7}
+#neural g .num{font-size:19px;fill:#dcf7ed}
+#neural g .stage,#neural g.done .stage,#neural g.working .stage{font-size:18px;fill:#ecf8f7}
+#neural g .stage-sub{display:none}
+#neural g.done .ring{fill:#55dab0;stroke:#70e9c4}
+#neural g:is(.done,.working,:hover) .num{fill:#042927}
+#neural g:is(:hover,.working) .ring{fill:#ceffef;stroke:#72ffce}
+#neural g.working .spin,#neural g.picked .halo{stroke:#6effc9}
+#neural g.working .ring{filter:drop-shadow(0 0 9px #30d7ae)}
+#neural .bands{pointer-events:none}
+#traceInfo{background:#ffffff09;border-color:#ffffff17;color:#bfd7d3;font-size:13px;padding:13px 20px}
+#miniSteps{display:none}
+#simWrap{color:#27413e;background:white}
+.kg-holder{overflow:auto}
+#kg{min-width:660px}
+#kg .kg-node text,#kg .kg-val{font-size:15px}
+#simNote{font-size:13px}
+#result .sheet,.sheet{padding:20px 23px}
+.sheet .state.conflict{color:#b13333;background:#ffe9e6}
+.sheet .finding{padding:14px 0 2px}
+.sheet .finding summary{line-height:1.9}
+.sheet .finding p{font-size:15px;margin-bottom:6px}
+.sheet .finding small{color:#667e7b;font-size:13px}
+.nextSearch{margin-top:12px;font-size:14px}
+.versionNote{margin:14px 0;padding:12px 15px;font-size:14px;color:#325958;background:#edf7f4;border-left:3px solid #16856c}
+#panels .sheet{margin:0 auto 18px}
+#panels .sheet h2{font-size:18px}
+#panels .sheet h3{margin:2px 0 8px}
+#panels .sheet h3:not(:first-child){margin-top:18px}
+#panels article{max-width:950px;margin:auto}
+#panels .sheet:not(:has(.chart)) p{font-size:14px;max-width:80ch}
+#panels .sheet .row input,#panels .sheet textarea{font:15px/1.5 system-ui}
+#panels .sheet button{font-size:13px}
+#panels .source{padding-block:16px 6px}
+#panels .metrics>div{border-radius:9px;background:#edf6f3;color:#36615c}
+#panels .metrics b{color:#0f413a}
+#panels .noPrint{max-width:950px;margin:0 auto 16px}
+@media(max-width:1140px){
+ .main .content-area{padding-inline:20px}#board{gap:16px;grid-template-columns:minmax(0,1fr) 256px}
+ .sampleBox,#deskRecent{padding-inline:14px}
+ #panel-dashboard #modes{gap:14px}#neural g .stage,#neural g.done .stage,#neural g.working .stage{font-size:21px}
+ #actionbar{padding-inline:14px}#panel-dashboard #run{min-width:0;padding-inline:13px}
+ .shot{padding-inline:11px}.shot b{font-size:14px}
+}
+@media(max-width:1010px){#board{display:block}#sideTools{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}#neural g .stage,#neural g.done .stage,#neural g.working .stage{font-size:19px}}
+@media(max-width:800px){
+ .layout .main{margin:0}.main .header-actions #deskFind{min-width:0}.main .header{padding-inline:14px}
+ .sidebar .sidebar-header{padding-inline:12px}.sidebar #deskClose{padding:4px}
+ #panel-dashboard .desk-heading{min-height:72px}#panel-dashboard .desk-heading h1{font-size:23px}
+ .main .desk-path .slash{display:none}.main .content-area{padding-inline:16px}
+}
+@media(max-width:640px){
+ .main .header-actions #deskFind,.main .header-actions a{display:none}
+ .main .content-area{padding-inline:12px}
+ #sideTools{display:block}
+ #panel-dashboard .desk-heading h1{font-size:21px}
+ #panel-dashboard #modes{justify-content:space-around;gap:5px;padding-inline:10px}
+ #panel-dashboard #modes button{height:50px;gap:6px}
+ #panel-dashboard .desk-line{padding:13px 14px 0}
+ #panel-dashboard .desk-compose #deskClaim{margin:8px 14px;width:calc(100% - 28px)}
+ #panel-dashboard .desk-tools{padding:0 11px 12px;gap:6px}
+ #panel-dashboard .desk-tools button{padding:5px;gap:4px;font-size:12px}
+ #actionbar{gap:3px;padding:11px}
+ #actionbar .private{font-size:11px;gap:4px}
+ #panel-dashboard #deskRun{font-size:12px;padding-inline:6px}
+ #panel-dashboard #run{font-size:13px;padding:10px}
+ #panel-dashboard .sheet{padding:14px}
+ #chain .railhead{padding:14px 13px 8px;gap:7px}
+ #chain .railhead h2{font-size:15px}
+ #chain #neural{display:none}
+ #chain .rail{padding:0}
+ #miniSteps{display:grid;grid-template-columns:repeat(3,1fr);padding:6px 12px 14px;gap:6px}
+ #miniSteps button{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;line-height:1.4;color:#daecea;background:#ffffff05;border-color:#ffffff22;min-height:43px;padding:4px}
+ #miniSteps button:before{content:attr(data-index);font:600 11px monospace;color:#7de0bf}
+ #miniSteps button.done{background:#17574d}
+ #miniSteps button.working,#miniSteps button:enabled:hover{background:#116855;color:#fff}
+ #miniSteps button.picked{border-color:#64dcc0}
+ #miniSteps button.failed,#miniSteps button.halt{background:#71421c}
+ #traceInfo{padding:11px 14px;font-size:12px}
+ #panel-dashboard #deskExample{max-height:156px}
+ #second,#attached,#deskNotice:not(:empty){margin-inline:14px}
+ .sheet #query,.sheet #srcUrl{min-width:132px}
+ .sheet .row{gap:8px}
+}
+@media(max-width:370px){#actionbar .private{flex-basis:100%;justify-content:flex-start}#miniSteps button{font-size:11px}}
+@media print{body,body .layout .main{background:white;margin:0}.layout .sidebar,.main .header,#board,#panel-dashboard .desk-heading{display:none!important}#panel-dashboard .sheet{border:none;box-shadow:none}}
 </style></head>
 <body><a class="skip" href="#main">跳到工作区</a>
 <div class="layout">
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a href="#dashboard" class="sidebar-brand" style="text-decoration:none">DEEPVERIFY</a>
+                <a href="#dashboard" class="sidebar-brand" style="text-decoration:none"><svg aria-hidden="true" width="31" height="32" viewBox="0 0 32 32"><path fill="#006c59" d="M2 3h12a13 13 0 0 1 0 26H2l7-6h5a7 7 0 0 0 0-14H9L2 3Z"/><path fill="#10ad86" d="m2 10 8 6-8 6z"/><path fill="#fff" d="m13 16 3 3L30 4l-2 7-12 11-6-5z"/></svg>DeepVerify</a>
                 <button type="button" id="deskClose" aria-label="关闭导航 / Close menu" >×</button></div><nav class="sidebar-nav" aria-label="工作区"><div class="nav-section"><span class="nav-label">工作空间</span><a href="#dashboard" class="nav-item" data-tab="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <rect x="3" y="3" width="7" height="7"/>
                             <rect x="14" y="3" width="7" height="7"/>
@@ -308,26 +501,30 @@ html.quiet #neural .stream,html.quiet #neural .spin,html.quiet .kg-pulse{display
                             <path d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2zm10-10V7a4 4 0 0 0-8 0v4h8z"/>
                         </svg><span class="nav-text">使用与设置</span></a>
 </div></nav>
-<div class="sidebar-footer"><div class="row"><span class="avatar">DV</span><div><strong>本地工作区</strong><div class="muted">个人设备 · V5.1</div></div></div></div></aside>
-<main class="main" id="main" tabindex="-1"><header class="header"><button id="sidebarToggle" aria-label="展开导航" aria-expanded="false">☰</button><div class="desk-path"><a href="#dashboard">工作区</a>　/　<strong id="deskPath">核验工作台</strong></div>
-<div class="header-actions"><button id="deskFind">搜索任务 <kbd>⌘ K</kbd></button><button id="motion" aria-pressed="true">暂停动效</button><a href="https://github.com/goodmore/deepverify" target="_blank" rel="noopener">GitHub</a></div></header>
+<div class="sidebar-footer"><div class="row"><span class="avatar">DV</span><div><strong>本地工作区</strong><div class="muted">个人设备 · V5.4</div></div></div></div></aside>
+<main class="main" id="main" tabindex="-1"><header class="header"><button id="sidebarToggle" aria-label="展开导航" aria-expanded="false">☰</button><div class="desk-path"><a href="#dashboard">工作区</a> <span class="slash">/</span> <strong id="deskPath">核验工作台</strong></div>
+<div class="header-actions"><button id="deskFind"><svg class="dv-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg> 搜索任务 <kbd>⌘ K</kbd></button><button id="motion" aria-pressed="true">暂停动效</button><a href="https://github.com/goodmore/deepverify" target="_blank" rel="noopener">GitHub <svg class="dv-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
 <div class="content-area"><div class="page-panel active" id="panel-dashboard">
-<div class="desk-heading"><canvas aria-hidden="true" class="flow-grid"></canvas><h1 data-ui="Workspace">核验工作台</h1><div class="row"><button id="newTask">＋ 新任务</button><button id="exitTask">结束任务</button></div></div>
-<section class="desk-compose">
-<div class="desk-line"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 9 4v6q-1 7-9 10-8-3-9-10V6z"/><path d="m8 12 3 3 5-6"/></svg><span data-ui="New check">待核材料 A</span></h2><button id="deskExample" data-ui="Try an example">试用韦布案例</button></div>
-<textarea id="deskClaim" maxlength="20000" rows="3" aria-label="声明 / Claim" placeholder="输入或粘贴需要核验的声明，例如新闻引述、统计数据或政策生效日期…"></textarea>
+<div class="desk-heading"><canvas aria-hidden="true" class="flow-grid"></canvas><h1 data-ui="Workspace">核验工作台</h1><div class="row"><button id="newTask"><svg class="dv-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>新任务</button><button id="exitTask">结束任务</button></div></div>
+<div id="board"><div class="desk-core"><section class="desk-compose">
+<div id="modes" role="group" aria-label="核验目标"></div>
+<div class="desk-line"><h2 id="inputLabel">待核材料 A</h2><span id="tally"></span></div>
+<textarea id="deskClaim" maxlength="20000" rows="3" aria-label="声明 / Claim" placeholder="粘贴待核验的新闻、声明或引文，可附上原文链接…"></textarea>
 
 <div id="second" hidden><label for="deskUrls">对照材料 B</label><textarea id="deskUrls" rows="3" maxlength="20000" placeholder="粘贴对照原文、数据或出处链接。核对模式需要此项。"></textarea></div>
-<div class="desk-tools"><button id="deskAdd" aria-controls="second" aria-expanded="false">＋ 对照材料</button><button id="upload">导入文本</button><button id="deskLookup">来源检索</button><input hidden id="file" type="file" accept=".md,.csv,.tsv,.txt"><button id="deskRun">解析材料</button></div>
-<div id="attached" hidden></div><div id="deskNotice" role="status" aria-live="polite"></div></section>
+<div class="desk-tools"><button id="deskAdd" aria-controls="second" aria-expanded="false">＋ 对照材料</button><button id="upload"><svg class="dv-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3 M7 8l5-5 5 5M4 15v5h16v-5"/></svg>导入文本</button><button id="deskLookup"><svg class="dv-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg>来源检索</button><input hidden id="file" type="file" accept=".md,.csv,.tsv,.txt"></div>
+<div id="attached" hidden></div><div id="deskNotice" role="status" aria-live="polite"></div><div id="actionbar"><span class="private"><svg class="dv-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg><span id="privacy"></span></span><button id="deskRun" title="仅提取句子、数字、日期与来源">仅解析</button><button class="primary" id="run">开始查验</button></div></section>
 <section class="surface" id="chain">
-<div class="row railhead"><h2>核验路径</h2><div class="spacer"></div><span id="signal" role="status"></span><button id="stop" hidden>停止处理</button><button id="replay">重放路径</button></div>
+<div class="row railhead"><h2><svg class="dv-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>核验路径</h2><div class="spacer"></div><span id="signal" role="status"></span><button id="stop" hidden>停止处理</button><button id="replay">重放路径</button></div>
 <div class="rail"><svg id="neural" role="group" viewBox="0 0 940 134" aria-label="核验路径六步信息流，选择节点查看输入和结果"></svg></div>
-<div id="traceInfo"></div>
-<div id="simWrap" hidden role="region" aria-label="相似度图谱"><div class="row simhead"><h3>相似度图谱</h3><span id="simMeta" class="muted"></span></div><svg id="kg" role="img" viewBox="0 0 940 300" aria-label="片段之间的二元片段相似度图谱"></svg><p id="simNote" class="muted"></p></div></section>
-<section id="intent"><div class="row"><h2>选择核验目标</h2><span class="muted">同一组材料可以切换任务</span></div><div id="modes"></div>
-<div class="row"><span class="muted" id="privacy"></span><div class="spacer"></div><button class="primary" id="run">开始查验</button></div></section>
-<div id="result"></div>
+<div id="miniSteps"></div><div id="traceInfo"></div>
+<div id="simWrap" hidden role="region" aria-label="相似度图谱"><div class="row simhead"><h3>相似度图谱</h3><span id="simMeta" class="muted"></span></div><div class="kg-holder"><svg id="kg" role="img" viewBox="0 0 940 300" aria-label="片段之间的二元片段相似度图谱"></svg></div><p id="simNote" class="muted"></p></div></section>
+<div id="result"></div></div>
+<div id="sideTools"><section class="sampleBox"><h2><svg class="dv-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5M2 12l10 5 10-5M2 17l10 5 10-5"/></svg>试用案例</h2>
+<button id="deskExample" aria-label="试用韦布案例"><svg aria-hidden="true" viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice" class="sky"><defs><radialGradient id="neb"><stop stop-color="#daab79"/><stop offset=".27" stop-color="#945d59"/><stop offset=".62" stop-color="#364067"/><stop offset="1" stop-color="#0b1a30"/></radialGradient><linearGradient id="mirror" x2=".82" y2=".96"><stop stop-color="#fff8d0"/><stop offset=".28" stop-color="#edb85e"/><stop offset=".61" stop-color="#b9691b"/><stop offset=".83" stop-color="#ffd479"/><stop offset="1" stop-color="#fff0a0"/></linearGradient><linearGradient id="shade"><stop stop-color="#08192b"/><stop offset="1" stop-color="#08192b" stop-opacity="0"/></linearGradient></defs><rect width="300" height="132" fill="#0d1c33"/><ellipse transform="rotate(-32 223 83)" cx="223" cy="83" rx="201" ry="66" fill="url(#neb)"/><circle cx="0" cy="62" r="1" fill="#fff" opacity="0.7"/><circle cx="178" cy="15" r=".45" fill="#fff" opacity="0.4"/><circle cx="179" cy="10" r=".45" fill="#fff" opacity="0.1"/><circle cx="233" cy="5" r=".45" fill="#fff" opacity="0.7"/><circle cx="75" cy="23" r=".45" fill="#fff" opacity="0.8"/><circle cx="2" cy="108" r=".45" fill="#fff" opacity="0.3"/><circle cx="10" cy="35" r=".45" fill="#fff" opacity="0.2"/><circle cx="105" cy="3" r=".45" fill="#fff" opacity="0.6"/><circle cx="230" cy="120" r=".45" fill="#fff" opacity="0.1"/><circle cx="69" cy="19" r=".45" fill="#fff" opacity="0.8"/><circle cx="285" cy="120" r=".45" fill="#fff" opacity="0.9"/><circle cx="184" cy="3" r=".45" fill="#fff" opacity="0.2"/><circle cx="152" cy="94" r="1" fill="#fff" opacity="0.7"/><circle cx="126" cy="52" r=".45" fill="#fff" opacity="0.4"/><circle cx="171" cy="81" r=".45" fill="#fff" opacity="0.2"/><circle cx="141" cy="62" r=".45" fill="#fff" opacity="0.1"/><circle cx="81" cy="110" r=".45" fill="#fff" opacity="0.1"/><circle cx="72" cy="11" r=".45" fill="#fff" opacity="0.3"/><circle cx="64" cy="87" r=".45" fill="#fff" opacity="0.5"/><circle cx="156" cy="120" r=".45" fill="#fff" opacity="0.1"/><circle cx="227" cy="20" r=".45" fill="#fff" opacity="0.6"/><circle cx="254" cy="72" r=".45" fill="#fff" opacity="0.8"/><circle cx="14" cy="11" r=".45" fill="#fff" opacity="0.2"/><circle cx="152" cy="3" r=".45" fill="#fff" opacity="0.1"/><circle cx="126" cy="9" r="1" fill="#fff" opacity="0.0"/><circle cx="237" cy="131" r=".45" fill="#fff" opacity="0.7"/><circle cx="267" cy="24" r=".45" fill="#fff" opacity="0.1"/><circle cx="78" cy="71" r=".45" fill="#fff" opacity="0.4"/><circle cx="156" cy="53" r=".45" fill="#fff" opacity="0.0"/><circle cx="199" cy="129" r=".45" fill="#fff" opacity="0.2"/><circle cx="278" cy="54" r=".45" fill="#fff" opacity="0.9"/><circle cx="135" cy="12" r=".45" fill="#fff" opacity="0.8"/><circle cx="3" cy="80" r=".45" fill="#fff" opacity="0.2"/><circle cx="37" cy="35" r=".45" fill="#fff" opacity="0.9"/><circle cx="229" cy="8" r=".45" fill="#fff" opacity="0.2"/><circle cx="130" cy="37" r=".45" fill="#fff" opacity="0.1"/><circle cx="51" cy="125" r="1" fill="#fff" opacity="0.5"/><circle cx="132" cy="112" r=".45" fill="#fff" opacity="0.3"/><circle cx="73" cy="83" r=".45" fill="#fff" opacity="0.4"/><circle cx="70" cy="39" r=".45" fill="#fff" opacity="0.4"/><circle cx="28" cy="44" r=".45" fill="#fff" opacity="0.1"/><circle cx="25" cy="120" r=".45" fill="#fff" opacity="0.1"/><circle cx="266" cy="20" r=".45" fill="#fff" opacity="0.2"/><circle cx="238" cy="20" r=".45" fill="#fff" opacity="0.2"/><circle cx="33" cy="21" r=".45" fill="#fff" opacity="0.1"/><circle cx="54" cy="130" r=".45" fill="#fff" opacity="0.0"/><circle cx="289" cy="98" r=".45" fill="#fff" opacity="0.1"/><circle cx="145" cy="119" r=".45" fill="#fff" opacity="0.0"/><circle cx="129" cy="118" r="1" fill="#fff" opacity="0.8"/><circle cx="61" cy="75" r=".45" fill="#fff" opacity="0.6"/><circle cx="233" cy="89" r=".45" fill="#fff" opacity="0.3"/><circle cx="237" cy="112" r=".45" fill="#fff" opacity="0.4"/><circle cx="92" cy="18" r=".45" fill="#fff" opacity="0.1"/><circle cx="91" cy="56" r=".45" fill="#fff" opacity="0.2"/><circle cx="71" cy="120" r=".45" fill="#fff" opacity="1.0"/><circle cx="197" cy="66" r=".45" fill="#fff" opacity="0.8"/><circle cx="64" cy="125" r=".45" fill="#fff" opacity="0.5"/><circle cx="33" cy="17" r=".45" fill="#fff" opacity="0.5"/><circle cx="124" cy="55" r=".45" fill="#fff" opacity="0.6"/><circle cx="178" cy="82" r=".45" fill="#fff" opacity="0.5"/><circle cx="265" cy="49" r="1" fill="#fff" opacity="0.5"/><circle cx="203" cy="20" r=".45" fill="#fff" opacity="0.3"/><circle cx="31" cy="119" r=".45" fill="#fff" opacity="0.5"/><circle cx="80" cy="3" r=".45" fill="#fff" opacity="0.2"/><circle cx="124" cy="105" r=".45" fill="#fff" opacity="0.7"/><circle cx="214" cy="45" r=".45" fill="#fff" opacity="0.5"/><circle cx="281" cy="5" r=".45" fill="#fff" opacity="0.4"/><circle cx="262" cy="74" r=".45" fill="#fff" opacity="0.5"/><circle cx="282" cy="110" r=".45" fill="#fff" opacity="0.3"/><circle cx="147" cy="68" r=".45" fill="#fff" opacity="0.1"/><circle cx="182" cy="106" r=".45" fill="#fff" opacity="1.0"/><circle cx="243" cy="73" r=".45" fill="#fff" opacity="0.3"/><circle cx="67" cy="2" r="1" fill="#fff" opacity="0.2"/><circle cx="194" cy="16" r=".45" fill="#fff" opacity="0.8"/><circle cx="225" cy="28" r=".45" fill="#fff" opacity="0.3"/><circle cx="187" cy="92" r=".45" fill="#fff" opacity="0.2"/><circle cx="235" cy="21" r=".45" fill="#fff" opacity="0.4"/><circle cx="78" cy="65" r=".45" fill="#fff" opacity="0.7"/><circle cx="93" cy="84" r=".45" fill="#fff" opacity="0.3"/><circle cx="49" cy="97" r=".45" fill="#fff" opacity="0.5"/><circle cx="291" cy="125" r=".45" fill="#fff" opacity="0.9"/><circle cx="127" cy="54" r=".45" fill="#fff" opacity="0.2"/><circle cx="290" cy="29" r=".45" fill="#fff" opacity="0.4"/><circle cx="286" cy="2" r=".45" fill="#fff" opacity="0.0"/><circle cx="88" cy="96" r="1" fill="#fff" opacity="0.9"/><circle cx="60" cy="27" r=".45" fill="#fff" opacity="0.1"/><circle cx="293" cy="57" r=".45" fill="#fff" opacity="0.1"/><circle cx="52" cy="28" r=".45" fill="#fff" opacity="0.8"/><circle cx="292" cy="53" r=".45" fill="#fff" opacity="0.3"/><circle cx="78" cy="99" r=".45" fill="#fff" opacity="0.2"/><circle cx="112" cy="28" r=".45" fill="#fff" opacity="0.3"/><circle cx="45" cy="70" r=".45" fill="#fff" opacity="0.7"/><circle cx="124" cy="85" r=".45" fill="#fff" opacity="0.4"/><circle cx="177" cy="78" r=".45" fill="#fff" opacity="0.4"/><circle cx="156" cy="56" r=".45" fill="#fff" opacity="0.3"/><circle cx="261" cy="84" r=".45" fill="#fff" opacity="0.5"/><circle cx="130" cy="1" r="1" fill="#fff" opacity="0.2"/><circle cx="108" cy="77" r=".45" fill="#fff" opacity="0.7"/><circle cx="282" cy="60" r=".45" fill="#fff" opacity="0.5"/><circle cx="174" cy="87" r=".45" fill="#fff" opacity="0.0"/><circle cx="201" cy="79" r=".45" fill="#fff" opacity="0.8"/><circle cx="160" cy="121" r=".45" fill="#fff" opacity="0.3"/><circle cx="215" cy="110" r=".45" fill="#fff" opacity="0.8"/><circle cx="297" cy="122" r=".45" fill="#fff" opacity="0.9"/><circle cx="249" cy="130" r=".45" fill="#fff" opacity="0.2"/><circle cx="270" cy="113" r=".45" fill="#fff" opacity="0.5"/><circle cx="150" cy="32" r=".45" fill="#fff" opacity="0.7"/><circle cx="279" cy="16" r=".45" fill="#fff" opacity="0.7"/><circle cx="180" cy="128" r="1" fill="#fff" opacity="0.6"/><circle cx="298" cy="81" r=".45" fill="#fff" opacity="0.6"/><circle cx="240" cy="77" r=".45" fill="#fff" opacity="0.4"/><circle cx="58" cy="23" r=".45" fill="#fff" opacity="0.2"/><circle cx="148" cy="87" r=".45" fill="#fff" opacity="0.6"/><circle cx="190" cy="110" r=".45" fill="#fff" opacity="1.0"/><circle cx="142" cy="101" r=".45" fill="#fff" opacity="0.5"/><circle cx="36" cy="87" r=".45" fill="#fff" opacity="1.0"/><circle cx="279" cy="86" r=".45" fill="#fff" opacity="0.6"/><circle cx="145" cy="87" r=".45" fill="#fff" opacity="0.6"/><circle cx="162" cy="14" r=".45" fill="#fff" opacity="0.8"/><circle cx="206" cy="55" r=".45" fill="#fff" opacity="0.8"/><circle cx="58" cy="67" r="1" fill="#fff" opacity="0.3"/><circle cx="258" cy="75" r=".45" fill="#fff" opacity="0.2"/><circle cx="19" cy="129" r=".45" fill="#fff" opacity="0.4"/><circle cx="208" cy="78" r=".45" fill="#fff" opacity="0.5"/><circle cx="234" cy="99" r=".45" fill="#fff" opacity="0.5"/><circle cx="10" cy="8" r=".45" fill="#fff" opacity="0.8"/><circle cx="240" cy="73" r=".45" fill="#fff" opacity="0.7"/><circle cx="195" cy="66" r=".45" fill="#fff" opacity="0.6"/><circle cx="246" cy="19" r=".45" fill="#fff" opacity="0.9"/><circle cx="215" cy="71" r=".45" fill="#fff" opacity="0.7"/><circle cx="186" cy="51" r=".45" fill="#fff" opacity="0.8"/><circle cx="64" cy="116" r=".45" fill="#fff" opacity="0.6"/><circle cx="81" cy="65" r="1" fill="#fff" opacity="0.3"/><circle cx="101" cy="15" r=".45" fill="#fff" opacity="0.3"/><circle cx="122" cy="15" r=".45" fill="#fff" opacity="0.3"/><circle cx="158" cy="97" r=".45" fill="#fff" opacity="0.6"/><circle cx="98" cy="72" r=".45" fill="#fff" opacity="0.3"/><circle cx="158" cy="94" r=".45" fill="#fff" opacity="0.4"/><circle cx="150" cy="116" r=".45" fill="#fff" opacity="0.4"/><circle cx="134" cy="80" r=".45" fill="#fff" opacity="0.1"/><circle cx="216" cy="32" r=".45" fill="#fff" opacity="0.5"/><circle cx="203" cy="23" r=".45" fill="#fff" opacity="0.1"/><circle cx="216" cy="45" r=".45" fill="#fff" opacity="0.7"/><circle cx="193" cy="21" r=".45" fill="#fff" opacity="0.3"/><circle cx="286" cy="73" r="1" fill="#fff" opacity="0.4"/><circle cx="16" cy="14" r=".45" fill="#fff" opacity="1.0"/><circle cx="251" cy="85" r=".45" fill="#fff" opacity="0.6"/><circle cx="37" cy="12" r=".45" fill="#fff" opacity="0.2"/><circle cx="62" cy="21" r=".45" fill="#fff" opacity="0.1"/><circle cx="120" cy="124" r=".45" fill="#fff" opacity="0.9"/><circle cx="197" cy="37" r=".45" fill="#fff" opacity="0.8"/><circle cx="131" cy="17" r=".45" fill="#fff" opacity="0.5"/><circle cx="37" cy="106" r=".45" fill="#fff" opacity="0.6"/><circle cx="128" cy="84" r=".45" fill="#fff" opacity="0.5"/><circle cx="94" cy="113" r=".45" fill="#fff" opacity="0.6"/><circle cx="108" cy="127" r=".45" fill="#fff" opacity="0.6"/><circle cx="289" cy="16" r="1" fill="#fff" opacity="0.9"/><circle cx="179" cy="27" r=".45" fill="#fff" opacity="1.0"/><circle cx="113" cy="90" r=".45" fill="#fff" opacity="0.8"/><circle cx="111" cy="100" r=".45" fill="#fff" opacity="0.4"/><circle cx="61" cy="12" r=".45" fill="#fff" opacity="0.0"/><circle cx="219" cy="106" r=".45" fill="#fff" opacity="0.2"/><circle cx="227" cy="66" r=".45" fill="#fff" opacity="0.2"/><circle cx="44" cy="131" r=".45" fill="#fff" opacity="0.5"/><circle cx="253" cy="23" r=".45" fill="#fff" opacity="0.7"/><circle cx="70" cy="110" r=".45" fill="#fff" opacity="0.5"/><circle cx="38" cy="24" r=".45" fill="#fff" opacity="1.0"/><circle cx="188" cy="84" r=".45" fill="#fff" opacity="0.9"/><circle cx="60" cy="84" r="1" fill="#fff" opacity="0.3"/><circle cx="129" cy="81" r=".45" fill="#fff" opacity="0.5"/><circle cx="74" cy="35" r=".45" fill="#fff" opacity="0.5"/><circle cx="34" cy="10" r=".45" fill="#fff" opacity="0.6"/><circle cx="54" cy="71" r=".45" fill="#fff" opacity="0.9"/><circle cx="247" cy="2" r=".45" fill="#fff" opacity="0.7"/><circle cx="73" cy="29" r=".45" fill="#fff" opacity="0.1"/><path fill="#fff" d="M153 20l1 7 6 1-6 1-1 6-1-6-6-1 6-1zM278 96l1 5 5 1-5 1-1 6-1-6-5-1 5-1z"/><g transform="translate(232 64) rotate(-23) skewX(-11) scale(.83 1)" stroke="#261e1a" stroke-width="1.35"><path fill="url(#mirror)" transform="translate(-36 -20.8) rotate(60)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(-36 0) rotate(300)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(-36 20.8) rotate(60)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(-18 -31.200000000000003) rotate(0)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(-18 -10.4) rotate(60)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(-18 10.4) rotate(300)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(-18 31.200000000000003) rotate(240)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(0 -41.6) rotate(180)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(0 -20.8) rotate(300)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(0 20.8) rotate(240)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(0 41.6) rotate(240)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(18 -31.200000000000003) rotate(120)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(18 -10.4) rotate(60)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(18 10.4) rotate(300)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(18 31.200000000000003) rotate(120)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(36 -20.8) rotate(180)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(36 0) rotate(180)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="url(#mirror)" transform="translate(36 20.8) rotate(180)" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path fill="#483626" stroke-width="2" d="M12 0 6 10.4H-6L-12 0 -6-10.4H6Z"/><path stroke="#29201a" stroke-width="2.2" fill="none" d="M0 -52 -31 -9 42 21 M-31 -9 -40 25"/><circle cx="-31" cy="-9" r="5" fill="#242623"/></g><rect width="222" height="132" fill="url(#shade)"/></svg><span class="shot"><small>查验 · 航天新闻</small><b>韦布首图与整批资料<br>是同一天发布的吗？</b><span>运行案例 <svg class="dv-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></span></button>
+<button id="numeric" class="caseLine"><span class="tile green"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></span><span><b>同比增幅是否一致？</b><small>核对 · 模拟财报</small></span><svg class="dv-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="dates" class="caseLine"><span class="tile violet"><svg class="dv-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M21 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M9 5h8a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h8"/></svg></span><span><b>哪一份公告更早？</b><small>追溯 · 机构公告</small></span><svg class="dv-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></section>
+<section id="deskRecent"><div class="row"><h2><svg class="dv-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v5h5M4 11a8.5 8.5 0 1 1 2 7 M12 7v5l3 2"/></svg>最近任务</h2><a href="#history">全部 <svg class="dv-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></div><div id="miniHistory"></div></section></div></div>
 <iframe hidden title="研报复核" id="finance"></iframe><div id="panels"></div>
 </div></div></main></div><dialog id="modal"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row" id="modalActions"></div></dialog>
 <div id="toast" role="status" hidden></div><script>// Text normalization is only for comparison. Keep unmodified excerpts in the report.
@@ -702,7 +899,7 @@ function drawNetwork() {
       const begin = -((i * 0.23 + k * dur / 4) % dur).toFixed(2)
       packets += '<g class="carrier c' + i + '">' + carriers[i] +
         '<animateMotion dur="' + dur.toFixed(2) + 's" begin="' + begin + 's" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1"><mpath href="#flow' + i + '"/></animateMotion>' +
-        '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.74;0.9" dur="' + dur.toFixed(2) + 's" begin="' + begin + 's" repeatCount="indefinite"/></g>'
+        '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.74;1" dur="' + dur.toFixed(2) + 's" begin="' + begin + 's" repeatCount="indefinite"/></g>'
     }
     edges += '<g class="stream s' + i + '">' + packets + '</g>'
   }
@@ -720,7 +917,18 @@ function drawNetwork() {
       '</g>'
   }
 
-  svg.innerHTML = edges + nodes
+  let bands=''
+  for(let j=0;j<19;j++){
+    let path='M-10 '+(cy+Math.sin(j*.18)*22-11)
+    path+=' Q35 '+(cy+(j-9)*2)+' 78 '+cy
+    for(let i=0;i<5;i++){
+     const h=(j-9)*(i%2?-3:3.6)
+     path+=' C'+(xs[i]+50)+' '+(cy+h)+' '+(xs[i]+102)+' '+(cy-h*.66)+' '+xs[i+1]+' '+cy
+    }
+    bands+='<path d="'+path+' Q888 '+(cy+(j-9)*3)+' 950 '+(cy-(j-9)*1.3)+'"/>'
+  }
+  svg.innerHTML = '<g class="bands" fill="none" stroke="#51dbb2" stroke-width=".85" opacity=".38">'+bands+'</g>'+edges+nodes
+  $('miniSteps').replaceChildren(...stages.map((name,i)=>button(name,()=>showTrace(i,true))))
   for (const g of svg.querySelectorAll('g[data-step]')) {
     g.onclick = () => showTrace(+g.dataset.step, true)
     g.onkeydown = e => { if (['Enter', ' '].includes(e.key)) { e.preventDefault(); g.onclick() } }
@@ -733,6 +941,9 @@ function paint(pos, status = 'done') {
     let c = i === pos ? status : (i < pos ? 'done' : 'idle')
     if (i >= pathLimit) c = 'idle'
     g.setAttribute('class', c)
+    const step=$('miniSteps').children[i]
+    step.className=c
+    step.dataset.index=i+1
   })
   svg.querySelectorAll('path.edge.track').forEach((p, e) => p.classList.toggle('lit', e < pos && e < pathLimit - 1))
   svg.querySelectorAll('path.edge[id]').forEach(p => {
@@ -753,6 +964,9 @@ function paint(pos, status = 'done') {
     wrap.hidden = false
     if (status === 'working' && pos === 3 && !reduced()) renderSimGraph()
   } else wrap.hidden = true
+  if(pos<0||status==='working'){
+    document.querySelectorAll('#miniSteps .picked,#neural .picked').forEach(n=>n.classList.remove('picked'))
+  }
   if (status === 'working' && !replaying) {
     $('traceInfo').textContent = stages[pos] + '　' + stageHints[pos] + (pos + 1 < pathLimit ? '　→　下一步 · ' + stages[pos + 1] : '')
   }
@@ -760,6 +974,8 @@ function paint(pos, status = 'done') {
 }
 
 function showTrace(i, replayAnim) {
+  $('neural').querySelectorAll('[data-step]').forEach((g,j)=>g.classList.toggle('picked',i===j))
+  $('miniSteps').querySelectorAll('button').forEach((g,j)=>g.classList.toggle('picked',i===j))
   $('traceInfo').textContent = stages[i] + '　' + (trace[i] || traceHints[i])
   if (replayAnim && i === 3 && simState && !reduced()) renderSimGraph()
 }
@@ -875,7 +1091,7 @@ function renderSimGraph() {
   const topEdge = d.edges[0]
   $('simNote').textContent = (nR === 0 || nL === 0
     ? '需要两侧材料才能计算跨材料相似度。'
-    : '线宽 = 二元片段 Jaccard（交集 ÷ 并集）；虚线 < 0.20 为弱连接。'
+    : '连线越粗，二字片段的重叠程度越高。相似度低于 0.20 的连接用虚线表示。'
       + (topEdge ? '最强连接 ' + d.left[topEdge.i].tag + ' ↔ ' + d.right[topEdge.j].tag + '，共同片段：' + (topEdge.shared.slice(0, 3).join(' / ') || '—') + '。' : '没有片段达到 0.08。')
       + '只说明字面重叠，不表示真假或首发概率。')
   svg.setAttribute('aria-label', '相似度图谱：' + (d.edges.length ? d.edges.slice(0, 3).map(e => d.left[e.i].tag + ' 与 ' + d.right[e.j].tag + ' 相似度 ' + e.sim.toFixed(2)).join('，') : '没有达到阈值的连接'))
@@ -1055,21 +1271,50 @@ function dialog(title,content,choices){
  $('modalActions').replaceChildren(button('返回',()=>$('modal').close()),...choices.map(([name,fn,c])=>button(name,()=>{$('modal').close();fn()},c)))
  $('modal').showModal()
 }
-function showB(value){$('second').hidden=!value;$('deskAdd').setAttribute('aria-expanded',String(value));$('deskAdd').textContent=value?'收起对照'+(b.value.trim()?' · 已填':''):'＋ 对照材料'+(b.value.trim()?' · 已填':'')}
+function showB(value){$('second').hidden=!value;$('deskAdd').setAttribute('aria-expanded',String(value));$('deskAdd').innerHTML='<svg class="dv-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>' + (value?'收起对照'+(b.value.trim()?' · 已填':''):'对照材料'+(b.value.trim()?' · 已填':''))}
+function summaryBar(){
+ const total=a.value.length+b.value.length+evidence.reduce((n,o)=>n+o.text.length,0)
+ $('tally').textContent=total.toLocaleString('en-US')+' / 20,000'
+ $('tally').classList.toggle('over',total>20000)
+ $('exitTask').hidden=page==='review'||!(total||versions.length||hits.length||searchText||excerptDraft||sourceDraft.url||lookupBusy||busy||page==='search')
+ $('inputLabel').textContent=mode==='核对'?'原始材料 A':mode==='追溯'?'待追溯材料 A':'待核材料 A'
+ a.placeholder={查验:'粘贴新闻、声明或引文，可附上原文链接…',核对:'输入第一份材料，在下方添加对照原文或摘录…',追溯:'粘贴原文及链接，再从来源检索补充带日期的记录…'}[mode]
+}
+function recentView(){
+ const box=$('miniHistory')
+ box.replaceChildren()
+ if(!versions.length){
+  const link=el('a','查看本机保存的报告','historyLink')
+  link.href='#history'
+  box.append(el('p','本轮还没有核验记录。'),link)
+  return
+ }
+ for(const rec of versions.slice(-3).reverse()){
+  const item=button('',()=>{
+   const open=()=>{loadCase(rec);go('report')}
+   if(dirty)dialog('打开已有版本？','未提交的编辑会被替换。',[['打开版本',open]]);else open()
+  },'recentItem')
+  item.disabled=!!busy
+  item.append(el('b','V'+rec.version),el('span',rec.input.a),el('small',rec.input.mode))
+  box.append(item)
+ }
+}
 function update(){
+ summaryBar()
  $('modes').replaceChildren(...modes.map(([m,s],i)=>{
-  const v=button('',()=>{if(busy||mode===m)return;mode=m;if(m==='核对')showB(true);invalidate(false);update()})
+  const v=button('',()=>{if(busy||mode===m)return;mode=m;if(m==='核对')showB(true);invalidate(false);$('modes').children[i]?.focus()})
   v.disabled=!!busy;v.setAttribute('aria-pressed',String(m===mode))
-  v.innerHTML='<span class="glyph">'+['◎','⇄','⑂'][i]+'</span><span><b>'+m+'</b><small>'+s+'</small></span>'
+  v.title=s
+  v.innerHTML=['<svg class="dv-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>','<svg class="dv-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-4-4 M20 17H4l4 4"/></svg>','<svg class="dv-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M21 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M9 5h8a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h8"/></svg>'][i]+'<b>'+m+'</b>'
   return v
  }))
- $('run').textContent='开始'+mode
+ $('run').innerHTML=(busy?'处理中':'开始'+mode)+'<svg class="dv-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>'
  $('privacy').textContent=local?'本机处理 · 不上传正文':'已选择服务端 · 将发送 A、B 及全部来源'
  $('replay').disabled=!trace.length||!!busy||reduced()
 }
 function invalidate(material=true){
  stopReplay();current=null;dirty=true;result.replaceChildren()
- if(material){draftMeta=null;trace=[];selected=[true,true,true];clearSim();$('deskNotice').textContent='';$('traceInfo').textContent='添加原文或链接后开始解析。'}
+ if(material){draftMeta=null;trace=[];selected=[true,true,true];clearSim();$('deskNotice').textContent='';$('traceInfo').textContent='选择任一节点查看处理内容。'}
  else trace=trace.slice(0,3)
  paint(trace.length-1);if(trace.length)showTrace(trace.length-1)
  update()
@@ -1100,8 +1345,8 @@ function retrySource(i,checked){
 function selectSource(i,checked){if(busy)return;selected[i]=checked;invalidate(false);if(page==='compare'){history.pushState(null,'','#dashboard');route()}runCheck(true)}
 function setBusy(c){
  busy=c
- for(const v of [a,b,...document.querySelectorAll('.desk-compose button,#attached input,#modes button,#run,#newTask,[data-evidence],[data-extra]')])v.disabled=!!c
- $('stop').hidden=!c;update()
+ for(const v of [a,b,...document.querySelectorAll('.desk-compose button,.sampleBox button,#attached input,#modes button,#run,#newTask,[data-evidence],[data-extra]')])v.disabled=!!c
+ $('stop').hidden=!c;update();recentView()
 }
 function cancel(){if(busy){busy.abort();paint(trace.length,'halt');$('traceInfo').textContent='已中断，先前完成的节点仍可查看。';setBusy(null);$('deskNotice').textContent='已中断。材料与之前的报告版本已保留。'}if(replaying)stopReplay()}
 function delay(signal,ms){return new Promise((ok,fail)=>{const id=setTimeout(ok,ms);signal.addEventListener('abort',()=>{clearTimeout(id);fail(Error('已取消'))},{once:true})})}
@@ -1163,7 +1408,7 @@ async function runCheck(full){
    }
    edges.sort((a,b)=>b.sim-a.sim);const top=edges.slice(0,9)
    for(const e of top)e.shared=sharedPhrases(left[e.i].text,right[e.j].text,2)
-   const compare=demoCase?[input.b,...right.filter(o=>o.tag[0]==='S').map(o=>o.text)].filter(Boolean).join('\n'):joined
+   const compare=joined
    const pair5=compare.trim()?similarity(input.a,compare,5):null
    setSimData({left,right,edges:top,threshold:.08,hits:edges.length,checked,pair:pair5})
    if(!left.length||!right.length)return '只有单侧材料：没有可对照的片段，未计算跨材料相似度。'
@@ -1177,10 +1422,10 @@ async function runCheck(full){
   },s)
   let record
   await stage(5,async()=>{
-   record={caseId:runKey,version:(versions.at(-1)?.version||0)+1,captured:new Date(captured).toISOString(),input,result:resp,vector,processing:local?'本机规则':'服务端',scope:structuredClone(lookupLog),method:'DV-5.1',digest:await digestText(JSON.stringify(input))}
+   record={caseId:runKey,version:(versions.at(-1)?.version||0)+1,captured:new Date(captured).toISOString(),input,result:resp,vector,processing:local?'本机规则':'服务端',scope:structuredClone(lookupLog),method:'DV-5.4',digest:await digestText(JSON.stringify(input))}
    return '已生成 V'+record.version+' · 原文与证据可回查，等待人工复核。'
   },s)
-  current=record;current.trace=[...trace];versions.push(record);dirty=false;renderRows(result,current)
+  current=record;current.sim=structuredClone(simState);current.trace=[...trace];versions.push(record);dirty=false;renderRows(result,current)
   if(page==='dashboard'){if($('chain').getBoundingClientRect().bottom>0)result.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'})}
   else route()
  }catch(e){
@@ -1192,31 +1437,52 @@ function evidenceHTML(rec){
  if(rec.input.evidence?.length)return '<div class="sheet"><h3>选用来源 · 改动后重新计算</h3>'+rec.input.evidence.map((o,i)=>'<div class="source"><label><input type="checkbox" data-extra="'+i+'" '+(o.include?'checked':'')+'>S'+(i+1)+' · '+esc(o.kind)+' '+esc(o.date)+'</label>　'+out(o.url,new URL(o.url).hostname)+'<p>'+esc(o.text)+'</p></div>').join('')+'</div>'
  return r.isDemo?'<div class="sheet"><h3>机构公告 · 中文概述</h3><p>取消勾选可重算。三份记录来自同一合作任务，不能当作三次独立验证。</p>'+sources.map(([name,date,url,desc],i)=>'<div class="source"><label><input type="checkbox" data-evidence="'+i+'" '+(rec.input.include[i]?'checked':'')+'>'+esc(name)+'</label>　'+out(url,date+' · 原文')+'<p>'+esc(desc)+'</p></div>').join('')+'</div>':''
 }
+function versionNote(rec){
+ const prev=versions.find(o=>o.caseId===rec.caseId&&o.version===rec.version-1)
+ if(!prev||prev.result.mode!==rec.result.mode)return ''
+ const delta=rec.result.rows.flatMap(x=>{
+  const before=prev.result.rows.find(y=>y.title===x.title)
+  return before&&before.state!==x.state?['<div>'+esc(x.title)+'　<b>'+esc(before.state)+' → '+esc(x.state)+'</b></div>']:[]
+ })
+ if(!delta.length)return ''
+ return '<div class="versionNote">相较 V'+esc(prev.version)+'，有 '+delta.length+' 项判断发生变化'+delta.join('')+'</div>'
+}
 function rowsHTML(rec){
  const r=rec.result
- return r.rows.map((o,i)=>'<details class="finding" '+(i===0?'open':'')+'><summary><span class="state '+(['支持','时间一致','原句命中'].includes(o.state)?'ok':'warn')+'">'+esc(o.state)+'</span> '+esc(o.title)+'</summary><p>'+esc(o.reason)+'</p><small>'+out(o.source,o.source)+'</small></details>').join('')
+ return versionNote(rec)+r.rows.map((o,i)=>'<details class="finding" '+(i===0||o.state==='反驳'||o.state==='需核对'?'open':'')+'><summary><span class="state '+(['支持','时间一致','原句命中','字面一致'].includes(o.state)?'ok':o.state==='反驳'?'conflict':'warn')+'">'+esc(o.state)+'</span> '+esc(o.title)+'</summary><p>'+esc(o.reason)+'</p><small>'+out(o.source,o.source)+'</small></details>').join('')
 }
 function renderRows(target,rec){
  const r=rec.result
- target.innerHTML='<div class="sheet"><div class="row"><h2>'+esc(r.mode)+'结果 · V'+esc(rec.version)+'</h2><div class="spacer"></div><a class="link" href="#compare">查看图谱</a><a href="#report" class="link">完整报告</a></div>'+rowsHTML(rec)+'</div>'+evidenceHTML(rec)
+ target.innerHTML='<div class="sheet"><div class="row"><h2>'+esc(r.mode)+'结果 · V'+esc(rec.version)+'</h2><div class="spacer"></div><a class="link" href="#compare">查看图谱</a><a href="#report" class="link">完整报告</a></div>'+rowsHTML(rec)+(r.rows.some(o=>o.state==='证据不足')?'<a href="#search" class="link nextSearch">补充公开来源 <svg class="dv-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>':'')+'</div>'+evidenceHTML(rec)
  bindEvidence(target)
 }
 function bindEvidence(container){container.querySelectorAll('[data-extra]').forEach(v=>v.onchange=()=>retrySource(+v.dataset.extra,v.checked));container.querySelectorAll('[data-evidence]').forEach(v=>v.onchange=()=>selectSource(+v.dataset.evidence,v.checked))}
 function loadCase(o){
  cancel();runKey=o.caseId;current=o;mode=o.input.mode;selected=[...o.input.include];trace=[...o.trace];if(trace.length===5)trace.splice(3,0,'旧版本记录：未保存相似度分析。');dirty=false
  evidence=structuredClone(o.input.evidence||[]);listSources();a.value=o.input.a;b.value=o.input.b;showB(!!b.value);draftMeta=o.result
- clearSim();paint(5);showTrace(5);update();renderRows(result,o);$('deskNotice').textContent=metaSummary(draftMeta)
+ pathLimit=6;clearSim();if(o.sim)setSimData(o.sim);paint(5);showTrace(5);update();renderRows(result,o);$('deskNotice').textContent=metaSummary(draftMeta)
 }
 function startOver(){
- cancel();endQuery();evidence=[];listSources();sourceDraft={url:'',date:'',kind:'时间不明'};excerptDraft='';lookupLog=[];searchText='';hits=[];runKey=crypto.randomUUID();versions=[];a.value=b.value='';mode='查验';showB(false);local=true;semantic=false;invalidate();dirty=false;go('dashboard');a.focus()
+ cancel();endQuery();evidence=[];listSources();sourceDraft={url:'',date:'',kind:'时间不明'};excerptDraft='';lookupLog=[];searchText='';hits=[];runKey=crypto.randomUUID();versions=[];a.value=b.value='';mode='查验';showB(false);local=true;semantic=false;invalidate();recentView();dirty=false;go('dashboard');a.focus()
 }
 function leaveTask(){
  if(!a.value&&!b.value&&!versions.length&&!hits.length&&!evidence.length&&!sourceDraft.url&&!excerptDraft&&!lookupBusy&&!searchText){startOver();return}
  dialog('结束当前任务？','清空本次材料、查询与未导出的版本。手动保存的本机记录和已下载文件会保留。',[['清空本轮',startOver],...(versions.length?[['导出后确认结束',async()=>{await exportRecord(versions,true)},'primary']]:[])])
 }
-function demoInput(){
- const fill=()=>{startOver();[a.value,b.value]=demo;showB(true);invalidate();runCheck(true)}
- if(a.value||b.value||versions.length||evidence.length||sourceDraft.url||excerptDraft||lookupBusy)dialog('打开韦布案例？','将替换当前任务。需保留的报告请先导出。',[['打开案例',fill,'primary']]);else fill()
+function demoInput(which='claim'){
+ const fill=()=>{
+  startOver()
+  if(which==='numbers'){
+   mode='核对';a.value='2025 年 6 月 30 日，示例公司披露营收同比增长 23.5%。'
+   b.value='2025 年 6 月 30 日，示例公司披露营收同比增长 25.6%。'
+  }else if(which==='time'){
+   mode='追溯';a.value='韦布首批图像的预告和发布记录分别出现在什么时候？'
+   evidence=sources.map(([,date,url,text])=>({url,date,text,kind:'页面发布',include:true}))
+   listSources()
+  }else [a.value,b.value]=demo
+  showB(!!b.value);invalidate();runCheck(true)
+ }
+ if(a.value||b.value||versions.length||evidence.length||sourceDraft.url||excerptDraft||lookupBusy)dialog('运行新案例？','将替换当前任务。需保留的报告请先导出。',[['打开案例',fill,'primary']]);else fill()
 }
 const providerHost={archive:'archive.org',papers:'api.crossref.org',news:'api.gdeltproject.org',wiki:'wikipedia.org'}
 const engines={wiki:'百科条目',archive:'网页快照',papers:'学术论文',news:'新闻报道'}
@@ -1446,8 +1712,9 @@ function route(){
  $('deskPath').textContent=names[page]
  document.querySelector('h1').textContent=names[page]
  document.title=names[page]+' · DeepVerify'
- for(const n of document.querySelectorAll('.desk-compose,#chain,#intent,#result'))n.hidden=page!=='dashboard'
+ $('board').hidden=page!=='dashboard';document.body.dataset.page=page
  for(const n of [$('newTask'),$('exitTask')])n.hidden=page==='review'
+ summaryBar();recentView()
  const finance=$('finance')
  finance.hidden=page!=='review'
  panel.replaceChildren()
@@ -1470,7 +1737,7 @@ function motionState(){
 }
 $('motion').onclick=()=>{document.documentElement.classList.toggle('quiet');stopReplay();motionState()}
 mm.addEventListener('change',motionState)
-$('deskExample').onclick=demoInput;$('deskAdd').onclick=()=>{showB($('second').hidden);if(!$('second').hidden)b.focus()}
+$('deskExample').onclick=()=>demoInput();$('numeric').onclick=()=>demoInput('numbers');$('dates').onclick=()=>demoInput('time');$('deskAdd').onclick=()=>{showB($('second').hidden);if(!$('second').hidden)b.focus()}
 $('deskLookup').onclick=()=>go('search')
 $('deskRun').onclick=()=>runCheck(false);$('run').onclick=()=>runCheck(true)
 $('stop').onclick=cancel;$('replay').onclick=replay
@@ -1495,15 +1762,14 @@ $('file').onchange=async e=>{
   if(f.size>80000||!/\.(txt|csv|md|tsv)$/i.test(f.name))throw Error()
   const t=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
   if(!t.trim()||t.length>20000)throw Error()
-  const fill=()=>{a.value=t;invalidate()}
+  const fill=()=>{a.value=t;invalidate();a.focus()}
   dialog('导入 '+f.name,'选择输入位置。导入 A 将替换当前待核材料。',[['追加到 B',()=>appendEvidence(t)],['填入 A',fill,'primary']])
  }catch{notify('请导入 2 万字符内的 UTF-8 纯文本文件。')}
 }
 window.addEventListener('hashchange',route)
 window.addEventListener('beforeunload',e=>{if(a.value.trim()||b.value.trim()||versions.length||evidence.length||sourceDraft.url||excerptDraft){e.preventDefault();e.returnValue=true}})
 drawNetwork();paint(-1);motionState();document.addEventListener('DOMContentLoaded',route)
-$('traceInfo').textContent='从原文开始。数据沿核验路径逐步转换，第 4 步会展开相似度图谱；点击节点可以回查每一步。'
-
+$('traceInfo').textContent='选择任一节点查看处理内容。运行后可回查各步结果。'
 ;
 // Perspective height field. Paint opaque strips from far to near for hidden lines.
 (() => {
